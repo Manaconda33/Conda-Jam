@@ -1,9 +1,9 @@
 {
   "main": "36ce9c7fdba79107efc1cf75eb723d24362242aa",
-  "head": "aecbbde2bed8d8a9679608044be7deb5ad8a0ddc",
-  "draftTree": "bbe3b682094f4779883f2f8b042f2e5ad28790b1",
+  "head": "78adac5736d1abc2e46a42574a0de4c3b9602614",
+  "draftTree": "2633214468ee3b22156bdc78f61b117f92367d8e",
   "historicalDigest": "1ee6263c97af57f2eb7ac739f90d25de7dcd46d143b098c821ae2ae2a2e9d68f",
-  "draftRuntimeDigest": "7c2d0afef49508dcbb4762aeaf4b4d9140e64b7a301b3dc0825c98d1ed8bbd09",
+  "draftRuntimeDigest": "95174259a592e15f1ebb88519c7074a67f7b640474030e299513a50746170335",
   "runtimeRows": 3045,
   "clipsAdded": [
     "alley-oop-power",
@@ -68,14 +68,6 @@
       "runtimeBeforeSha256": "8e2ae4d56f794628d07f6b46b41eb2418116757c5784614312f7956648cfaada",
       "runtimeAfterSha256": "6d3cf41afb9872d7af2f37213c30084aeae928e0c76e75ff7d3bbfdf4b045d92"
     },
-    "layup": {
-      "runtimeBeforeSha256": "97fde02b7fa382c22270adcdc85db9ec36c19f704af89e661f4b847ff3f5389a",
-      "runtimeAfterSha256": "09f377f795efda5e2eeff7dfa6c742afc09aef76a71e6d43f02b0403bca062fc"
-    },
-    "layup-reverse": {
-      "runtimeBeforeSha256": "1e6a318da8b94634fab9a90ff2915b0249715d66ad98321f2ebaf22d4a37fb68",
-      "runtimeAfterSha256": "b49c4753e154cbf4a9c8a9b4c3ffbc86ba1f190126b08b50d381d226564390c6"
-    },
     "pass": {
       "runtimeBeforeSha256": "ccd7091bdb8a16f37603a3f211216ddbc445bd4d99c34a8065d04301f375906c",
       "runtimeAfterSha256": "e0052b7fdeb0401362e60274afdd6116d142c7b6cbc717be5a08c67d8eaff7d9"
@@ -92,8 +84,8 @@
   "paths": [
     {
       "path": "public/assets/animation/manifest.json",
-      "blob": "503d0b03e90def12ad0f2e34e721f5bd7fcc1d18",
-      "sha256": "700faf9c032a27802ee79e0af6354821e7b65c5a0dde350205185c8e76594cad"
+      "blob": "f5a4ff1036b37780c9edfe32cb5ef58119716519",
+      "sha256": "5fbf11dec3342b030a06eb22350325a634795dd0104c13e7b9d27fbc193f9885"
     },
     {
       "path": "public/assets/animation/myth-alley-oop-power-right.webp",
@@ -162,13 +154,13 @@
     },
     {
       "path": "public/assets/animation/myth-layup-reverse-right.webp",
-      "blob": "78369d5c9ad1b6f8e64f8fed44dcdc107e971ca6",
-      "sha256": "77e13035e7ec40a1f75159e71127b52c10e37f452fde5a1a224f09a5799b8ed5"
+      "blob": "34af8036db5e213a98b4909b8830d4c89daa30b0",
+      "sha256": "8bdb05903669783784ee85bc9e5cb42d5e9ac2f3850a4a46aba496bdeada5ada"
     },
     {
       "path": "public/assets/animation/myth-layup-right.webp",
-      "blob": "767d0530c3ff5bb58e306c03c7f8e8a05a1dc711",
-      "sha256": "43e37d61760423ab8b6384f2cb04b0b0467d85cde48146e6e60ac58876268d6b"
+      "blob": "d2b93e52340f4af1eb64a35c3b2df5899ff9dd07",
+      "sha256": "9897b8af52a0aa0102e4116454936be8b745f1c740e8b2d4c4f9fd4d02c81518"
     },
     {
       "path": "public/assets/animation/myth-pass-right.webp",
@@ -197,13 +189,13 @@
     },
     {
       "path": "src/content/animation-assets.js",
-      "blob": "49c27b0b6847bb4d9e8052feb86e07a936599372",
-      "sha256": "b04f0e8641d2a1d707b686699155a35ec7ff60d07465bb5d6f8e5b1d78cfb0e1"
+      "blob": "4b305966a9d039d13ce0fd8cbb4b16d95bca997c",
+      "sha256": "29c5e0cb6f2601f992faa1290b2f1f2b9132f4f6475a423106e03307c7989604"
     },
     {
       "path": "src/content/animation-ball-tracks.js",
-      "blob": "0bce474ce4445fb30660f7ca4bbc997d830b6dce",
-      "sha256": "fd0e75e635e049eb7610874db7b98c0d575504fd64dcfa47a9db221ac4c1f5b9"
+      "blob": "eb5190265119aca10a67235f3c0096967a8923c4",
+      "sha256": "08a3b9d4998271340b81ae2f77ab139575bb1ee27fbbee4c4dced33da07ddeaa"
     },
     {
       "path": "src/core/simulation.js",
@@ -534,6 +526,11 @@
       "path": "tools/generate-art/studio/myth/layup-attempt01/prompt.txt",
       "blob": "62b1a615edd69dabeb2f4b77fb20723913e2faf6",
       "sha256": "9b2d5900a88749537fd39dbd41394772573a04c846928725b93164cb72580660"
+    },
+    {
+      "path": "tools/generate-art/studio/myth/layup-reaim/reaim-source.zip",
+      "blob": "8c364c233fb7c267a1ebf85b432e33bce1b41a62",
+      "sha256": "4f81c39cccea4d1c366e4c9c2c6e5a0e5514bb7d0ec3df6cf8f645942248db04"
     },
     {
       "path": "tools/generate-art/studio/myth/layup-reverse-attempt03/ball-track.json",

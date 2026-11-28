@@ -66,9 +66,9 @@ const runtimePaths = [
 export async function verifyReview(repo, reviewHead) {
   const pins = JSON.parse(readFileSync(new URL('./myth-track-policy-review-pins.json', import.meta.url), 'utf8'));
   assert.equal(reviewHead, pins.head, 'not the immutable reviewed asset commit');
-  assert.equal(pins.paths.length, 122);
+  assert.equal(pins.paths.length, 123);
   assert.equal(pins.clipsAdded.length, 20);
-  assert.equal(sorted(pins.tracks).length, 15);
+  assert.equal(sorted(pins.tracks).length, 13);
   const git = (...argv) => execFileSync('git', ['-C', repo, ...argv], {maxBuffer:64*1024*1024});
   const show = (ref, path) => git('show', ref + ':' + path);
   const output = (...args) => git(...args).toString('utf8').trim();

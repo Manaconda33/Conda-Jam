@@ -25,4 +25,4 @@ jobs:
       - name: Prove the decision rejects mutations
         run: node --test tests/myth-track-policy-review.test.js
       - name: Run original test at baseline and verify exact reviewed Myth draft
-        run: node tools/captain-studio/myth-track-policy-review.mjs . aecbbde2bed8d8a9679608044be7deb5ad8a0ddc
+        run: node tools/captain-studio/myth-track-policy-review.mjs . 78adac5736d1abc2e46a42574a0de4c3b9602614
