@@ -26,11 +26,14 @@ import {
   FROZEN_V5_VERIFIER_FILES, V6_POLICY_REVIEW_BASE, V6_MODULE, V6_VERIFIER_FILES,
 } from './source-evolution-contract-v6.mjs';
 import {
-  assertVersionedSourceEvolution as assertV7VersionedSourceEvolution,
-  assertPullRequestEvolutionScope as assertV7PullRequestEvolutionScope,
-  assertCurrentPinnedSource as assertV7PinnedSource,
-  auditExpectations, exactLiveFindings, V7_MODULE, V7_POLICY_FILES, V7_POLICY_REVIEW_BASE, STOCK_RUNTIME_BLOB,
+  V7_MODULE, V7_POLICY_FILES, V7_POLICY_REVIEW_BASE, STOCK_RUNTIME_BLOB,
 } from './source-evolution-contract-v7.mjs';
+import {
+  assertVersionedSourceEvolution as assertV8VersionedSourceEvolution,
+  assertPullRequestEvolutionScope as assertV8PullRequestEvolutionScope,
+  assertCurrentPinnedSource as assertV8PinnedSource,
+  auditExpectations, exactLiveFindings, V8_MODULE, V8_POLICY_FILES, V8_REVIEW_BASE,
+} from './source-evolution-contract-v8.mjs';
 // Historical compatibility tokens (DOCUMENTATION ONLY, not executed). The
 // frozen v4 test asserts these v4 call sites; v5 supersedes them below, as the
 // v3 workflow kept v1/v2 path tokens as comments:
@@ -96,7 +99,11 @@ for (const path of V6_VERIFIER_FILES.filter(path => !V7_POLICY_FILES.includes(pa
   fail(gitBlob('HEAD', path) === gitBlob(V7_POLICY_REVIEW_BASE, path),
     'accepted v6 record mutated: ' + path);
 }
-const evolution = assertV7VersionedSourceEvolution(changedPaths, changedBlobIds);
+execFileSync('git', ['merge-base', '--is-ancestor', V8_REVIEW_BASE, 'HEAD']);
+for (const path of V7_POLICY_FILES.filter(path => !V8_POLICY_FILES.includes(path))) {
+  fail(gitBlob('HEAD', path) === gitBlob(V8_REVIEW_BASE, path), 'accepted v7 record mutated: ' + path);
+}
+const evolution = assertV8VersionedSourceEvolution(changedPaths, changedBlobIds);
 if(evolution.mythFull)fail(gitBlob('HEAD','src/content/animation-ball-tracks.js')===STOCK_RUNTIME_BLOB,
   'full Myth release must retain the byte-exact stock physics registry');
 // On PR runs, enforce the trusted base and full PR diff. The v2 migration
@@ -113,7 +120,12 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
     {encoding:'utf8'}).trim() === V6_MODULE;
   const v7Installed = execFileSync('git', ['ls-tree', '--name-only', prBase, '--', V7_MODULE],
     {encoding:'utf8'}).trim() === V7_MODULE;
-  pullRequestScope = assertV7PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed});
+  const v8Installed = execFileSync('git', ['ls-tree', '--name-only', prBase, '--', V8_MODULE],
+    {encoding:'utf8'}).trim() === V8_MODULE;
+  if (v8Installed) for (const path of V8_POLICY_FILES) {
+    fail(gitBlob('HEAD', path) === gitBlob(prBase, path), 'installed v8 policy mutated: ' + path);
+  }
+  pullRequestScope = assertV8PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed,v8Installed});
 }
 
 fail(baseline.schemaVersion === 1, 'schema version');
@@ -128,7 +140,7 @@ for (const [path, expectedSha] of Object.entries(baseline.source.blobIds)) {
     'historical source pin drift at ' + path);
   // Only the corrected, byte-pinned PR22 variant may differ from the
   // original pinned source; any additional drift needs a new policy.
-  assertV7PinnedSource(path, expectedSha, gitBlob('HEAD', path), evolution);
+  assertV8PinnedSource(path, expectedSha, gitBlob('HEAD', path), evolution);
 }
 fail(baseline.strictAudit.referenceReportBlob === baseline.source.blobIds[baseline.strictAudit.referenceReport], 'tracked audit blob pin');
 fail(signatures.version === 1 && signatures.signatures.length === 746, 'identity baseline length');
@@ -212,6 +224,7 @@ console.log(JSON.stringify({
   exactFindings: actualSet.size,
   mythReceive: evolution.mythReceive,
   mythFull: evolution.mythFull,
+  annaFull: evolution.annaFull,
   liveMissingAssignments: facts.missingClipAssignments,
   missingAssignments: matrixSet.size,
   incompleteCaptains: captains.size,
