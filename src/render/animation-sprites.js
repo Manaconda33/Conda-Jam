@@ -23,7 +23,7 @@ export function ballDrawDepth(ball,players){
 }
 
 /** Select authored pixels using the simulation clock; drawing never advances gameplay. */
-export function selectProductionSprite(player, {manifest,images,libraries=supportingAnimationLibraries}) {
+export function selectProductionSprite(player, {manifest,images,libraries=supportingAnimationLibraries,stage=false}) {
   const ownCharacter=manifest?.characters?.[player.id];
   let key=player.animation?.clip,tick=player.animation?.tick;
   const candidate=!player.captain?libraries[player.id]:null;
@@ -54,10 +54,12 @@ export function selectProductionSprite(player, {manifest,images,libraries=suppor
   const sampledFrame=sampleAnimation(key,tick).frame;
   const targetFrames=animationClips[key].frames.length;
   const index=clip.frames.length===targetFrames?sampledFrame:Math.round(sampledFrame*(clip.frames.length-1)/Math.max(1,targetFrames-1));
-  const frame=clip.frames[index],atlasWidth=atlas.width||atlas.naturalWidth,atlasHeight=atlas.height||atlas.naturalHeight;
+  const authoredAlt=player.id==='myth'&&['dunk-windmill','alley-oop-reverse'].includes(key)
+    ?clip.presentation?.[stage?'stage':'classic']?.[tick]:null;
+  const frame=authoredAlt??clip.frames[index],atlasWidth=atlas.width||atlas.naturalWidth,atlasHeight=atlas.height||atlas.naturalHeight;
   if(!frame||frame.x<0||frame.y<0||frame.w<=0||frame.h<=0||frame.x+frame.w>atlasWidth||frame.y+frame.h>atlasHeight)return null;
   const baselineMetadataValid=clip.baselineY===undefined||(Number.isFinite(clip.baselineY)&&clip.baselineY>=0&&clip.baselineY<=frame.h);
-  return {atlas,src:clip.src,sx:frame.x,sy:frame.y,sourceWidth:frame.w,sourceHeight:frame.h,baselineY:baselineMetadataValid?clip.baselineY:undefined,baselineMetadataInvalid:!baselineMetadataValid,flip,clip:key,frame:index,production:true,libraryId:library?.donorId??player.id,classification:library?.mode==='shared'?'derived-palette':'original-authored'};
+  return {atlas,src:clip.src,sx:frame.x,sy:frame.y,sourceWidth:frame.w,sourceHeight:frame.h,baselineY:baselineMetadataValid?clip.baselineY:undefined,baselineMetadataInvalid:!baselineMetadataValid,flip,clip:key,frame:index,production:true,libraryId:library?.donorId??player.id,positionNudge:authoredAlt?.nudge??null,classification:library?.mode==='shared'?'derived-palette':'original-authored'};
 }
 
 /** Compensate for a clip's authored source-pixel baseline while keeping the legacy ground point fixed. */
