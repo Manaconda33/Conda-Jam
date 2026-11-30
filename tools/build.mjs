@@ -39,6 +39,8 @@ const modules={
   './content/animation-assets.js':await wrapModule('content/animation-assets.js',manifestSource),
   './render/uniform-palette.js':await wrapModule('render/uniform-palette.js'),
   './render/animation-sprites.js':await wrapModule('render/animation-sprites.js'),
+  './render/anna-pickup-presentation.mjs':await wrapModule('render/anna-pickup-presentation.mjs'),
+  './render/anna-hand-anchors.mjs':await wrapModule('render/anna-hand-anchors.mjs'),
   './render/camera-tracking.js':await wrapModule('render/camera-tracking.js'),
   './render/jam-stage.js':await wrapModule('render/jam-stage.js'),
   './render/myth-dunk-scene.mjs':await wrapModule('render/myth-dunk-scene.mjs'),
