@@ -51,7 +51,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check entire trusted PR diff against v6 scoped policy
+      - name: Check entire trusted PR diff against v7 scoped policy
         shell: bash
         env:
           CAPTAIN_STUDIO_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -62,7 +62,8 @@ jobs:
           else
             node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
-          import { assertPullRequestEvolutionScope, V6_MODULE } from './tools/captain-studio/source-evolution-contract-v6.mjs';
+          import { assertPullRequestEvolutionScope, V7_MODULE } from './tools/captain-studio/source-evolution-contract-v7.mjs';
+          const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
           execFileSync('git', ['merge-base', '--is-ancestor', base, 'HEAD']);
@@ -74,7 +75,9 @@ jobs:
           // Historical v3 call shape: assertPullRequestEvolutionScope(base, paths, blobs)
           const v6Installed = execFileSync('git', ['ls-tree', '--name-only', base, '--', V6_MODULE],
             {encoding:'utf8'}).trim() === V6_MODULE;
-          console.log(JSON.stringify(assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed}), null, 2));
+          const v7Installed = execFileSync('git', ['ls-tree', '--name-only', base, '--', V7_MODULE],
+            {encoding:'utf8'}).trim() === V7_MODULE;
+          console.log(JSON.stringify(assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed,v7Installed}), null, 2));
           NODE
           fi
 
