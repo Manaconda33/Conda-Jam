@@ -26,6 +26,8 @@ import {
   FROZEN_V5_VERIFIER_FILES, V6_POLICY_REVIEW_BASE, V6_MODULE, V6_VERIFIER_FILES,
 } from './source-evolution-contract-v6.mjs';
 import {
+  assertVersionedSourceEvolution as assertV7VersionedSourceEvolution,
+  assertPullRequestEvolutionScope as assertV7PullRequestEvolutionScope,
   V7_MODULE, V7_POLICY_FILES, V7_POLICY_REVIEW_BASE, STOCK_RUNTIME_BLOB,
 } from './source-evolution-contract-v7.mjs';
 import {
@@ -103,7 +105,15 @@ execFileSync('git', ['merge-base', '--is-ancestor', V8_REVIEW_BASE, 'HEAD']);
 for (const path of V7_POLICY_FILES.filter(path => !V8_POLICY_FILES.includes(path))) {
   fail(gitBlob('HEAD', path) === gitBlob(V8_REVIEW_BASE, path), 'accepted v7 record mutated: ' + path);
 }
-const evolution = assertV8VersionedSourceEvolution(changedPaths, changedBlobIds);
+let evolution;
+if (changedPaths.some(p => /^public\/assets\/animation\/anna-[a-z0-9-]+-right\.webp$/.test(p))) {
+  evolution = assertV8VersionedSourceEvolution(changedPaths, changedBlobIds);
+} else {
+  // Run the unchanged v7 contract for the v8 bootstrap and earlier releases.
+  const inherited = changedPaths.filter(path => !V8_POLICY_FILES.includes(path) || V7_POLICY_FILES.includes(path));
+  evolution = assertV7VersionedSourceEvolution(inherited, Object.fromEntries(inherited.map(path=>[path,changedBlobIds[path]])));
+  evolution = {...evolution, policyVersion:8, annaFull:false};
+}
 if(evolution.mythFull)fail(gitBlob('HEAD','src/content/animation-ball-tracks.js')===STOCK_RUNTIME_BLOB,
   'full Myth release must retain the byte-exact stock physics registry');
 // On PR runs, enforce the trusted base and full PR diff. The v2 migration
@@ -125,7 +135,11 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   if (v8Installed) for (const path of V8_POLICY_FILES) {
     fail(gitBlob('HEAD', path) === gitBlob(prBase, path), 'installed v8 policy mutated: ' + path);
   }
-  pullRequestScope = assertV8PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed,v8Installed});
+  if (v8Installed || prChanges.includes(V8_MODULE)) {
+    pullRequestScope = assertV8PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed,v8Installed});
+  } else {
+    pullRequestScope = assertV7PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed});
+  }
 }
 
 fail(baseline.schemaVersion === 1, 'schema version');

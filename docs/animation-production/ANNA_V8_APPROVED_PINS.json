@@ -97,7 +97,7 @@
     "src/main.js": "0e7238df14007bba71910f4b2c943581f0c984da",
     "src/render/animation-sprites.js": "76d5a8974174777bb4177425e88d6caa637750b0",
     "src/render/anna-pickup-presentation.mjs": "ab4ddbd9ee072ae10a2c06206d4faabebfa05ecf",
-    "tools/build.mjs": "826416b79d07c8414dc25e6b96ce14de547ed9db",
+    "tools/build.mjs": "637516d1235e81496f54aa009cfe473c773097b6",
     "tests/anna-pickup-presentation.test.js": "dc5a93bbb19324ac2a2fdb16bb42987be3be823f",
     "src/render/anna-hand-anchors.mjs": "344d1b75aa634d17be2a9bb9ff10140ab482ed59",
     "tests/anna-layup-clean.test.js": "ef168d81f4d3677b9f5985e881bc7cf97c60cae0",

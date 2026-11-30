@@ -63,8 +63,8 @@ jobs:
           else
             node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
-          import { assertPullRequestEvolutionScope, V8_MODULE, V8_POLICY_FILES } from './tools/captain-studio/source-evolution-contract-v8.mjs';
-          const V7_MODULE = 'tools/captain-studio/source-evolution-contract-v7.mjs';
+          import { assertPullRequestEvolutionScope, V7_MODULE } from './tools/captain-studio/source-evolution-contract-v7.mjs';
+          const {assertPullRequestEvolutionScope: assertV8Scope, V8_MODULE, V8_POLICY_FILES} = await import('./tools/captain-studio/source-evolution-contract-v8.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -82,7 +82,10 @@ jobs:
           const v8Installed = execFileSync('git', ['ls-tree', '--name-only', base, '--', V8_MODULE],
             {encoding:'utf8'}).trim() === V8_MODULE;
           if (v8Installed && paths.some(path => V8_POLICY_FILES.includes(path))) throw Error('Installed v8 policy cannot change in a gameplay PR');
-          console.log(JSON.stringify(assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed,v7Installed,v8Installed}), null, 2));
+          const scope = v8Installed || paths.includes(V8_MODULE)
+            ? assertV8Scope(base, paths, blobs, {v6Installed,v7Installed,v8Installed})
+            : assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed,v7Installed});
+          console.log(JSON.stringify(scope, null, 2));
           NODE
           fi
 
