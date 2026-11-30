@@ -41,6 +41,7 @@ const modules={
   './render/animation-sprites.js':await wrapModule('render/animation-sprites.js'),
   './render/camera-tracking.js':await wrapModule('render/camera-tracking.js'),
   './render/jam-stage.js':await wrapModule('render/jam-stage.js'),
+  './render/myth-dunk-scene.mjs':await wrapModule('render/myth-dunk-scene.mjs'),
   './render/debug-diagnostics.js':await wrapModule('render/debug-diagnostics.js'),
   './render/court-geometry.js':await wrapModule('render/court-geometry.js'),
   './ui/box-score.js':await wrapModule('ui/box-score.js'),
