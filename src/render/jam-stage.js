@@ -169,11 +169,13 @@ export function stageMidcourtScreenX({cameraX=100,zoom=100,width=JAM_STAGE.viewp
 /**
  * Project the rim, endline-parallel backboard, and fully off-court stanchion.
  */
-export function stageHoopGeometry(end,{cameraX=100,zoom=100,width=JAM_STAGE.viewportWidth,height=JAM_STAGE.viewportHeight,viewDirection}={}){
+export function stageHoopGeometry(end,{cameraX=100,zoom=100,width=JAM_STAGE.viewportWidth,height=JAM_STAGE.viewportHeight,viewDirection,scopedDunkAmount=0}={}){
   const projectPoint=point=>projectJamStagePoint({...point,viewDirection});
   const [,worldY]=end.hoop;
-  const worldX=end.baseline+end.direction*JAM_STAGE.hoopRimBaselineOffsetWorld;
-  const boardWorldX=end.baseline+end.direction*JAM_STAGE.hoopBoardBaselineOffsetWorld;
+  const stockRimX=end.baseline+end.direction*JAM_STAGE.hoopRimBaselineOffsetWorld;
+  const shift=(end.hoop[0]-stockRimX)*scopedDunkAmount;
+  const worldX=stockRimX+shift;
+  const boardWorldX=end.baseline+end.direction*JAM_STAGE.hoopBoardBaselineOffsetWorld+shift;
   const zoomFactor=clamp(Number.isFinite(zoom)?zoom/100:1,.5,2);
   const depthScale=stageDepthScale(worldY);
   const scale=JAM_STAGE.hoopAssemblyScale*depthScale*zoomFactor;
