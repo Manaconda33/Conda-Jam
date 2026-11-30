@@ -23,11 +23,14 @@ import {
   V5_POLICY_REVIEW_BASE,
 } from './source-evolution-contract-v5.mjs';
 import {
-  assertVersionedSourceEvolution as assertV6VersionedSourceEvolution,
-  assertPullRequestEvolutionScope as assertV6PullRequestEvolutionScope,
-  assertCurrentPinnedSource as assertV6PinnedSource,
-  auditExpectations, exactLiveFindings, FROZEN_V5_VERIFIER_FILES, V6_POLICY_REVIEW_BASE, V6_MODULE,
+  FROZEN_V5_VERIFIER_FILES, V6_POLICY_REVIEW_BASE, V6_MODULE, V6_VERIFIER_FILES,
 } from './source-evolution-contract-v6.mjs';
+import {
+  assertVersionedSourceEvolution as assertV7VersionedSourceEvolution,
+  assertPullRequestEvolutionScope as assertV7PullRequestEvolutionScope,
+  assertCurrentPinnedSource as assertV7PinnedSource,
+  auditExpectations, exactLiveFindings, V7_MODULE, V7_POLICY_FILES, V7_POLICY_REVIEW_BASE, STOCK_RUNTIME_BLOB,
+} from './source-evolution-contract-v7.mjs';
 // Historical compatibility tokens (DOCUMENTATION ONLY, not executed). The
 // frozen v4 test asserts these v4 call sites; v5 supersedes them below, as the
 // v3 workflow kept v1/v2 path tokens as comments:
@@ -88,7 +91,14 @@ for (const path of FROZEN_V5_VERIFIER_FILES) {
   fail(gitBlob('HEAD', path) === gitBlob(V6_POLICY_REVIEW_BASE, path),
     'accepted v5 verifier evidence mutated: ' + path);
 }
-const evolution = assertV6VersionedSourceEvolution(changedPaths, changedBlobIds);
+execFileSync('git', ['merge-base', '--is-ancestor', V7_POLICY_REVIEW_BASE, 'HEAD']);
+for (const path of V6_VERIFIER_FILES.filter(path => !V7_POLICY_FILES.includes(path))) {
+  fail(gitBlob('HEAD', path) === gitBlob(V7_POLICY_REVIEW_BASE, path),
+    'accepted v6 record mutated: ' + path);
+}
+const evolution = assertV7VersionedSourceEvolution(changedPaths, changedBlobIds);
+if(evolution.mythFull)fail(gitBlob('HEAD','src/content/animation-ball-tracks.js')===STOCK_RUNTIME_BLOB,
+  'full Myth release must retain the byte-exact stock physics registry');
 // On PR runs, enforce the trusted base and full PR diff. The v2 migration
 // v3, v4 and v5 bootstraps alone may alter verifier files; later gameplay PRs are path-scoped.
 let pullRequestScope = null;
@@ -101,7 +111,9 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const prBlobs = Object.fromEntries(prChanges.map(path => [path, gitBlob('HEAD', path)]));
   const v6Installed = execFileSync('git', ['ls-tree', '--name-only', prBase, '--', V6_MODULE],
     {encoding:'utf8'}).trim() === V6_MODULE;
-  pullRequestScope = assertV6PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed});
+  const v7Installed = execFileSync('git', ['ls-tree', '--name-only', prBase, '--', V7_MODULE],
+    {encoding:'utf8'}).trim() === V7_MODULE;
+  pullRequestScope = assertV7PullRequestEvolutionScope(prBase, prChanges, prBlobs, {v6Installed,v7Installed});
 }
 
 fail(baseline.schemaVersion === 1, 'schema version');
@@ -116,14 +128,14 @@ for (const [path, expectedSha] of Object.entries(baseline.source.blobIds)) {
     'historical source pin drift at ' + path);
   // Only the corrected, byte-pinned PR22 variant may differ from the
   // original pinned source; any additional drift needs a new policy.
-  assertV6PinnedSource(path, expectedSha, gitBlob('HEAD', path), evolution.mythReceive);
+  assertV7PinnedSource(path, expectedSha, gitBlob('HEAD', path), evolution);
 }
 fail(baseline.strictAudit.referenceReportBlob === baseline.source.blobIds[baseline.strictAudit.referenceReport], 'tracked audit blob pin');
 fail(signatures.version === 1 && signatures.signatures.length === 746, 'identity baseline length');
 fail(JSON.stringify(signatures.signatureFields) === JSON.stringify(['code', 'athlete', 'direction', 'clip', 'classification']), 'signature schema');
 fail(signatures.signatures.length === new Set(signatures.signatures).size, 'duplicate expected signatures');
 
-const expectation = auditExpectations(baseline.strictAudit.expectations, evolution.mythReceive);
+const expectation = auditExpectations(baseline.strictAudit.expectations, evolution);
 const facts = {
   athletes: audit.athletes,
   actionsPerAthlete: audit.clipDefinitions,
@@ -151,7 +163,7 @@ const makeSignature = finding => signatures.signatureFields.map(key => {
 const actual = audit.errors.map(makeSignature);
 const expected = signatures.signatures;
 const actualSet = new Set(actual), expectedSet = new Set(expected);
-const liveExpected = exactLiveFindings(expected, evolution.mythReceive), liveSet = new Set(liveExpected);
+const liveExpected = exactLiveFindings(expected, evolution), liveSet = new Set(liveExpected);
 fail(actualSet.size === actual.length && actualSet.size === liveSet.size, 'missing or duplicate actual audit identities');
 fail(liveExpected.every(value => actualSet.has(value)), 'expected audit identity disappeared');
 fail(actual.every(value => liveSet.has(value)), 'new unexpected audit identity appeared');
@@ -199,6 +211,7 @@ console.log(JSON.stringify({
   inspectedClips: audit.inspectedClips,
   exactFindings: actualSet.size,
   mythReceive: evolution.mythReceive,
+  mythFull: evolution.mythFull,
   liveMissingAssignments: facts.missingClipAssignments,
   missingAssignments: matrixSet.size,
   incompleteCaptains: captains.size,
