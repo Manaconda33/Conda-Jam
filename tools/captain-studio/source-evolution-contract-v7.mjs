@@ -18,6 +18,17 @@ export const V7_POLICY_FILES = Object.freeze([
   'tools/captain-studio/verify-baseline.mjs',
 ]);
 
+// v7 follow-up: separately reviewed server MIME repair, no asset pin changes.
+export const V7_SERVER_REVIEW_BASE = '1f51fea0fce64a997e9af4fc7284420c12fbced6';
+export const SERVER_MODULE_PATH = 'tools/server.mjs';
+export const SERVER_MODULE_BLOB = 'b4fc3c524855ccd01598f73dcfd3944996bcacfc';
+export const V7_SERVER_REVIEW_PATHS = Object.freeze([
+  'docs/animation-production/CAPTAIN_STUDIO_V7_SERVER_MIME.md',
+  'tests/captain-studio-source-evolution-v7.test.js',
+  V7_MODULE,
+  SERVER_MODULE_PATH,
+]);
+
 // Exact, complete asset diff reviewed at f008ef279f2ccfa35d00c4a46a60f0b9d4184530.
 // Includes source lineage. The simulation registry is deliberately NOT part
 // of that diff: it must remain byte-identical to accepted main.
@@ -186,6 +197,14 @@ const binding = new Set(MYTH_RELEASE_SPRITE_PATHS);
 export function assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed=false,v7Installed=false}={}) {
   fail(sha(base), 'invalid trusted PR base');
   validate(paths,blobs);
+  if(base===V7_SERVER_REVIEW_BASE && paths.some(p=>V7_SERVER_REVIEW_PATHS.includes(p))) {
+    fail(v6Installed && v7Installed && paths.length===V7_SERVER_REVIEW_PATHS.length
+      && V7_SERVER_REVIEW_PATHS.every(p=>paths.includes(p)) && blobs[SERVER_MODULE_PATH]===SERVER_MODULE_BLOB,
+    'v7 server MIME repair must be standalone and exact');
+    return {policyVersion:7,verifierMigration:true,mythReceive:false,mythFull:false};
+  }
+  fail(!paths.includes(SERVER_MODULE_PATH) && !paths.includes('docs/animation-production/CAPTAIN_STUDIO_V7_SERVER_MIME.md'),
+    'server MIME repair requires its pinned review base');
   if(paths.some(p=>V7_POLICY_FILES.includes(p))) {
     fail(base===V7_POLICY_REVIEW_BASE && v6Installed && !v7Installed && paths.length===V7_POLICY_FILES.length && V7_POLICY_FILES.every(p=>paths.includes(p)), 'v7 bootstrap must be standalone on the pinned v6 base');
     return {policyVersion:7,verifierMigration:true,mythReceive:false,mythFull:false};
@@ -200,6 +219,11 @@ export function assertPullRequestEvolutionScope(base, paths, blobs, {v6Installed
 export function assertVersionedSourceEvolution(paths,blobs) {
   validate(paths,blobs);
   const mythFull=paths.some(p=>binding.has(p));
+  const mimeRepair=paths.some(p=>p===SERVER_MODULE_PATH||p==='docs/animation-production/CAPTAIN_STUDIO_V7_SERVER_MIME.md');
+  fail(!mythFull||mimeRepair,'full Myth requires the tested server MIME repair');
+  if(mimeRepair)fail(V7_SERVER_REVIEW_PATHS.every(p=>paths.includes(p)) && blobs[SERVER_MODULE_PATH]===SERVER_MODULE_BLOB,
+    'server MIME proof missing or drifted');
+
   const fullPaths=Object.keys(FULL_MYTH_BLOBS);
   if(mythFull) {
     // Separate the known pinned release diff from earlier authorized history.
@@ -208,7 +232,7 @@ export function assertVersionedSourceEvolution(paths,blobs) {
     assertExactRelease(fullPaths,Object.fromEntries(fullPaths.map(p=>[p,blobs[p]])),FULL_MYTH_BLOBS);
   }
   const consumed=new Set(mythFull?fullPaths:[]);
-  const inherited=paths.filter(p=>(!V7_POLICY_FILES.includes(p)||V6_VERIFIER_FILES.includes(p))&&(!consumed.has(p)||Object.hasOwn(MYTH_RECEIVE_BLOBS,p)));
+  const inherited=paths.filter(p=>!V7_SERVER_REVIEW_PATHS.includes(p)&&(!V7_POLICY_FILES.includes(p)||V6_VERIFIER_FILES.includes(p))&&(!consumed.has(p)||Object.hasOwn(MYTH_RECEIVE_BLOBS,p)));
   const inheritedBlobs=Object.fromEntries(inherited.map(p=>[p,mythFull&&consumed.has(p)?MYTH_RECEIVE_BLOBS[p]:blobs[p]]));
   const v6=assertV6Evolution(inherited,inheritedBlobs);
   fail(!mythFull||v6.mythReceive,'full Myth release must preserve the accepted pilot');
