@@ -1,3 +1,4 @@
+import {annaPickupArtTick} from './anna-pickup-presentation.mjs';
 import { animationClips, sampleAnimation } from '../core/animation.js';
 import { supportingAnimationLibraries } from '../content/supporting-animation-libraries.js';
 import { paletteVariantFor } from './uniform-palette.js';
@@ -19,6 +20,8 @@ export function ballDrawDepth(ball,players){
   if(target&&Math.hypot(target.x-ball.x,target.y-ball.y)<6)return target.y-target.z*.05+.01;
   const poke=ball.mode==='loose'&&ball.lastTouch==='myth'&&players.find(p=>p.id==='myth'&&p.animation?.renderCue==='poke-recovery'&&p.animation.tick<=1);
   if(poke&&Math.hypot(poke.x-ball.x,poke.y-ball.y)<4.5)return Math.max(ball.y-.5,poke.y-poke.z*.05+.01);
+  const annaPoke=ball.mode==='loose'&&ball.lastTouch==='anna'&&players.find(p=>p.id==='anna'&&p.animation?.clip==='steal'&&p.animation.action?.kind==='catch'&&p.animation.tick<=1);
+  if(annaPoke&&Math.hypot(annaPoke.x-ball.x,annaPoke.y-ball.y)<4.5)return Math.max(ball.y-.5,annaPoke.y-annaPoke.z*.05+.01);
   return ball.y-.5;
 }
 
@@ -51,10 +54,11 @@ export function selectProductionSprite(player, {manifest,images,libraries=suppor
   if(!clip?.reviewed)return null;
   let atlas=images.get(clip.src);if(!atlas?.complete||!atlas.naturalWidth)return null;
   if(library?.mode==='shared')atlas=paletteVariantFor(atlas,clip.src,library.sourcePalette,player.palette,clip.frames,library.maskProfile,key);
-  const sampledFrame=sampleAnimation(key,tick).frame;
+  if(player.id==='anna'&&key==='steal'&&Number.isInteger(player.annaPaintTick))tick=player.annaPaintTick;
+  const sampledFrame=sampleAnimation(key,annaPickupArtTick(player,key,tick,clip)).frame;
   const targetFrames=animationClips[key].frames.length;
   const index=clip.frames.length===targetFrames?sampledFrame:Math.round(sampledFrame*(clip.frames.length-1)/Math.max(1,targetFrames-1));
-  const authoredAlt=player.id==='myth'&&['dunk-windmill','alley-oop-reverse'].includes(key)
+  const authoredAlt=(player.id==='myth'&&['dunk-windmill','alley-oop-reverse'].includes(key)||player.id==='anna'&&(/^(dunk-|alley-oop-)/.test(key)))
     ?clip.presentation?.[stage?'stage':'classic']?.[tick]:null;
   const frame=authoredAlt??clip.frames[index],atlasWidth=atlas.width||atlas.naturalWidth,atlasHeight=atlas.height||atlas.naturalHeight;
   if(!frame||frame.x<0||frame.y<0||frame.w<=0||frame.h<=0||frame.x+frame.w>atlasWidth||frame.y+frame.h>atlasHeight)return null;
