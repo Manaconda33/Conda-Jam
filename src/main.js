@@ -1,4 +1,4 @@
-import {scopedDunkScene} from './render/myth-dunk-scene.mjs';
+import {scopedDunkScene, mythHeldBallPresentation, mythContactNudge, settleMythLooseBall} from './render/myth-dunk-scene.mjs';
 const dunkSceneMemory=new WeakMap();
 let dunkScene=null;
 import { teams, validateLeague } from './content/teams.js';
@@ -21,6 +21,7 @@ import { gamepadButtonLabels, normalizeGamepadButtons, readGamepadActions, readG
 
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false});
 const stageBallLiftMemo=new WeakMap();
+const mythBallHandoff=new WeakMap();
 const stageShadowOriginMemo=new WeakMap();
 const screenStart=$('start-screen'), screenGame=$('game-screen'), homeSelect=$('home-team'),awaySelect=$('away-team'),homeLineup=$('home-lineup'),awayLineup=$('away-lineup');
 const captainAtlas=new Image();captainAtlas.src='./public/assets/captain-portrait-atlas-lossless.webp';const eIndigoPortrait=new Image();eIndigoPortrait.src='./public/assets/captain-portraits/e-indigo.webp';const teamCrestAtlas=new Image();teamCrestAtlas.src='./public/assets/team-crest-atlas-lossless.webp';
@@ -538,6 +539,8 @@ function drawRosterGameSprite(p,player,x,y,scale,bob,sprite,stageScale){
   const spriteHeight=78*spriteScale,spriteWidth=64*spriteScale*(sourceWidth/sourceHeight/.82);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=p.anim==='knockdown'?.86:1;
   const baselineOffsetY=productionSpriteBaselineOffsetY(sprite,spriteHeight);
   if(sprite.positionNudge)ctx.translate(sprite.positionNudge[0]*spriteWidth/sourceWidth,sprite.positionNudge[1]*spriteHeight/sourceHeight);
+  const mythNudge=sprite.production&&p.id==='myth'?mythContactNudge(p.animation,stagePreview):null;
+  if(mythNudge)ctx.translate(mythNudge[0]*spriteWidth/sourceWidth,mythNudge[1]*spriteHeight/sourceHeight);
   ctx.drawImage(atlas,sx,sy,sourceWidth,sourceHeight,-spriteWidth/2,-spriteHeight+7*cameraZoom/100+baselineOffsetY,spriteWidth,spriteHeight);
   if(p.anim==='run'){ctx.strokeStyle='#c6f4f2a0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-spriteWidth*.34,-spriteHeight*.2);ctx.lineTo(-spriteWidth*.45,-spriteHeight*.2);ctx.moveTo(-spriteWidth*.3,-spriteHeight*.36);ctx.lineTo(-spriteWidth*.4,-spriteHeight*.36);ctx.stroke()}
   if(player.number){ctx.font='bold 6px monospace';ctx.textAlign='center';ctx.lineWidth=1.5;ctx.strokeStyle='#172033';ctx.strokeText(String(player.number),0,-spriteHeight*.48);ctx.fillStyle='#fff1aa';ctx.fillText(String(player.number),0,-spriteHeight*.48);ctx.textAlign='left'}
@@ -563,19 +566,29 @@ function drawAthleteOverlays(p,player,x,y,generated=false,stageScale=1){
   if(Math.abs(x-240)<80&&(p.hasBall||controlled.includes(p.id))){ctx.fillStyle='#f7ebd0';ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillText(p.name,x,y+18);ctx.textAlign='left'}
 }
 function drawBall(b){
-  if(b.mode==='dead')return;
-  const owner=match.players.find(p=>p.id===(b.mode==='carried'?b.ownerId:b.mode==='pass'?b.aerialTargetId:null)),source=stagePreview&&['shot','dunk'].includes(b.mode)?match.players.find(p=>p.id===b.lastTouch):null,[projectedX,groundY]=project(b.x,b.y,0),dunkSource=isStageDunkAttack(owner?.animation?.clip)?owner:isStageDunkAttack(source?.animation?.clip)?source:null,x=projectedX+(stagePreview&&dunkSource?stageDunkContactOffsetPixels(dunkSource.z,dunkSource.facing):0),sizeScale=cameraZoom/100,flightScale=stagePreview?(isStageDunkAttack(owner?.animation?.clip)?1.82:1.62):1;
-  const rawHeight=ballHeightPixels(b,owner);let projectedHeight=rawHeight*flightScale;
+  if(b.mode==='dead'){mythBallHandoff.delete(match);return;}
+  const owner=match.players.find(p=>p.id===(b.mode==='carried'?b.ownerId:b.mode==='pass'?b.aerialTargetId:null)),source=stagePreview&&['shot','dunk'].includes(b.mode)?match.players.find(p=>p.id===b.lastTouch):null,display=mythHeldBallPresentation(b,owner),[projectedX,groundY]=project(display.x,display.y,0),dunkSource=isStageDunkAttack(owner?.animation?.clip)?owner:isStageDunkAttack(source?.animation?.clip)?source:null,x=projectedX+(stagePreview&&dunkSource?stageDunkContactOffsetPixels(dunkSource.z,dunkSource.facing):0),sizeScale=cameraZoom/100,flightScale=stagePreview?(isStageDunkAttack(owner?.animation?.clip)?1.82:1.62):1;
+  const rawHeight=ballHeightPixels(display,owner);let projectedHeight=rawHeight*flightScale;
   if(stagePreview&&owner)projectedHeight=stageBallHeightPixels(rawHeight,owner.z,flightScale);
   else if(stagePreview&&source){const key=b.attemptId??`${b.mode}:${b.lastTouch}`;let memo=stageBallLiftMemo.get(b);if(!memo||memo.key!==key){memo={key,correction:source.z*(JAM_STAGE.actorElevationPixelsPerWorld-7*flightScale)};stageBallLiftMemo.set(b,memo)}projectedHeight+=memo.correction;}
-  let y=groundY-projectedHeight*sizeScale,sx=x;const sy=groundY,r=(stagePreview?JAM_STAGE.ballDiameterPixels/2:5.2)*sizeScale;if(stagePreview&&b.mode==='dunk'){const releaseHoop=courtMarkings(court).ends.reduce((best,end)=>Math.abs(end.hoop[0]-b.x)<Math.abs(best.hoop[0]-b.x)?end:best),rim=stageHoopGeometry(releaseHoop,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection});sx=rim.rimX;y=rim.rimY;}
+  let y=groundY-projectedHeight*sizeScale,sx=x;const sy=groundY,r=(stagePreview?JAM_STAGE.ballDiameterPixels/2:5.2)*sizeScale;if(!stagePreview&&b.mode==='dunk'&&b.lastTouch==='myth'&&match.players.some(p=>p.id==='myth'&&mythContactNudge(p.animation,false))){y=groundY-ballHeightPixels({z:2.6})*sizeScale;}
+  if(!stagePreview&&display!==b&&b.mode==='carried'&&owner){const shift=mythContactNudge(owner.animation,false),athlete=rosterDirectory.get(owner.id)?.athlete;if(shift&&athlete&&owner.animation.tick>=14){const k=athleteVisualScale(athlete,cameraZoom)*(.9+Math.max(0,Math.min(100,owner.y))*.0018);sx+=owner.facing*shift[0]*64/ .82/96*k;y+=shift[1]*78/96*k;}}if(stagePreview&&b.mode==='dunk'){const releaseHoop=courtMarkings(court).ends.reduce((best,end)=>Math.abs(end.hoop[0]-b.x)<Math.abs(best.hoop[0]-b.x)?end:best),rim=stageHoopGeometry(releaseHoop,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection});sx=rim.rimX;y=rim.rimY;}
   if(dunkScene?.amount>0){
     const rim=ballHeightPixels({z:2.6})*JAM_STAGE.hoopRimElevationScale;
-    const z=Math.max(0,b.z);
+    const z=Math.max(0,display.z);
     const height=Math.min(z,2.6)*rim/2.6+Math.max(0,z-2.6)*8;
     sx+=(projectedX-sx)*dunkScene.amount;
     y+=(groundY-height*sizeScale-y)*dunkScene.amount;
   }
+  const handoff=mythBallHandoff.get(match);
+  const interrupted=b.mode==='loose'&&match.players.some(p=>p.id==='myth'&&p.animation?.clip==='fall');
+  if(display!==b||interrupted&&handoff){
+    const view=ctx.getTransform(),target=[view.a*sx+view.e,view.d*y+view.f];
+    const next=settleMythLooseBall(handoff,target,r*view.a,match.possessionAge,display!==b,interrupted);
+    mythBallHandoff.set(match,next);
+    sx=(next.point[0]-view.e)/view.a;
+    y=(next.point[1]-view.f)/view.d;
+  }else mythBallHandoff.delete(match);
   ctx.fillStyle='#170e18a0';ctx.beginPath();ctx.ellipse(sx,sy+2,stagePreview?11:6,stagePreview?3.6:2,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.shadowColor='#ffe28a';ctx.shadowBlur=stagePreview?11:7;circle(sx,y,r,'#f6a33d');ctx.restore();ctx.strokeStyle='#713b25';ctx.lineWidth=stagePreview?1.5:1;ctx.beginPath();ctx.arc(sx,y,r*.78,-.8,.8);ctx.moveTo(sx-r*.8,y);ctx.quadraticCurveTo(sx,y+2,sx+r*.8,y);ctx.stroke();
 }
 function drawHudPlayerCard(player,x,teamColors){
