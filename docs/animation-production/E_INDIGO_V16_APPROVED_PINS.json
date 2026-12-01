@@ -1,0 +1,379 @@
+{
+  "base": "30027d7ad1292e5876171f4a9be6d9e2e66f0132",
+  "rows": [
+    {
+      "clip": "fall",
+      "direction": "left"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "left"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "left"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "left"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "left"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "left"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "left"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "left"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "left"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "left"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "left"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "left"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "left"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "left"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "tools/generate-art/studio/e-indigo/production/fall-left-source-v1.png": "411d497f433d489ab7d8fdd190863ea91f4e121e",
+    "public/assets/animation/e-indigo-fall-left.webp": "76ee27dd4fd652072abe03d9e232c3f0ee358200",
+    "tools/generate-art/studio/e-indigo/production/fall-right-source-v1.png": "6e28d06209e9d93ecc834c4fc59385d14e31b9f3",
+    "public/assets/animation/e-indigo-fall-right.webp": "85ac099455d954e3964cd4ca44d48b4f7e1f8b2e",
+    "tools/generate-art/studio/e-indigo/production/celebrate-left-source-v1.png": "2f4fc506757d3f1b24ee49dbf113f39d16d0aae2",
+    "public/assets/animation/e-indigo-celebrate-left.webp": "c404a0bf843510ccabf74f266c4ea647e9de1e3a",
+    "tools/generate-art/studio/e-indigo/production/celebrate-right-source-v1.png": "764b5bed4f5d9e154ca79b55adf5dbc2d6a2897e",
+    "public/assets/animation/e-indigo-celebrate-right.webp": "e72521ecff7c44c7a65003c588b55ba6112c8031",
+    "src/main.js": "4ca473fbaafd614fc464b294f5c1398129602a34",
+    "src/render/animation-sprites.js": "93f084aa54d0ac1e05dc6d3373bdb2d3d97875ac",
+    "src/render/e-indigo-jumper-presentation.mjs": "c064c0eb582f1d825a5bb6dacffb362aa9642c5f",
+    "tests/e-indigo-jumper-presentation.test.mjs": "2b9b3c10d705cbd32e7cd22e14f7e647f5a896df",
+    "tools/generate-art/studio/e-indigo/production/shoot-left-source-v3.png": "f77546e8e475cf2790aecdf5abe757cac3778f67",
+    "tools/generate-art/studio/e-indigo/production/shoot-left-early-bridge.png": "16f98c8ed7355504ba8e92f1d8279caacde18233",
+    "public/assets/animation/e-indigo-shoot-left.webp": "16c2bd2ccb3181fdbea24ac96cfd0e5633e616e1",
+    "tools/generate-art/studio/e-indigo/production/shoot-right-source-v1.png": "aea85db52b6445a1df27e5158014b7b4026de29f",
+    "tools/generate-art/studio/e-indigo/production/shoot-right-early-bridge.png": "cf50e5a99f45629af8e6b5b573c234c170a9ecc1",
+    "public/assets/animation/e-indigo-shoot-right.webp": "b0a352bcc236be9635a1c144ed66f971999183f0",
+    "src/render/e-indigo-block-presentation.mjs": "4c9bee23369860bf5ac439e3717f983619f8439a",
+    "tests/e-indigo-block-presentation.test.mjs": "078d7c4784f569a6d06a793975059de1d3787977",
+    "tools/generate-art/studio/e-indigo/production/block-left-source-v1.png": "f6ace3c7a2511fa65ac61791ff907a3bf2697fbe",
+    "public/assets/animation/e-indigo-block-left.webp": "65df524727bb207f4e7f5926de80271ac85f8318",
+    "tools/generate-art/studio/e-indigo/production/block-right-source-v1.png": "4a888a2c78f542dc15580602e983f6300fe0dfaa",
+    "public/assets/animation/e-indigo-block-right.webp": "d6855978f84a3e2c9dc17b20f067167e7e587871",
+    "src/render/e-indigo-hand-presentation.mjs": "333afe61faa1b42c8def1a109ef7a2e06c2b7c10",
+    "tests/e-indigo-hand-presentation.test.mjs": "4acc0f8c0b1640495d338ac993f04e5ee8ec8974",
+    "tools/generate-art/studio/e-indigo/production/receive-left-source-v1.png": "e9881675bcbed7d3a3ff63bc0ee0883900720db3",
+    "tools/generate-art/studio/e-indigo/production/receive-left-bridge.png": "7337c8e314e092606c19decb958aeafaaad8e23f",
+    "public/assets/animation/e-indigo-receive-left.webp": "63cec548903dfb26c3c987bb88d4c14bed0e023b",
+    "tools/generate-art/studio/e-indigo/production/receive-right-source-v1.png": "be375da726d571812b68ff262adabf8eb042a6bf",
+    "tools/generate-art/studio/e-indigo/production/receive-right-bridge.png": "b079c6ef27920a0bbf0ad80face5e6f00206c0e2",
+    "public/assets/animation/e-indigo-receive-right.webp": "fe1cbe91395b74ad9f5abc8e93ec041addaee040",
+    "tools/generate-art/studio/e-indigo/production/pickup-left-source-v1.png": "cd6fb64610005b05050dde78334bf68f6c634bdb",
+    "tools/generate-art/studio/e-indigo/production/pickup-left-bridge.png": "8dfb83eacf1dcfc8e433eabb943eb6a98e837d8f",
+    "public/assets/animation/e-indigo-pickup-left.webp": "196cc3a5d1df6e9e06d4d69d1c2f8159a4eb7a78",
+    "tools/generate-art/studio/e-indigo/production/pickup-right-source-v1.png": "41efe5c9ebdb8ef480b3bb59f416f2751f19e1a9",
+    "tools/generate-art/studio/e-indigo/production/pickup-right-bridge.png": "3a16b9a9c140210ee8128ececefbe5af3b3ea097",
+    "public/assets/animation/e-indigo-pickup-right.webp": "41167175387132254739dda67ea979d71884a733",
+    "src/render/e-indigo-skill-presentation.mjs": "0858cff7805e8eef30a5aeb0a5fd4276162e60c5",
+    "tests/e-indigo-skill-presentation.test.mjs": "ce00858b5581a1e3bea1837182f99dbec48a5702",
+    "tools/generate-art/studio/e-indigo/production/pass-left-source-v1.png": "6dd0847ae48449e05d3dd88a01425432673ac5e6",
+    "tools/generate-art/studio/e-indigo/production/pass-left-bridge.png": "a919e2e4578596655afd045d1ae510820b29afad",
+    "public/assets/animation/e-indigo-pass-left.webp": "669a2f2be21c7c95fc1f2544107007153c527f94",
+    "tools/generate-art/studio/e-indigo/production/pass-right-source-v1.png": "fb15aa5c8500607c536463268c2644875e4c9c60",
+    "tools/generate-art/studio/e-indigo/production/pass-right-bridge.png": "d954e7edccae439e4f1579203df4a047b95a9474",
+    "public/assets/animation/e-indigo-pass-right.webp": "5ff58f311b28ff95f50b0c3b8b2c12505c337c3d",
+    "tools/generate-art/studio/e-indigo/production/rebound-left-source-v1.png": "3d2f7c8189a2ca6fab2710fbfa888a8422f2d847",
+    "tools/generate-art/studio/e-indigo/production/rebound-left-bridge.png": "87962618b278c27f56b4f1cb55d60a315c1db856",
+    "public/assets/animation/e-indigo-rebound-left.webp": "6d982f60065234c39af0a5e0f5cc26d2942da6b3",
+    "tools/generate-art/studio/e-indigo/production/rebound-right-source-v1.png": "7a7ea10c175e381c3d4fcc0359d587c90a0a497f",
+    "tools/generate-art/studio/e-indigo/production/rebound-right-bridge.png": "f67268995e9a2a6eea95cbbb01cfa9be14a5a53c",
+    "public/assets/animation/e-indigo-rebound-right.webp": "508d5cf29d1a8ffb11fd34a76d5a93cab3f936c9",
+    "src/render/e-indigo-power-presentation.mjs": "1d5a42a071e667b22e59810211c31ace7ad0ccba",
+    "tests/e-indigo-power-presentation.test.mjs": "05c7b62e7e8fd0000fa5ff83b10e1fae3bf217e6",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-left-source-v1.png": "4f6b5a1ded87b93f1c69367f96501207f647c3c2",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-left-contact.png": "812196d0f402b7295f57b2e1b43f4720b0816751",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-left-bridge.png": "c29eb4262373883d5bd90d6d9ea6abee1d3ec05c",
+    "public/assets/animation/e-indigo-dunk-power-left.webp": "9076a172252d9445f5bd8a27b0b0d00e9e53a0da",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-right-source-v1.png": "88daf140785d0f50d246a464609f3d3a3bc56bba",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-right-contact.png": "5e1e8875498299960ff1f692a2b021770e1f5ad6",
+    "tools/generate-art/studio/e-indigo/production/dunk-power-right-bridge.png": "4de5a5529be58ed46a6ad80f1cd5da21657539bc",
+    "public/assets/animation/e-indigo-dunk-power-right.webp": "fdb301d456f4862c1c0f40a879d04d0e760a1fa7",
+    "tools/generate-art/studio/e-indigo/production/push-left-source-v1.png": "25b56529c3188ea459f0efe450210d9413ff7594",
+    "public/assets/animation/e-indigo-push-left.webp": "b35b27fe14d73908db79d702ab4e90305c2124d1",
+    "tools/generate-art/studio/e-indigo/production/push-right-source-v1.png": "b6ed59474bc4bccd072b40fc5302a6ae648bbd8e",
+    "public/assets/animation/e-indigo-push-right.webp": "e051c6b8884eda72c7388fbc81e3553a34d2e4fb",
+    "src/render/e-indigo-layup-presentation.mjs": "bb681b6f848653bbccab900700fe21851474e6d1",
+    "tests/e-indigo-layup-presentation.test.mjs": "eb0fb7caf9cae256926622875e62b13c9dc3ca35",
+    "tools/generate-art/studio/e-indigo/production/layup-left-source-v1.png": "2704a9474ada6a3e0e99d07d4fddd20e1c4fa50e",
+    "public/assets/animation/e-indigo-layup-left.webp": "c1d2eeed97361e34717ed3f03de4627d26a4b23a",
+    "tools/generate-art/studio/e-indigo/production/layup-right-source-v1.png": "5420af442682f23e8095390fd142bba9a426b775",
+    "public/assets/animation/e-indigo-layup-right.webp": "937ec699bb52b5760451dc5fe6ac29e900a8a386",
+    "src/render/e-indigo-variant-pass-presentation.mjs": "6c06082bfdb16a7b2d8c33c0c6c7f2957d95f9fc",
+    "tests/e-indigo-variant-pass-presentation.test.mjs": "0731545ed8a85d7d7cb02985752c76e6091e8377",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-left-source-v1.png": "eaa193597caa88b45da9c430751a9c42f06fc19e",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-left-bridge.png": "84f75f352686630a95bfecdacb4b42fefbe8fc1e",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-left-prelaunch.png": "782dbc5d67bb9ee1a014cb5113136dbff560c7fb",
+    "public/assets/animation/e-indigo-pass-overhead-left.webp": "2582d412606297ee78df02e42da1f1fbfce83d32",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-right-source-v1.png": "d9a8ff0863c53572f32e009c9a056af46afeef36",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-right-bridge.png": "af963435f2591b14e59535ff2fe28f8d74400fd4",
+    "tools/generate-art/studio/e-indigo/production/pass-overhead-right-prelaunch.png": "8a4b1e1ebd69d04428a79b3cb3df10939c390f82",
+    "public/assets/animation/e-indigo-pass-overhead-right.webp": "3c146542435cb7719821148b2b147d0e2221d5ef",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-left-source-v1.png": "c1e0bfd932bb7acc41c0d1dfa4b3bae0d55a599c",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-left-bridge.png": "ffdb351eae6643c1858ff15a9a15c715f86c7173",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-left-prelaunch.png": "a011b535deea15e5bc71b4d92da0ce97ac8759e9",
+    "public/assets/animation/e-indigo-pass-behind-left.webp": "413541a3f1ba9d3f30fd30ee2c3d9b1a4f481040",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-right-source-v1.png": "1ef8df356cfbe8c44a048086ad714fee2fdff2d0",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-right-bridge.png": "e6913918fb36f933f65b9712b7506884edf94d9a",
+    "tools/generate-art/studio/e-indigo/production/pass-behind-right-prelaunch.png": "6af7d7de6fd49a99554d2e2850fdcf4eb60bc5ff",
+    "public/assets/animation/e-indigo-pass-behind-right.webp": "2528ca21d11d37ea5dd7d9f01c781f804023fc62",
+    "src/render/e-indigo-steal-presentation.mjs": "985cb814f495180a20d5a472620955118d1f9277",
+    "tests/e-indigo-steal-presentation.test.mjs": "2aba6a2932cbc51c450bf7af786ccd84c3214b41",
+    "tools/generate-art/studio/e-indigo/production/steal-left-source-v1.png": "896bb27aff6df087614264f3b3c5141d6c6cc0a0",
+    "tools/generate-art/studio/e-indigo/production/steal-left-bridge.png": "9082eddb3462a5a77c317a036ba97849169d10dd",
+    "public/assets/animation/e-indigo-steal-left.webp": "18d0119045896bedc808fb254a71e27bd366d8e6",
+    "tools/generate-art/studio/e-indigo/production/steal-right-source-v1.png": "981812c308808bb65773bd0eba3aadd5abc182c3",
+    "tools/generate-art/studio/e-indigo/production/steal-right-bridge.png": "9a958346fd37178d91bc3b136b08ab28609a5997",
+    "public/assets/animation/e-indigo-steal-right.webp": "8ea9f46035a7a34b10fbd6f6eea178d6697d2b01",
+    "src/render/e-indigo-reverse-layup-presentation.mjs": "1d4a65965fe6351e89a30023712350986a8a183a",
+    "tests/e-indigo-reverse-layup-presentation.test.mjs": "c75c4e4d21c419c9b572e3940bbc8f04e8f727eb",
+    "tools/generate-art/studio/e-indigo/production/layup-reverse-left-source-v1.png": "f55a0ad8ed5a127ab2c0848db30fa2d8202f662b",
+    "tools/generate-art/studio/e-indigo/production/layup-reverse-left-bridge.png": "fbcd5dc36a769373098d0587a9e048aa44d839ec",
+    "public/assets/animation/e-indigo-layup-reverse-left.webp": "dbd7cbdfb4ec2bd6d03c14e73b5d9c3cbb9d6cd4",
+    "tools/generate-art/studio/e-indigo/production/layup-reverse-right-source-v1.png": "887529baa59b18b118145cecb64b78b0e173ad04",
+    "tools/generate-art/studio/e-indigo/production/layup-reverse-right-bridge.png": "aa7efc45396101e28a532ccfaa218996e555334d",
+    "public/assets/animation/e-indigo-layup-reverse-right.webp": "9f460e3466246ba2ffee8adf15fc7eaf08b105db",
+    "src/render/e-indigo-dunk-variants-presentation.mjs": "f8bd3067c8a72eb2b94365e3c712ac92e3f0ed6d",
+    "tests/e-indigo-dunk-variants-presentation.test.mjs": "de463a296abc1cae93258232add717a2dfc30698",
+    "tools/generate-art/studio/e-indigo/production/dunk-reverse-left-source-v1.png": "c060a48b0e02ac44d1e9869bc3df6fb2704ddc9e",
+    "tools/generate-art/studio/e-indigo/production/dunk-reverse-left-contact.png": "f921c83ad2937f75331cef0f5f808d28f3b48f0d",
+    "public/assets/animation/e-indigo-dunk-reverse-left.webp": "f463505f889f1bc67d5ad2a6c663e69c3a5d352a",
+    "tools/generate-art/studio/e-indigo/production/dunk-reverse-right-source-v1.png": "605baa1851872bae9163810a008f8d3a2bab384b",
+    "tools/generate-art/studio/e-indigo/production/dunk-reverse-right-contact.png": "00dae66aca0ececc4a07d28749660ff33bf6a383",
+    "public/assets/animation/e-indigo-dunk-reverse-right.webp": "c93d2dfb69ce6ec28863012b215f80548480e9db",
+    "tools/generate-art/studio/e-indigo/production/dunk-windmill-left-source-v1.png": "32d627c8a5d862b337e1f0aa1225c535534acd49",
+    "tools/generate-art/studio/e-indigo/production/dunk-windmill-left-contact.png": "a2e387a7a139ccef4f2268c2e9dbc23f0d21f3c1",
+    "public/assets/animation/e-indigo-dunk-windmill-left.webp": "2ae7392158557054ddc2ebe87a8dc8ee6453229d",
+    "tools/generate-art/studio/e-indigo/production/dunk-windmill-right-source-v1.png": "1e014bdd9fc5cfa2e24bbabd5e59db410e58ac62",
+    "tools/generate-art/studio/e-indigo/production/dunk-windmill-right-contact.png": "c4c187beae617d45e33c3de73d3095ccbb073538",
+    "tools/generate-art/studio/e-indigo/production/dunk-windmill-right-bridge.png": "aae94f66e6d73cd082f9ab9700f2fd382f47867d",
+    "public/assets/animation/e-indigo-dunk-windmill-right.webp": "688a5d313448199552332a7265a08a0d838bc755",
+    "tools/generate-art/studio/e-indigo/production/dunk-clutch-left-source-v1.png": "7aa3058542c465034dc7d40929b05dcf80f4d55a",
+    "tools/generate-art/studio/e-indigo/production/dunk-clutch-left-contact.png": "d41e66a80021b11f4fc3e71f6b900bca1601fa05",
+    "public/assets/animation/e-indigo-dunk-clutch-left.webp": "479c619a308248dc2a4b6059cc7c3489a60b08ae",
+    "tools/generate-art/studio/e-indigo/production/dunk-clutch-right-source-v1.png": "d738c5e7dbf1dc04c122d49d7b7c2e6cafc51155",
+    "tools/generate-art/studio/e-indigo/production/dunk-clutch-right-contact.png": "be8c8d494259673ef68077a26515cfbb733dcf10",
+    "public/assets/animation/e-indigo-dunk-clutch-right.webp": "c0ee31007edec95671919b4776ac7643e6686cb9",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-left-source-v1.png": "a47fae95cfa7e3060f4da82ea83f8327ba829f1a",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-left-contact.png": "93f0b92ed9d6c9063f78d2d67ec6f4f385ab99b6",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-left-catch.png": "c72fbc35a911afea3e19256b805bff2b2469f361",
+    "public/assets/animation/e-indigo-alley-oop-power-left.webp": "efe07a7aa5a1e9880ac3bae5cd182485a9edd2f9",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-right-source-v1.png": "e963e477db4dfd699f3226acb7d8150fd561a894",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-right-contact.png": "b59133b00cd7c6cf0065ebaec5575c9e50b099cb",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-power-right-catch.png": "649eda1e0dc9b11e51120bdb236bd936f6c425d9",
+    "public/assets/animation/e-indigo-alley-oop-power-right.webp": "84717804ad8d5a0042a48a86f534743d146cb9ef",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-left-source-v1.png": "556a532d5bb514172e4b061794fae415f87b27d1",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-left-contact.png": "21e75006e71f08d2352644af57e1b743b6b8edd8",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-left-catch.png": "f396a9bb9948ea7a50f1f6a930c20ff3ebf26419",
+    "public/assets/animation/e-indigo-alley-oop-reverse-left.webp": "bfd073b55f2dd3e5404c58cdb3152514847b8610",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-right-source-v1.png": "c1c664d498264857867bc614d6dd55c2dfcc20b7",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-right-contact.png": "b18f8e18d5913c16d621cad002be2930970fe10b",
+    "tools/generate-art/studio/e-indigo/production/alley-oop-reverse-right-catch.png": "90d91fa59ee2597471b02aabc2d9121b033a16f6",
+    "public/assets/animation/e-indigo-alley-oop-reverse-right.webp": "31debd84f5e22781afbc4311c06fca0595375b08",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-left-source-v1.png": "1a7609844fbc5d05d877790808d1092818e4c9b7",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-left-contact.png": "57130f5acb81ecd28ebbaae3783526f5294b7002",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-left-bridge.png": "bfcbeade9649c2e02d7f0e7c92321ff4cf2a58c1",
+    "public/assets/animation/e-indigo-dunk-360-left.webp": "6413e3084c4ded5f2bc7cb9b275cd517237cfbdd",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-right-source-v1.png": "eb7627184ca89f1b35e3eca23b7045380e6da3d4",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-right-contact.png": "cb3210c4328dc511cf59cac297b9c32eb1c93867",
+    "tools/generate-art/studio/e-indigo/production/dunk-360-right-bridge.png": "dcbbb074e5f80f2ae4135915e16976d1156a49b1",
+    "public/assets/animation/e-indigo-dunk-360-right.webp": "2b000ef996e327f00bb05c7c42fb2d9f5bd7936c",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-left-source-v1.png": "97788e5194a23bb28fce63a59539551c2546e2bd",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-left-contact.png": "000790ab76cb3c405c5160d2fc171a2f4c7346a4",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-left-bridge.png": "55d62097aaf584e6f317b7619b441b100d84503d",
+    "public/assets/animation/e-indigo-dunk-tomahawk-left.webp": "edcb70e32e42b1b57f4159b95d389e5602a536b1",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-right-source-v1.png": "418ca8fbea9f4779f53592b30395be74528a970d",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-right-contact.png": "57ecf3923ce63b57c5c6befebad28a91d0664855",
+    "tools/generate-art/studio/e-indigo/production/dunk-tomahawk-right-bridge.png": "e14c73129d24abb22afaa84e384fe1c58ecf4217",
+    "public/assets/animation/e-indigo-dunk-tomahawk-right.webp": "24c58981fa337b32b7e95cb7a06365fce240294d",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-left-source-v1.png": "8cdd80363e76623bcc7104ccd1170927ed6275c2",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-left-contact.png": "05a8b1e9e1d9b64a4ee1e9cdf4d0d67bf9316d22",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-left-bridge.png": "991758c5c72b4874b3e0ce12e996912b4f63ed40",
+    "public/assets/animation/e-indigo-dunk-double-left.webp": "32dcfaecdcd436f00c71a3c27bdfe537a14ad710",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-right-source-v1.png": "ecdd4464dab0a785261b13555300baf06dfdae70",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-right-contact.png": "61373de5de42c96dd27384a9254db66a61224a2d",
+    "tools/generate-art/studio/e-indigo/production/dunk-double-right-bridge.png": "35ea9018746e6b142ca5d2dd2aae7ae2546956e0",
+    "public/assets/animation/e-indigo-dunk-double-right.webp": "d66cc389f7647e56f67ead987f78ad10141dde4b",
+    "tests/e-indigo-offline-presentation.test.mjs": "d5f5a8af329001c1f4f4a46c7a92f9b4d659de08",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-left-source-v1.png": "26a262240caa31f7058927e59d175dcc6d1d4016",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-left-contact.png": "6f7223f84f341c739f5f03af4793a0b71e304db6",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-left-bridge.png": "5b8121d808aa678b2d0096b4b7d29762468fb360",
+    "public/assets/animation/e-indigo-dunk-scythe-left.webp": "7cfa8498db2a10cb31f744112d562c1a382595cc",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-right-source-v1.png": "67ece7f4739958968899a094b1ffc20267ae2d74",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-right-contact.png": "6c5ef03464be3c9c70eb44269a2f4856accc99ca",
+    "tools/generate-art/studio/e-indigo/production/dunk-scythe-right-bridge.png": "0081fcaa38223e2eb63a1a22f6ad684d66a5201e",
+    "public/assets/animation/e-indigo-dunk-scythe-right.webp": "171779b4de28e7c4a22f65caea530f5a85ce2622",
+    "public/assets/animation/manifest.json": "18ce4cb87ab5b77f0760267b562319ef99230e2b",
+    "src/content/animation-assets.js": "6c1604d2568ce75a3563db3ffbdd0f398e052cf3",
+    "tools/build.mjs": "16b1961fa1dc6c31d38534f488ca91ac5baf1496"
+  },
+  "drawings": 502
+}
