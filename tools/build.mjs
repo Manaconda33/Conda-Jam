@@ -40,6 +40,7 @@ const modules={
   './render/uniform-palette.js':await wrapModule('render/uniform-palette.js'),
   './render/anna-pickup-presentation.mjs':await wrapModule('render/anna-pickup-presentation.mjs'),
   './render/anna-hand-anchors.mjs':await wrapModule('render/anna-hand-anchors.mjs'),
+  './render/alex-catch-presentation.mjs':await wrapModule('render/alex-catch-presentation.mjs'),
   './render/animation-sprites.js':await wrapModule('render/animation-sprites.js'),
   './render/camera-tracking.js':await wrapModule('render/camera-tracking.js'),
   './render/jam-stage.js':await wrapModule('render/jam-stage.js'),
