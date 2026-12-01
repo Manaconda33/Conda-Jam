@@ -1,0 +1,199 @@
+{
+  "base": "7a9a87d060f90e0e0c547b92c3216ac357ea3490",
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right",
+      "atlasSha256": "6294877a500ac735626a06f405c508b781d8000f3c37edc5b782678b45a435b6"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right",
+      "atlasSha256": "cf3f55a03b726a5b612e200a9b514ed61265afe57127be764da44fcd2a789e71"
+    },
+    {
+      "clip": "block",
+      "direction": "right",
+      "atlasSha256": "71aa2ea51d95b257387dd1c6a419845a9e8b2d45f5b04231a03d181f8c61f606"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right",
+      "atlasSha256": "d882175e31b25872b0696eb161099cf5713199f84bd337ba53e21c10c4baac68"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right",
+      "atlasSha256": "0607a3d37d9f0e75e5cb034f0b4ed188597f34cdc06a3e7aa9604fa7cc09cba5"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right",
+      "atlasSha256": "66201cc3ef8d3828acfbe816c3b177b06fad383abd9f114cfb791c645f94b9e7"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right",
+      "atlasSha256": "7f97d0eb2b66b0bc8e0c1864586a64bdb39ece3b00487d4c2a6b8883498c9d14"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right",
+      "atlasSha256": "9b000a742b4dfcfae32fb32e101a7c75354f0eba70ad412c2f934ca5a9d8a9fe"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right",
+      "atlasSha256": "f063dd651676386c3cd0983fc210cc24595c008779642fe9e9000db1ed5e887b"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right",
+      "atlasSha256": "769e270a71fc042e50d9958b34e815c40922d6cd363b614749d1e8789f245cfd"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right",
+      "atlasSha256": "5e0758e0923dac040f764c2b51e7f6117f2f6019174f3cb5edee185337ca27d4"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right",
+      "atlasSha256": "acbff6147eb23af5589d56c24556b2d599a7dbca960066c479787d41727a4423"
+    },
+    {
+      "clip": "fall",
+      "direction": "right",
+      "atlasSha256": "731b9e4a74e74786231759a866f4ddd3b12fb3e6904804b65ff270236fb8c2ca"
+    },
+    {
+      "clip": "layup",
+      "direction": "right",
+      "atlasSha256": "48b9807eea02cd29088b69227d02faf8fc084fa01146804dc0cbab1875a5b993"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right",
+      "atlasSha256": "83b928b8acec42d3d80afeb64945683e2213fafa0ed96f67938f8c9125cccd92"
+    },
+    {
+      "clip": "pass",
+      "direction": "right",
+      "atlasSha256": "ff434a7b69d91b39b69f8f2d734edfef75c9efe348a8d766a03b1575579b46de"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right",
+      "atlasSha256": "e259a793b5ffc87bfcaf603718bc3d1c4f94abd965ad2b8d7e2fd168a9177723"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right",
+      "atlasSha256": "77337275742d90e1827994cae042de19740dcebaacf5823402f5bb7e7afda48e"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right",
+      "atlasSha256": "7c4639010560934239bc8365048e1be3d81daf23682b095dfc47d3041bc56e22"
+    },
+    {
+      "clip": "push",
+      "direction": "right",
+      "atlasSha256": "ce4d4b45b1f8f0f06ba0aefe4c8c0ca938ba2c58caf018e11a6421bfc52c8104"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right",
+      "atlasSha256": "1cad3d34b0a1ee7711a6f2a56f9d9e6b7867d5d3068814fb4dc2f39bab6ec674"
+    },
+    {
+      "clip": "receive",
+      "direction": "right",
+      "atlasSha256": "027f07e104ff66062ea6226c862d83191b23c9630ec19993b43c21b5c67237b2"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right",
+      "atlasSha256": "26cc08e2ed0a9b50d60889ce5c36c154f6c90d7489bcfce7309e1f08e10025ae"
+    },
+    {
+      "clip": "steal",
+      "direction": "right",
+      "atlasSha256": "ccf18735c7ce7da6efd5567b2b4477c4357a82cf8b66a0aa0ff2a9fcc460aaf0"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/lavi-alley-oop-power-right.webp": "32d82ca23b8d1bb8002bffd00f10ce168c59770a",
+    "public/assets/animation/lavi-alley-oop-reverse-right.webp": "77412103ed0ea9dfe9200254e9edbbb36342e17d",
+    "public/assets/animation/lavi-block-right.webp": "72985f8182cae7f6a3a01b53ab878a76bf7a9650",
+    "public/assets/animation/lavi-celebrate-right.webp": "d0908d5264e73fa67e9d1bb75818ffd787c5dcf1",
+    "public/assets/animation/lavi-dunk-360-right.webp": "c53656b83b2e47f02406d806ff39aef4939fe319",
+    "public/assets/animation/lavi-dunk-clutch-right.webp": "e681da8979330f8bc7d220aa1f383a1de945af3b",
+    "public/assets/animation/lavi-dunk-double-right.webp": "1b75507c81eb3f2d3aaf0ca3154a9190e4df54a5",
+    "public/assets/animation/lavi-dunk-power-right.webp": "8c74087574b5a3e8e710f9a387a825f592c1d623",
+    "public/assets/animation/lavi-dunk-reverse-right.webp": "223bd89d1000ae868554da55fc77e0e2786c3934",
+    "public/assets/animation/lavi-dunk-scythe-right.webp": "e652d60b55d56f3362ae60f1714503e14ab58a79",
+    "public/assets/animation/lavi-dunk-tomahawk-right.webp": "5e8202010529e854c59a82281de7bcb6d5224733",
+    "public/assets/animation/lavi-dunk-windmill-right.webp": "cd45ca723ceadc5cdbde1199a59018ec0be5e08c",
+    "public/assets/animation/lavi-fall-right.webp": "3c65a08f10cdc50b62ac5d732d255a68e76cf124",
+    "public/assets/animation/lavi-layup-reverse-right.webp": "a48517cfcebb9512f5eba28936c3ee0a1aae95f0",
+    "public/assets/animation/lavi-layup-right.webp": "f139739bafbcdc7680ad95b8eda64c71e11231c2",
+    "public/assets/animation/lavi-pass-behind-right.webp": "b38530fe34a7a32715ef242968455e006ae4f754",
+    "public/assets/animation/lavi-pass-overhead-right.webp": "1da4fa43460ff6bfa4f9e86a11ee7d25030dd17e",
+    "public/assets/animation/lavi-pass-right.webp": "d90b5838fba3d1608b2bd8d4a1b25a828f30698e",
+    "public/assets/animation/lavi-pickup-right.webp": "fcaaca73818fc65c7d8b5b0296e9037564541327",
+    "public/assets/animation/lavi-push-right.webp": "e0c0127d7e5227f31d48880d3951914cd4db356d",
+    "public/assets/animation/lavi-rebound-right.webp": "a75670308e4ab6852d29b35ef252876e6d01cf2a",
+    "public/assets/animation/lavi-receive-right.webp": "3ada3adb4e9d7e624abf55fac57ba5879b5d983a",
+    "public/assets/animation/lavi-shoot-right.webp": "ec2c4f12f5d8691f22c4f370b125f57822d220ec",
+    "public/assets/animation/lavi-steal-right.webp": "8800aa78dca9d5d0e49e23113791e7207c010094",
+    "public/assets/animation/manifest.json": "583a7854a48301d438762eb340c5c7cf636d2100",
+    "src/content/animation-assets.js": "d7e96facfab1024ac686125cbc25637e2a997546",
+    "src/main.js": "b283f37a2a87402d09227224a0ea42caafa9f9c0",
+    "src/render/animation-sprites.js": "517263f75ba532ace3799ca176a0c94170b0344a",
+    "src/render/lavi-actions-presentation.mjs": "ff472bd40519beae4b83437b40a3e493d59e3f69",
+    "src/render/lavi-block-presentation.mjs": "5530c4d07a1f5cde45d032f0cfd18dbe082dde17",
+    "src/render/lavi-dunk-presentation.mjs": "9fb3884a21f4cf2a3699db921bd49b9d6f1b9fd2",
+    "src/render/lavi-hand-presentation.mjs": "62bd4110df3325e7d709c22189bf90ddaa3374ae",
+    "src/render/lavi-jumper-presentation.mjs": "6ddb80738e9182a8eb48bd7b204354d7f6bfb5db",
+    "src/render/lavi-layup-presentation.mjs": "fe4e1ed389075f3748dab43a16cf000b3ddb9c08",
+    "tests/lavi-actions-presentation.test.mjs": "73fdfd4b5ff5148cc554b1c55918681eac53968e",
+    "tools/build.mjs": "2fb35b5169cd2ed9426dc0b7f3edb75675b60a6f",
+    "tools/generate-art/studio/lavi/production/raw/alley-oop-power-01.png": "eacd20dc92786874f93e376aa51db8d373c51c98",
+    "tools/generate-art/studio/lavi/production/raw/alley-oop-reverse-01.png": "68b8bcea04b64d2878a2173fdcde1ba9d751d3db",
+    "tools/generate-art/studio/lavi/production/raw/alley-oop-reverse-contact-01.png": "a436bba4d8c9082a2d0fc5a16c205d1d4941f6be",
+    "tools/generate-art/studio/lavi/production/raw/block-01.png": "0f09075c9d8579a409f323a67cd5602af526333f",
+    "tools/generate-art/studio/lavi/production/raw/celebrate-01.png": "5c9f8a1e55d137068349434b1cea25d9dfb20fd2",
+    "tools/generate-art/studio/lavi/production/raw/dunk-360-01.png": "c418d4cb29a318016888925658801df030e99c59",
+    "tools/generate-art/studio/lavi/production/raw/dunk-360-contact-01.png": "4c8f6f8c5ffff18e40bd30684035fffee0336ec7",
+    "tools/generate-art/studio/lavi/production/raw/dunk-clutch-01.png": "546b2d9ebe3dfad72e4815f1038219011e70cad6",
+    "tools/generate-art/studio/lavi/production/raw/dunk-clutch-contact-01.png": "b785e3ee3c5652b5a05e83e7976271119668811d",
+    "tools/generate-art/studio/lavi/production/raw/dunk-double-01.png": "93a12e068886ea48b2b830d6ff6ae542e66607e5",
+    "tools/generate-art/studio/lavi/production/raw/dunk-double-contact-v2.png": "25f5cc30d355a26708bfc7adf9ac84e8a5058535",
+    "tools/generate-art/studio/lavi/production/raw/dunk-power-01.png": "74738304169bdd351ba44e3f1aec2c0108f21f32",
+    "tools/generate-art/studio/lavi/production/raw/dunk-power-contact-01.png": "c723b2d63bbdfe74436455d6382d4a5c62d8c120",
+    "tools/generate-art/studio/lavi/production/raw/dunk-reverse-01.png": "8223a19fdbbce154e1a8fd1bb421c25a4be34070",
+    "tools/generate-art/studio/lavi/production/raw/dunk-reverse-contact-01.png": "d1aa00597883e4fc152864a97466bc4a668daba2",
+    "tools/generate-art/studio/lavi/production/raw/dunk-scythe-01.png": "f5dcb8f7cd5a6f6e6135a0ee695e1c64fb9faf07",
+    "tools/generate-art/studio/lavi/production/raw/dunk-scythe-contact-01.png": "f7ecccfc90f35fc8310987c24885d40d5036e040",
+    "tools/generate-art/studio/lavi/production/raw/dunk-tomahawk-01.png": "0932101191a298d0708e0c2b3b571546188ca5b3",
+    "tools/generate-art/studio/lavi/production/raw/dunk-tomahawk-contact-01.png": "f676263cedeeb456aa9185e44323b4090db32cad",
+    "tools/generate-art/studio/lavi/production/raw/dunk-windmill-01.png": "37655b24d39b879b9f8c6204cf32499f3eadce5a",
+    "tools/generate-art/studio/lavi/production/raw/dunk-windmill-contact-01.png": "1d7caf09a338486b4ae49f97f86ac3820eaf05dd",
+    "tools/generate-art/studio/lavi/production/raw/fall-01.png": "dcfea4145d462e2d2a4a9c1fcf6f25404885589a",
+    "tools/generate-art/studio/lavi/production/raw/jumper-01.png": "3f895d597ba3fb38862f89d82e97263a99a69dab",
+    "tools/generate-art/studio/lavi/production/raw/jumper-bridge-01.png": "38b0fa963fb2c515940463fa9b663e7c45e0791f",
+    "tools/generate-art/studio/lavi/production/raw/layup-01.png": "1b86286c1b09d0de6a5737524ad6b364d125ed92",
+    "tools/generate-art/studio/lavi/production/raw/layup-reverse-01.png": "1cd6835ba5ba8e49e61b123bf59489ec0de379c1",
+    "tools/generate-art/studio/lavi/production/raw/pass-01.png": "f96448ea9226f54e600f8d54ae3dcb012d3275d7",
+    "tools/generate-art/studio/lavi/production/raw/pass-behind-01.png": "c67f5c54985d32d3f23a3bd2ac76d615bd0904fb",
+    "tools/generate-art/studio/lavi/production/raw/pass-overhead-01.png": "0a416aa8348138ef1f366d67fea338b75952d772",
+    "tools/generate-art/studio/lavi/production/raw/pass-release-01.png": "049e40c55bab1e29165ec3d60df0e65865689fed",
+    "tools/generate-art/studio/lavi/production/raw/pickup-01.png": "427eb7f9c5882625837ce0f24e478d2380b8d19c",
+    "tools/generate-art/studio/lavi/production/raw/push-01.png": "35dcbfd59deb2549ffa5f9040dcda583e603f7dd",
+    "tools/generate-art/studio/lavi/production/raw/rebound-01.png": "de82a6168015ffd684456ba003c000ae4a211b45",
+    "tools/generate-art/studio/lavi/production/raw/receive-01.png": "7baecb65aa98be7a16a95caa35177d28aa430de7",
+    "tools/generate-art/studio/lavi/production/raw/steal-01.png": "88132acd24d8f4a0af33fe2228253f225ebbe9b6"
+  }
+}
