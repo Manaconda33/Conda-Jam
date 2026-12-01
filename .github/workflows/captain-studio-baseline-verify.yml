@@ -51,11 +51,12 @@ jobs:
             /docs/animation-production/ALEXITHYMIA_V9_APPROVED_PINS.json
             /docs/animation-production/ALEX_V10_APPROVED_PINS.json
             /docs/animation-production/AVEK_V11_APPROVED_PINS.json
+            /docs/animation-production/CILIA_V12_APPROVED_PINS.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check entire trusted PR diff against v11 scoped policy
+      - name: Check entire trusted PR diff against v12 scoped policy
         shell: bash
         env:
           CAPTAIN_STUDIO_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -71,6 +72,7 @@ jobs:
           const {assertPullRequestEvolutionScope: assertV9Scope,V9_MODULE,V9_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v9.mjs');
           const {assertPullRequestEvolutionScope: assertV10Scope,V10_MODULE,V10_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v10.mjs');
           const {assertPullRequestEvolutionScope: assertV11Scope,V11_MODULE,V11_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v11.mjs');
+          const {assertPullRequestEvolutionScope: assertV12Scope,V12_MODULE,V12_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v12.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -93,12 +95,17 @@ jobs:
           const bootstrapV10=!v10Installed&&paths.includes(V10_MODULE);
           const v11Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V11_MODULE],{encoding:'utf8'}).trim()===V11_MODULE;
           const bootstrapV11=!v11Installed&&paths.includes(V11_MODULE);
-          if(v11Installed&&paths.some(path=>V11_POLICY_FILES.includes(path)))throw Error('Installed v11 policy cannot change in a gameplay PR');
-          if(v10Installed&&!bootstrapV11&&paths.some(path=>V10_POLICY_FILES.includes(path)))throw Error('Installed v10 policy cannot change in a gameplay PR');
-          if(v9Installed&&!bootstrapV10&&paths.some(path=>V9_POLICY_FILES.includes(path)&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))))throw Error('Installed v9 policy cannot change in a gameplay PR');
-          if(v8Installed&&!bootstrapV9&&paths.some(path=>V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
-          const scope=v11Installed||bootstrapV11
-            ? assertV11Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed})
+          const v12Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V12_MODULE],{encoding:'utf8'}).trim()===V12_MODULE;
+          const bootstrapV12=!v12Installed&&paths.includes(V12_MODULE);
+          if(v12Installed&&paths.some(path=>V12_POLICY_FILES.includes(path)))throw Error('Installed v12 policy cannot change in a gameplay PR');
+          if(v11Installed&&!bootstrapV12&&paths.some(path=>V11_POLICY_FILES.includes(path)))throw Error('Installed v11 policy cannot change in a gameplay PR');
+          if(v10Installed&&!bootstrapV11&&paths.some(path=>V10_POLICY_FILES.includes(path)&&(!bootstrapV12||!V12_POLICY_FILES.includes(path))))throw Error('Installed v10 policy cannot change in a gameplay PR');
+          if(v9Installed&&!bootstrapV10&&paths.some(path=>V9_POLICY_FILES.includes(path)&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path))))throw Error('Installed v9 policy cannot change in a gameplay PR');
+          if(v8Installed&&!bootstrapV9&&paths.some(path=>V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
+          const scope=v12Installed||bootstrapV12
+            ? assertV12Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed})
+            : v11Installed||bootstrapV11
+              ? assertV11Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed})
             : v10Installed||bootstrapV10
               ? assertV10Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed})
             : v9Installed||bootstrapV9
@@ -133,6 +140,7 @@ jobs:
             /docs/animation-production/ALEXITHYMIA_V9_APPROVED_PINS.json
             /docs/animation-production/ALEX_V10_APPROVED_PINS.json
             /docs/animation-production/AVEK_V11_APPROVED_PINS.json
+            /docs/animation-production/CILIA_V12_APPROVED_PINS.json
             /docs/animation-production/CAPTAIN_STUDIO_BASELINE.json
             /docs/animation-production/CAPTAIN_GAP_MATRIX.csv
             /docs/animation-production/ASSET_AUDIT_LATEST.json
