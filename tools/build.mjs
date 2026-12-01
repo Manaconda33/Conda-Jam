@@ -28,7 +28,7 @@ for(const character of Object.values(productionManifest.characters))for(const di
   const bytes=await readFile(clip.src),mime=clip.src.endsWith('.webp')?'image/webp':'image/png';
   embeddedAtlases[clip.src]=`data:${mime};base64,${bytes.toString('base64')}`;
 }
-const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const character of Object.values(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction))clip.src=embeddedAtlases[clip.src];`;
+const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='e-indigo')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
 const modules={
   './content/teams.js':await wrapModule('content/teams.js'),
   './content/supporting-donor-map.js':await wrapModule('content/supporting-donor-map.js'),
@@ -76,6 +76,16 @@ const modules={
   './render/dragon-queen-steal-presentation.mjs':await wrapModule('render/dragon-queen-steal-presentation.mjs'),
   './render/dragon-queen-dunk-presentation.mjs':await wrapModule('render/dragon-queen-dunk-presentation.mjs'),
   './render/dragon-queen-layup-presentation.mjs':await wrapModule('render/dragon-queen-layup-presentation.mjs'),
+  './render/e-indigo-block-presentation.mjs':await wrapModule('render/e-indigo-block-presentation.mjs'),
+  './render/e-indigo-dunk-variants-presentation.mjs':await wrapModule('render/e-indigo-dunk-variants-presentation.mjs'),
+  './render/e-indigo-hand-presentation.mjs':await wrapModule('render/e-indigo-hand-presentation.mjs'),
+  './render/e-indigo-jumper-presentation.mjs':await wrapModule('render/e-indigo-jumper-presentation.mjs'),
+  './render/e-indigo-layup-presentation.mjs':await wrapModule('render/e-indigo-layup-presentation.mjs'),
+  './render/e-indigo-power-presentation.mjs':await wrapModule('render/e-indigo-power-presentation.mjs'),
+  './render/e-indigo-reverse-layup-presentation.mjs':await wrapModule('render/e-indigo-reverse-layup-presentation.mjs'),
+  './render/e-indigo-skill-presentation.mjs':await wrapModule('render/e-indigo-skill-presentation.mjs'),
+  './render/e-indigo-steal-presentation.mjs':await wrapModule('render/e-indigo-steal-presentation.mjs'),
+  './render/e-indigo-variant-pass-presentation.mjs':await wrapModule('render/e-indigo-variant-pass-presentation.mjs'),
   './render/neon-pickup-presentation.mjs':await wrapModule('render/neon-pickup-presentation.mjs'),
   './render/alex-catch-presentation.mjs':await wrapModule('render/alex-catch-presentation.mjs'),
   './render/animation-sprites.js':await wrapModule('render/animation-sprites.js'),
