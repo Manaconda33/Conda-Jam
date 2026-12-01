@@ -57,13 +57,14 @@ export function selectProductionSprite(player, {manifest,images,libraries=suppor
   if(player.id==='avek'&&key==='steal'&&Number.isInteger(player.avekStealPaintTick))tick=player.avekStealPaintTick;
   if(player.id==='cilia'&&key==='steal'&&Number.isInteger(player.ciliaStealPaintTick))tick=player.ciliaStealPaintTick;
   if(player.id==="colossus"&&key==="steal"&&Number.isInteger(player.colossusStealPaintTick))tick=player.colossusStealPaintTick;
+  if(player.id==="dea"&&key==="steal"&&Number.isInteger(player.deaStealPaintTick))tick=player.deaStealPaintTick;
   if(player.id==='alex'&&key==='steal'&&Number.isInteger(player.neonPaintTick))tick=player.neonPaintTick;
   if(player.id==='alexithymia'&&key==='steal'&&Number.isInteger(player.alexPaintTick))tick=player.alexPaintTick;
   if(player.id==='anna'&&key==='steal'&&Number.isInteger(player.annaPaintTick))tick=player.annaPaintTick;
   const sampledFrame=sampleAnimation(key,annaPickupArtTick(player,key,tick,clip)).frame;
   const targetFrames=animationClips[key].frames.length;
   const index=clip.frames.length===targetFrames?sampledFrame:Math.round(sampledFrame*(clip.frames.length-1)/Math.max(1,targetFrames-1));
-  const authoredAlt=(player.id==='colossus'&&/^(dunk-|alley-oop-)/.test(key)||player.id==='cilia'&&(key==='block'&&stage||['pass','pass-overhead','pass-behind','push','layup-reverse','rebound'].includes(key)||/^(dunk-|alley-oop-)/.test(key))||player.id==='avek'&&['receive','block','pass','pass-overhead','pass-behind','rebound','layup','layup-reverse','steal'].includes(key)&&stage||player.id==='myth'&&['dunk-windmill','alley-oop-reverse'].includes(key)||['anna','alexithymia','alex','avek'].includes(player.id)&&(/^(dunk-|alley-oop-)/.test(key)))
+  const authoredAlt=(player.id==='dea'&&/^(dunk-|alley-oop-)/.test(key)||player.id==='colossus'&&/^(dunk-|alley-oop-)/.test(key)||player.id==='cilia'&&(key==='block'&&stage||['pass','pass-overhead','pass-behind','push','layup-reverse','rebound'].includes(key)||/^(dunk-|alley-oop-)/.test(key))||player.id==='avek'&&['receive','block','pass','pass-overhead','pass-behind','rebound','layup','layup-reverse','steal'].includes(key)&&stage||player.id==='myth'&&['dunk-windmill','alley-oop-reverse'].includes(key)||['anna','alexithymia','alex','avek'].includes(player.id)&&(/^(dunk-|alley-oop-)/.test(key)))
     ?clip.presentation?.[stage?'stage':'classic']?.[tick]:null;
   const frame=authoredAlt??clip.frames[index],atlasWidth=atlas.width||atlas.naturalWidth,atlasHeight=atlas.height||atlas.naturalHeight;
   if(!frame||frame.x<0||frame.y<0||frame.w<=0||frame.h<=0||frame.x+frame.w>atlasWidth||frame.y+frame.h>atlasHeight)return null;
