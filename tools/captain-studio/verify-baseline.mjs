@@ -85,6 +85,13 @@ import {
   auditExpectations as auditV15Expectations, exactLiveFindings as exactV15LiveFindings,
   V15_MODULE, V15_POLICY_FILES, V15_REVIEW_BASE,
 } from './source-evolution-contract-v15.mjs';
+import {
+  assertVersionedSourceEvolution as assertV16VersionedSourceEvolution,
+  assertPullRequestEvolutionScope as assertV16PullRequestEvolutionScope,
+  assertCurrentPinnedSource as assertV16PinnedSource,
+  auditExpectations as auditV16Expectations, exactLiveFindings as exactV16LiveFindings,
+  V16_MODULE, V16_POLICY_FILES, V16_REVIEW_BASE,
+} from './source-evolution-contract-v16.mjs';
 // Historical compatibility tokens (DOCUMENTATION ONLY, not executed). The
 // frozen v4 test asserts these v4 call sites; v5 supersedes them below, as the
 // v3 workflow kept v1/v2 path tokens as comments:
@@ -182,6 +189,11 @@ execFileSync('git', ['merge-base', '--is-ancestor', V15_REVIEW_BASE, 'HEAD']);
 for (const path of V14_POLICY_FILES.filter(path => !V15_POLICY_FILES.includes(path))) {
   fail(gitBlob('HEAD',path)===gitBlob(V15_REVIEW_BASE,path),'accepted v14 record mutated: '+path);
 }
+execFileSync('git', ['merge-base', '--is-ancestor', V16_REVIEW_BASE, 'HEAD']);
+for (const path of V15_POLICY_FILES.filter(path => !V16_POLICY_FILES.includes(path))) {
+  fail(gitBlob('HEAD',path)===gitBlob(V16_REVIEW_BASE,path),'accepted v15 record mutated: '+path);
+}
+const v16Extra=new Set(V16_POLICY_FILES.filter(path=>!V15_POLICY_FILES.includes(path)));
 const v15Extra=new Set(V15_POLICY_FILES.filter(path=>!V14_POLICY_FILES.includes(path)));
 const v14Extra=new Set(V14_POLICY_FILES.filter(path=>!V13_POLICY_FILES.includes(path)));
 const v13Extra=new Set(V13_POLICY_FILES.filter(path=>!V12_POLICY_FILES.includes(path)));
@@ -189,6 +201,7 @@ const v12Extra=new Set(V12_POLICY_FILES.filter(path=>!V11_POLICY_FILES.includes(
 const v11Extra=new Set(V11_POLICY_FILES.filter(path=>!V10_POLICY_FILES.includes(path)));
 const v10Extra=new Set(V10_POLICY_FILES.filter(path=>!V9_POLICY_FILES.includes(path)));
 const v9Extra=new Set(V9_POLICY_FILES.filter(path=>!V8_POLICY_FILES.includes(path)));
+const hasNewEIndigo=changedPaths.some(p=>/^public\/assets\/animation\/e-indigo-[a-z0-9-]+-(?:left|right)\.webp$/.test(p));
 const hasNewDragonQueen=changedPaths.some(p=>/^public\/assets\/animation\/dragon-queen-[a-z0-9-]+-right\.webp$/.test(p));
 const hasNewDea=changedPaths.some(p=>/^public\/assets\/animation\/dea-[a-z0-9-]+-right\.webp$/.test(p));
 const hasNewColossus=changedPaths.some(p=>/^public\/assets\/animation\/colossus-[a-z0-9-]+-right\.webp$/.test(p));
@@ -197,8 +210,11 @@ const hasNewAvek=changedPaths.some(p=>/^public\/assets\/animation\/avek-[a-z0-9-
 const hasNewAlex=changedPaths.some(p=>/^public\/assets\/animation\/alex-[a-z0-9-]+-right\.webp$/.test(p));
 const isAlex=changedPaths.some(p=>/^public\/assets\/animation\/alexithymia-[a-z0-9-]+-right\.webp$/.test(p));
 let evolution;
-if (hasNewDragonQueen) {
-  evolution = assertV15VersionedSourceEvolution(changedPaths,changedBlobIds);
+if (hasNewEIndigo) {
+  evolution = assertV16VersionedSourceEvolution(changedPaths,changedBlobIds);
+} else if (hasNewDragonQueen) {
+  const v15Paths=changedPaths.filter(p=>!v16Extra.has(p));
+  evolution = assertV15VersionedSourceEvolution(v15Paths,Object.fromEntries(v15Paths.map(p=>[p,changedBlobIds[p]])));
 } else if (hasNewDea) {
   const v14Paths=changedPaths.filter(p=>!v15Extra.has(p));
   evolution = assertV14VersionedSourceEvolution(v14Paths,Object.fromEntries(v14Paths.map(p=>[p,changedBlobIds[p]])));
@@ -259,31 +275,38 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV14=!v14Installed&&prChanges.includes(V14_MODULE);
   const v15Installed=execFileSync('git',['ls-tree','--name-only',prBase,'--',V15_MODULE],{encoding:'utf8'}).trim()===V15_MODULE;
   const bootstrapV15=!v15Installed&&prChanges.includes(V15_MODULE);
-  if(v15Installed) for(const path of V15_POLICY_FILES){
+  const v16Installed=execFileSync('git',['ls-tree','--name-only',prBase,'--',V16_MODULE],{encoding:'utf8'}).trim()===V16_MODULE;
+  const bootstrapV16=!v16Installed&&prChanges.includes(V16_MODULE);
+  if(v16Installed) for(const path of V16_POLICY_FILES){
+    fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v16 policy mutated: '+path);
+  }
+  if(v15Installed&&!bootstrapV16) for(const path of V15_POLICY_FILES){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v15 policy mutated: '+path);
   }
-  if(v14Installed&&!bootstrapV15) for(const path of V14_POLICY_FILES){
+  if(v14Installed&&!bootstrapV15) for(const path of V14_POLICY_FILES.filter(p=>!bootstrapV16||!V16_POLICY_FILES.includes(p))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v14 policy mutated: '+path);
   }
-  if(v13Installed&&!bootstrapV14) for(const path of V13_POLICY_FILES.filter(p=>!bootstrapV15||!V15_POLICY_FILES.includes(p))){
+  if(v13Installed&&!bootstrapV14) for(const path of V13_POLICY_FILES.filter(p=>(!bootstrapV15||!V15_POLICY_FILES.includes(p))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v13 policy mutated: '+path);
   }
-  if(v12Installed&&!bootstrapV13) for(const path of V12_POLICY_FILES.filter(p=>(!bootstrapV14||!V14_POLICY_FILES.includes(p))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))){
+  if(v12Installed&&!bootstrapV13) for(const path of V12_POLICY_FILES.filter(p=>((!bootstrapV14||!V14_POLICY_FILES.includes(p))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v12 policy mutated: '+path);
   }
-  if(v11Installed&&!bootstrapV12) for(const path of V11_POLICY_FILES.filter(p=>((!bootstrapV13||!V13_POLICY_FILES.includes(p))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))){
+  if(v11Installed&&!bootstrapV12) for(const path of V11_POLICY_FILES.filter(p=>(((!bootstrapV13||!V13_POLICY_FILES.includes(p))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v11 policy mutated: '+path);
   }
-  if(v10Installed&&!bootstrapV11) for(const path of V10_POLICY_FILES.filter(p=>(((!bootstrapV12||!V12_POLICY_FILES.includes(p))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))){
+  if(v10Installed&&!bootstrapV11) for(const path of V10_POLICY_FILES.filter(p=>((((!bootstrapV12||!V12_POLICY_FILES.includes(p))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v10 policy mutated: '+path);
   }
-  if(v9Installed&&!bootstrapV10) for(const path of V9_POLICY_FILES.filter(p=>((((!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))){
+  if(v9Installed&&!bootstrapV10) for(const path of V9_POLICY_FILES.filter(p=>(((((!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))){
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v9 policy mutated: '+path);
   }
-  if (v8Installed&&!bootstrapV9) for (const path of V8_POLICY_FILES.filter(p=>((((!bootstrapV10||!V10_POLICY_FILES.includes(p))&&(!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))) {
+  if (v8Installed&&!bootstrapV9) for (const path of V8_POLICY_FILES.filter(p=>(((((!bootstrapV10||!V10_POLICY_FILES.includes(p))&&(!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))) {
     fail(gitBlob('HEAD', path) === gitBlob(prBase, path), 'installed v8 policy mutated: ' + path);
   }
-  if(v15Installed||bootstrapV15){
+  if(v16Installed||bootstrapV16){
+    pullRequestScope=assertV16PullRequestEvolutionScope(prBase,prChanges,prBlobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed});
+  }else if(v15Installed||bootstrapV15){
     pullRequestScope=assertV15PullRequestEvolutionScope(prBase,prChanges,prBlobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed});
   }else if(v14Installed||bootstrapV14){
     pullRequestScope=assertV14PullRequestEvolutionScope(prBase,prChanges,prBlobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed});
@@ -316,14 +339,14 @@ for (const [path, expectedSha] of Object.entries(baseline.source.blobIds)) {
     'historical source pin drift at ' + path);
   // Only the corrected, byte-pinned PR22 variant may differ from the
   // original pinned source; any additional drift needs a new policy.
-  (hasNewDragonQueen?assertV15PinnedSource:hasNewDea?assertV14PinnedSource:hasNewColossus?assertV13PinnedSource:hasNewCilia?assertV12PinnedSource:hasNewAvek?assertV11PinnedSource:hasNewAlex?assertV10PinnedSource:isAlex?assertV9PinnedSource:assertV8PinnedSource)(path, expectedSha, gitBlob('HEAD', path), evolution);
+  (hasNewEIndigo?assertV16PinnedSource:hasNewDragonQueen?assertV15PinnedSource:hasNewDea?assertV14PinnedSource:hasNewColossus?assertV13PinnedSource:hasNewCilia?assertV12PinnedSource:hasNewAvek?assertV11PinnedSource:hasNewAlex?assertV10PinnedSource:isAlex?assertV9PinnedSource:assertV8PinnedSource)(path, expectedSha, gitBlob('HEAD', path), evolution);
 }
 fail(baseline.strictAudit.referenceReportBlob === baseline.source.blobIds[baseline.strictAudit.referenceReport], 'tracked audit blob pin');
 fail(signatures.version === 1 && signatures.signatures.length === 746, 'identity baseline length');
 fail(JSON.stringify(signatures.signatureFields) === JSON.stringify(['code', 'athlete', 'direction', 'clip', 'classification']), 'signature schema');
 fail(signatures.signatures.length === new Set(signatures.signatures).size, 'duplicate expected signatures');
 
-const expectation = (hasNewDragonQueen?auditV15Expectations:hasNewDea?auditV14Expectations:hasNewColossus?auditV13Expectations:hasNewCilia?auditV12Expectations:hasNewAvek?auditV11Expectations:hasNewAlex?auditV10Expectations:isAlex?auditV9Expectations:auditExpectations)(baseline.strictAudit.expectations, evolution);
+const expectation = (hasNewEIndigo?auditV16Expectations:hasNewDragonQueen?auditV15Expectations:hasNewDea?auditV14Expectations:hasNewColossus?auditV13Expectations:hasNewCilia?auditV12Expectations:hasNewAvek?auditV11Expectations:hasNewAlex?auditV10Expectations:isAlex?auditV9Expectations:auditExpectations)(baseline.strictAudit.expectations, evolution);
 const facts = {
   athletes: audit.athletes,
   actionsPerAthlete: audit.clipDefinitions,
@@ -351,7 +374,7 @@ const makeSignature = finding => signatures.signatureFields.map(key => {
 const actual = audit.errors.map(makeSignature);
 const expected = signatures.signatures;
 const actualSet = new Set(actual), expectedSet = new Set(expected);
-const liveExpected = (hasNewDragonQueen?exactV15LiveFindings:hasNewDea?exactV14LiveFindings:hasNewColossus?exactV13LiveFindings:hasNewCilia?exactV12LiveFindings:hasNewAvek?exactV11LiveFindings:hasNewAlex?exactV10LiveFindings:isAlex?exactV9LiveFindings:exactLiveFindings)(expected, evolution), liveSet = new Set(liveExpected);
+const liveExpected = (hasNewEIndigo?exactV16LiveFindings:hasNewDragonQueen?exactV15LiveFindings:hasNewDea?exactV14LiveFindings:hasNewColossus?exactV13LiveFindings:hasNewCilia?exactV12LiveFindings:hasNewAvek?exactV11LiveFindings:hasNewAlex?exactV10LiveFindings:isAlex?exactV9LiveFindings:exactLiveFindings)(expected, evolution), liveSet = new Set(liveExpected);
 fail(actualSet.size === actual.length && actualSet.size === liveSet.size, 'missing or duplicate actual audit identities');
 fail(liveExpected.every(value => actualSet.has(value)), 'expected audit identity disappeared');
 fail(actual.every(value => liveSet.has(value)), 'new unexpected audit identity appeared');
