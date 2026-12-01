@@ -49,11 +49,12 @@ jobs:
             /tools/captain-studio/
             /docs/animation-production/ANNA_V8_APPROVED_PINS.json
             /docs/animation-production/ALEXITHYMIA_V9_APPROVED_PINS.json
+            /docs/animation-production/ALEX_V10_APPROVED_PINS.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check entire trusted PR diff against v9 scoped policy
+      - name: Check entire trusted PR diff against v10 scoped policy
         shell: bash
         env:
           CAPTAIN_STUDIO_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -67,6 +68,7 @@ jobs:
           import { assertPullRequestEvolutionScope, V7_MODULE } from './tools/captain-studio/source-evolution-contract-v7.mjs';
           const {assertPullRequestEvolutionScope: assertV8Scope, V8_MODULE, V8_POLICY_FILES} = await import('./tools/captain-studio/source-evolution-contract-v8.mjs');
           const {assertPullRequestEvolutionScope: assertV9Scope,V9_MODULE,V9_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v9.mjs');
+          const {assertPullRequestEvolutionScope: assertV10Scope,V10_MODULE,V10_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v10.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -85,10 +87,15 @@ jobs:
             {encoding:'utf8'}).trim() === V8_MODULE;
           const v9Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V9_MODULE],{encoding:'utf8'}).trim()===V9_MODULE;
           const bootstrapV9=!v9Installed&&paths.includes(V9_MODULE);
-          if(v9Installed&&paths.some(path=>V9_POLICY_FILES.includes(path)))throw Error('Installed v9 policy cannot change in a gameplay PR');
-          if(v8Installed&&!bootstrapV9&&paths.some(path=>V8_POLICY_FILES.includes(path)))throw Error('Installed v8 policy cannot change in a gameplay PR');
-          const scope=v9Installed||bootstrapV9
-            ? assertV9Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed})
+          const v10Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V10_MODULE],{encoding:'utf8'}).trim()===V10_MODULE;
+          const bootstrapV10=!v10Installed&&paths.includes(V10_MODULE);
+          if(v10Installed&&paths.some(path=>V10_POLICY_FILES.includes(path)))throw Error('Installed v10 policy cannot change in a gameplay PR');
+          if(v9Installed&&!bootstrapV10&&paths.some(path=>V9_POLICY_FILES.includes(path)))throw Error('Installed v9 policy cannot change in a gameplay PR');
+          if(v8Installed&&!bootstrapV9&&paths.some(path=>V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
+          const scope=v10Installed||bootstrapV10
+            ? assertV10Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed})
+            : v9Installed||bootstrapV9
+              ? assertV9Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed})
             : v8Installed||paths.includes(V8_MODULE)
               ? assertV8Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed})
               : assertPullRequestEvolutionScope(base,paths,blobs,{v6Installed,v7Installed});
@@ -117,6 +124,7 @@ jobs:
             /tools/captain-studio/
             /docs/animation-production/ANNA_V8_APPROVED_PINS.json
             /docs/animation-production/ALEXITHYMIA_V9_APPROVED_PINS.json
+            /docs/animation-production/ALEX_V10_APPROVED_PINS.json
             /docs/animation-production/CAPTAIN_STUDIO_BASELINE.json
             /docs/animation-production/CAPTAIN_GAP_MATRIX.csv
             /docs/animation-production/ASSET_AUDIT_LATEST.json
