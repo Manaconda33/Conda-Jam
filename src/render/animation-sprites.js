@@ -63,6 +63,7 @@ export function selectProductionSprite(player, {manifest,images,libraries=suppor
   if(player.id==='anna'&&key==='steal'&&Number.isInteger(player.annaPaintTick))tick=player.annaPaintTick;
   if(player.id==='dragon-queen'&&key==='steal'&&Number.isInteger(player.dragonQueenStealPaintTick))tick=player.dragonQueenStealPaintTick;
   if(player.id==='e-indigo'&&key==='steal'&&(player.eIndigoStealPaintTick===5||player.eIndigoStealPaintTick===6))tick=player.eIndigoStealPaintTick;
+  if(player.id==='eow'&&key==='steal'&&(player.eowStealPaintTick===5||player.eowStealPaintTick===6)&&(clip.authoredSource??clip.src)==='./public/assets/animation/eow-steal-right.webp')tick=player.eowStealPaintTick;
   if(player.id==='jennifer'&&key==='steal'&&(player.jenniferStealPaintTick===5||player.jenniferStealPaintTick===6)&&(clip.authoredSource??clip.src)==='./public/assets/animation/jennifer-steal-right.webp')tick=player.jenniferStealPaintTick;
   if(player.id==='steeb'&&key==='steal'&&(player.steebStealPaintTick===5||player.steebStealPaintTick===6)&&(clip.authoredSource??clip.src)==='./public/assets/animation/steeb-steal-right.webp')tick=player.steebStealPaintTick;
   if(player.id==='wicked'&&key==='steal'&&(player.wickedStealPaintTick===5||player.wickedStealPaintTick===6)&&(clip.authoredSource??clip.src)==='./public/assets/animation/wicked-steal-right.webp')tick=player.wickedStealPaintTick;
@@ -81,7 +82,7 @@ export function selectProductionSprite(player, {manifest,images,libraries=suppor
   const frame=authoredAlt??clip.frames[index],atlasWidth=atlas.width||atlas.naturalWidth,atlasHeight=atlas.height||atlas.naturalHeight;
   if(!frame||frame.x<0||frame.y<0||frame.w<=0||frame.h<=0||frame.x+frame.w>atlasWidth||frame.y+frame.h>atlasHeight)return null;
   const baselineMetadataValid=clip.baselineY===undefined||(Number.isFinite(clip.baselineY)&&clip.baselineY>=0&&clip.baselineY<=frame.h);
-  return {atlas,src:(player.id==='e-indigo'||player.id==='lavi'||player.id==='ria'||player.id==='gummiefish'||player.id==='mcfleurdel'||player.id==='toph'||player.id==='heph'||player.id==='liv'||player.id==='wicked'||player.id==='steeb'||player.id==='jennifer')?(clip.authoredSource??clip.src):clip.src,sx:frame.x,sy:frame.y,sourceWidth:frame.w,sourceHeight:frame.h,baselineY:baselineMetadataValid?clip.baselineY:undefined,baselineMetadataInvalid:!baselineMetadataValid,flip,clip:key,frame:index,production:true,libraryId:library?.donorId??player.id,positionNudge:authoredAlt?.nudge??null,classification:library?.mode==='shared'?'derived-palette':'original-authored'};
+  return {atlas,src:(player.id==='e-indigo'||player.id==='lavi'||player.id==='ria'||player.id==='gummiefish'||player.id==='mcfleurdel'||player.id==='toph'||player.id==='heph'||player.id==='liv'||player.id==='wicked'||player.id==='steeb'||player.id==='jennifer'||player.id==='eow')?(clip.authoredSource??clip.src):clip.src,sx:frame.x,sy:frame.y,sourceWidth:frame.w,sourceHeight:frame.h,baselineY:baselineMetadataValid?clip.baselineY:undefined,baselineMetadataInvalid:!baselineMetadataValid,flip,clip:key,frame:index,production:true,libraryId:library?.donorId??player.id,positionNudge:authoredAlt?.nudge??null,classification:library?.mode==='shared'?'derived-palette':'original-authored'};
 }
 
 /** Compensate for a clip's authored source-pixel baseline while keeping the legacy ground point fixed. */
