@@ -349,7 +349,7 @@ jobs:
           set -euo pipefail
           if ! command -v identify >/dev/null 2>&1 || ! command -v convert >/dev/null 2>&1; then
             sudo timeout 180s apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update
-            sudo env DEBIAN_FRONTEND=noninteractive timeout 180s apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install --yes imagemagick
+            sudo env DEBIAN_FRONTEND=noninteractive timeout 480s apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install --yes imagemagick
           fi
       - name: Run all tests including characterization
         run: npm test
