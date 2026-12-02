@@ -1,0 +1,154 @@
+{
+  "base": "9e2a1bc5d865ae64adbf531ce6aca32e1a1c264d",
+  "blobs": {
+    "public/assets/animation/eow-alley-oop-power-right.webp": "2610109de2e702ca0c198bbd1d97f75212cafad4",
+    "public/assets/animation/eow-alley-oop-reverse-right.webp": "c02c8de58678430116187e31bf0429d53fd31417",
+    "public/assets/animation/eow-block-right.webp": "7c8b3d65c66c5f6094648e9a56636fc31361191c",
+    "public/assets/animation/eow-celebrate-right.webp": "ff93853b746061ae034de16d1d912ab1d77dbbc1",
+    "public/assets/animation/eow-dunk-360-right.webp": "3819f3fd0b04225c3d5fb4cc0c2718908fe6a2ae",
+    "public/assets/animation/eow-dunk-clutch-right.webp": "c7fd4619844243925edcd1d9bcb13b245c2ae00c",
+    "public/assets/animation/eow-dunk-double-right.webp": "963c90568ad2a6146a865fdf5c568fc56ba3c1bb",
+    "public/assets/animation/eow-dunk-power-right.webp": "11ad4c4ba7fd2b3bddf86f449551832afaa1449b",
+    "public/assets/animation/eow-dunk-reverse-right.webp": "0f48f7931835d82e42a99e12de0cbe1ce4610b3e",
+    "public/assets/animation/eow-dunk-scythe-right.webp": "7a29964463fe73f1ce1703e1b05e905f09a2547d",
+    "public/assets/animation/eow-dunk-tomahawk-right.webp": "96bbf5e8853c084609b9f75fb49cc82bbc40ebe4",
+    "public/assets/animation/eow-dunk-windmill-right.webp": "dbe7ece061716fee4da1a26ac6912a86f5c76ecf",
+    "public/assets/animation/eow-fall-right.webp": "209389586c0a753742693a0a68b1c66c9947d8e0",
+    "public/assets/animation/eow-layup-reverse-right.webp": "cb69d9e7ce7ad76db9137f8bd149fc9c05b3450c",
+    "public/assets/animation/eow-layup-right.webp": "63b44052446b79946fcce7af7ca2bf9acb9c7608",
+    "public/assets/animation/eow-pass-behind-right.webp": "24357a5c6b9f646763155821ad83532be6d4e879",
+    "public/assets/animation/eow-pass-overhead-right.webp": "2990a2b48d78757a69648b48c8d042a05bf31cce",
+    "public/assets/animation/eow-pass-right.webp": "29d9b4e8a1c11edd9e1300f2043be1a47d59c5a2",
+    "public/assets/animation/eow-pickup-right.webp": "a9554275dfe1c60e586cd53ec4a8cbd7bb5cd05a",
+    "public/assets/animation/eow-push-right.webp": "d33559a714ecaf92c5a8d0dcf0444289d9e46069",
+    "public/assets/animation/eow-rebound-right.webp": "925db7b2a479140e0102af4a6d9175c58e522757",
+    "public/assets/animation/eow-receive-right.webp": "dcb1dd2723122f88427af811359fb9b422906b09",
+    "public/assets/animation/eow-shoot-right.webp": "a0f245819071d8d16a9473443b6adbe774edda30",
+    "public/assets/animation/eow-steal-right.webp": "48ae5dccf71918e45761007b27f8ab0d96bab68e",
+    "public/assets/animation/manifest.json": "e03c98ad5d4f81208f149d1e9e1d1a2552e40864",
+    "src/content/animation-assets.js": "3342f6c9e9c19df28459a4d691dfd4ba5435458a",
+    "src/main.js": "49ea3d19985192ff286a3c88d322c2ef228a0a58",
+    "src/render/animation-sprites.js": "d921c4c5d12e0c47c69dd45258fca126c95936bf",
+    "src/render/eow-defense-presentation.mjs": "5df1085436f2bb0a6aa910b78d46692ffdb9c2c7",
+    "src/render/eow-motion-presentation.mjs": "8dd8c876981194df1cdb4c94b48acea0a10d5409",
+    "tests/eow-motion-presentation.test.mjs": "70a2791757ae90de8ddc88cfc2b2b1993bb7e03f",
+    "tools/build.mjs": "5d25feb1ecffb89d6c9e6b943cdc0113d81688e1",
+    "tools/generate-art/studio/eow/production/raw/celebrate.png": "a2b52451a80a0056296e1f388ae1d225f845c12c",
+    "tools/generate-art/studio/eow/production/raw/clutch.png": "2e461d83ed400ea92da3a9e3e5b5c0f70b6cedd4",
+    "tools/generate-art/studio/eow/production/raw/double.png": "5bacf965f23cebc94584d6d26463724077e2afac",
+    "tools/generate-art/studio/eow/production/raw/dunk-basic.png": "fa3453cdde2e3f69df3f963011341b34a37f8c6d",
+    "tools/generate-art/studio/eow/production/raw/dunk-reverse.png": "43aab5098ad349b51df762d187dc7d8c0f596d0b",
+    "tools/generate-art/studio/eow/production/raw/fall-push.png": "e38b7cc3b097fe9fa181216fd1a51d75109d953f",
+    "tools/generate-art/studio/eow/production/raw/jumper.png": "39142d9a9ae7c15fe3c327945fd8977bf989b5f7",
+    "tools/generate-art/studio/eow/production/raw/layups.png": "e3b8cd02c201b543e05999615ff299ef967c34c7",
+    "tools/generate-art/studio/eow/production/raw/oop-power.png": "50d1d2b8e475386b5474afa9a373d5376ebcc92a",
+    "tools/generate-art/studio/eow/production/raw/oop-reverse.png": "5c0c849453f3a57ac453967aa798c73523b1ed27",
+    "tools/generate-art/studio/eow/production/raw/passes.png": "5405a7eef2b7acd7d6fac6b0b617a66fc87bf52b",
+    "tools/generate-art/studio/eow/production/raw/pickup-rebound.png": "ed0fa311b9609c96261bcad1fc9855a94dee3c41",
+    "tools/generate-art/studio/eow/production/raw/receive-block.png": "c4f1effa2f3382d23d4a16b2fcd9c92cad469423",
+    "tools/generate-art/studio/eow/production/raw/scythe.png": "4ad5cddcceb7d0c343d2a8612389aff27fc344fc",
+    "tools/generate-art/studio/eow/production/raw/spin.png": "81f879cc4fa24bef7a7394b986e2b0cff5347769",
+    "tools/generate-art/studio/eow/production/raw/steal.png": "d73259a5553417c0748b03a0e1728c442cbc19c8",
+    "tools/generate-art/studio/eow/production/raw/tomahawk.png": "9b0ebb35476333c0c0e6ef6376aeb53dcfe63c44",
+    "tools/generate-art/studio/eow/production/raw/windmill.png": "744ef3a3de151864fc5a0bf2810a8fbbe4819e38"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
