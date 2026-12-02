@@ -59,11 +59,12 @@ jobs:
             /docs/animation-production/LAVI_V17_APPROVED_PINS.json
             /docs/animation-production/RIA_V18_APPROVED_PINS.json
             /docs/animation-production/GUMMIEFISH_V19_APPROVED_PINS.json
+            /docs/animation-production/MCFLEURDEL_V20_APPROVED_PINS.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check entire trusted PR diff against v19 scoped policy
+      - name: Check entire trusted PR diff against v20 scoped policy
         shell: bash
         env:
           CAPTAIN_STUDIO_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -87,6 +88,7 @@ jobs:
           const {assertPullRequestEvolutionScope: assertV17Scope,V17_MODULE,V17_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v17.mjs');
           const {assertPullRequestEvolutionScope: assertV18Scope,V18_MODULE,V18_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v18.mjs');
           const {assertPullRequestEvolutionScope: assertV19Scope,V19_MODULE,V19_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v19.mjs');
+          const {assertPullRequestEvolutionScope: assertV20Scope,V20_MODULE,V20_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v20.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -121,23 +123,28 @@ jobs:
           const bootstrapV16=!v16Installed&&paths.includes(V16_MODULE);
           const v17Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V17_MODULE],{encoding:'utf8'}).trim()===V17_MODULE;
           const bootstrapV17=!v17Installed&&paths.includes(V17_MODULE);
+          const v20Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V20_MODULE],{encoding:'utf8'}).trim()===V20_MODULE;
+          const bootstrapV20=!v20Installed&&paths.includes(V20_MODULE);
+          if(v20Installed&&paths.some(path=>V20_POLICY_FILES.includes(path)))throw Error('Installed v20 policy cannot change in a gameplay PR');
           const v19Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V19_MODULE],{encoding:'utf8'}).trim()===V19_MODULE;
           const bootstrapV19=!v19Installed&&paths.includes(V19_MODULE);
-          if(v19Installed&&paths.some(path=>V19_POLICY_FILES.includes(path)))throw Error('Installed v19 policy cannot change in a gameplay PR');
+          if(v19Installed&&paths.some(path=>V19_POLICY_FILES.includes(path)&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v19 policy cannot change in a gameplay PR');
           const v18Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V18_MODULE],{encoding:'utf8'}).trim()===V18_MODULE;
           const bootstrapV18=!v18Installed&&paths.includes(V18_MODULE);
-          if(v18Installed&&paths.some(path=>V18_POLICY_FILES.includes(path)&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v18 policy cannot change in a gameplay PR');
-          if(v17Installed&&!bootstrapV18&&paths.some(path=>V17_POLICY_FILES.includes(path)&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v17 policy cannot change in a gameplay PR');
-          if(v16Installed&&!bootstrapV17&&paths.some(path=>(V16_POLICY_FILES.includes(path))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v16 policy cannot change in a gameplay PR');
-          if(v15Installed&&!bootstrapV16&&paths.some(path=>((V15_POLICY_FILES.includes(path))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v15 policy cannot change in a gameplay PR');
-          if(v14Installed&&!bootstrapV15&&paths.some(path=>(((V14_POLICY_FILES.includes(path))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v14 policy cannot change in a gameplay PR');
-          if(v13Installed&&!bootstrapV14&&paths.some(path=>((((V13_POLICY_FILES.includes(path))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v13 policy cannot change in a gameplay PR');
-          if(v12Installed&&!bootstrapV13&&paths.some(path=>(((((V12_POLICY_FILES.includes(path))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v12 policy cannot change in a gameplay PR');
-          if(v11Installed&&!bootstrapV12&&paths.some(path=>((((((V11_POLICY_FILES.includes(path))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v11 policy cannot change in a gameplay PR');
-          if(v10Installed&&!bootstrapV11&&paths.some(path=>((((((V10_POLICY_FILES.includes(path)&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v10 policy cannot change in a gameplay PR');
-          if(v9Installed&&!bootstrapV10&&paths.some(path=>((((((V9_POLICY_FILES.includes(path)&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v9 policy cannot change in a gameplay PR');
-          if(v8Installed&&!bootstrapV9&&paths.some(path=>((((((V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
-          const scope=v19Installed||bootstrapV19
+          if(v18Installed&&paths.some(path=>V18_POLICY_FILES.includes(path)&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v18 policy cannot change in a gameplay PR');
+          if(v17Installed&&!bootstrapV18&&paths.some(path=>V17_POLICY_FILES.includes(path)&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v17 policy cannot change in a gameplay PR');
+          if(v16Installed&&!bootstrapV17&&paths.some(path=>(V16_POLICY_FILES.includes(path))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v16 policy cannot change in a gameplay PR');
+          if(v15Installed&&!bootstrapV16&&paths.some(path=>((V15_POLICY_FILES.includes(path))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v15 policy cannot change in a gameplay PR');
+          if(v14Installed&&!bootstrapV15&&paths.some(path=>(((V14_POLICY_FILES.includes(path))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v14 policy cannot change in a gameplay PR');
+          if(v13Installed&&!bootstrapV14&&paths.some(path=>((((V13_POLICY_FILES.includes(path))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v13 policy cannot change in a gameplay PR');
+          if(v12Installed&&!bootstrapV13&&paths.some(path=>(((((V12_POLICY_FILES.includes(path))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v12 policy cannot change in a gameplay PR');
+          if(v11Installed&&!bootstrapV12&&paths.some(path=>((((((V11_POLICY_FILES.includes(path))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v11 policy cannot change in a gameplay PR');
+          if(v10Installed&&!bootstrapV11&&paths.some(path=>((((((V10_POLICY_FILES.includes(path)&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v10 policy cannot change in a gameplay PR');
+          if(v9Installed&&!bootstrapV10&&paths.some(path=>((((((V9_POLICY_FILES.includes(path)&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v9 policy cannot change in a gameplay PR');
+          if(v8Installed&&!bootstrapV9&&paths.some(path=>((((((V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
+          const scope=v20Installed||bootstrapV20
+            ? assertV20Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed})
+            : v19Installed||bootstrapV19
             ? assertV19Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed})
             : v18Installed||bootstrapV18
             ? assertV18Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed})
@@ -197,6 +204,7 @@ jobs:
             /docs/animation-production/LAVI_V17_APPROVED_PINS.json
             /docs/animation-production/RIA_V18_APPROVED_PINS.json
             /docs/animation-production/GUMMIEFISH_V19_APPROVED_PINS.json
+            /docs/animation-production/MCFLEURDEL_V20_APPROVED_PINS.json
             /docs/animation-production/CAPTAIN_STUDIO_BASELINE.json
             /docs/animation-production/CAPTAIN_GAP_MATRIX.csv
             /docs/animation-production/ASSET_AUDIT_LATEST.json

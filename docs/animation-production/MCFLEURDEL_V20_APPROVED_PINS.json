@@ -1,0 +1,156 @@
+{
+  "base": "09bbe1c1f12936c17f63f02371b9dbd514d4ad47",
+  "blobs": {
+    "public/assets/animation/manifest.json": "0e08c04015e5ca5564cb806365cc7810b66a1276",
+    "public/assets/animation/mcfleurdel-alley-oop-power-right.webp": "43b421b5c724a16b085a017bbd581d03ac446217",
+    "public/assets/animation/mcfleurdel-alley-oop-reverse-right.webp": "098c98910cf6c61a6ab9994a7e770376140afa72",
+    "public/assets/animation/mcfleurdel-block-right.webp": "66d40eeb746e23d687d774180cac8e50693b8316",
+    "public/assets/animation/mcfleurdel-celebrate-right.webp": "8dd76bbd4902b15b94e4bfa8bfa823fc70adf980",
+    "public/assets/animation/mcfleurdel-dunk-360-right.webp": "778da5d5ea74ca5e2ef8608a7c9d0afc5c95bcd8",
+    "public/assets/animation/mcfleurdel-dunk-clutch-right.webp": "8015786d4bc501fcaf618da9f52dbac1b371d915",
+    "public/assets/animation/mcfleurdel-dunk-double-right.webp": "bb26a0d90c1a701bdb8023b21937a09d1aa65bfa",
+    "public/assets/animation/mcfleurdel-dunk-power-right.webp": "9f7ffd0b4bb43804d2b23557ceeca284c3cd26b4",
+    "public/assets/animation/mcfleurdel-dunk-reverse-right.webp": "f2d63ddba09b624461844d3dbfcd49b02527a569",
+    "public/assets/animation/mcfleurdel-dunk-scythe-right.webp": "fa9bdb2f166f85caed81a682fd2f2beef4fd2b10",
+    "public/assets/animation/mcfleurdel-dunk-tomahawk-right.webp": "844fd6a0697295b20983de4527dfe0033af74433",
+    "public/assets/animation/mcfleurdel-dunk-windmill-right.webp": "8a4ef8a9d9ac7068998ef7bd71b184966e8e42bb",
+    "public/assets/animation/mcfleurdel-fall-right.webp": "03a477fe11e1457d8b5e5f650bcd5880152037a4",
+    "public/assets/animation/mcfleurdel-layup-reverse-right.webp": "c4c66b37908c5465a95db4ca8d312592f7fab0a4",
+    "public/assets/animation/mcfleurdel-layup-right.webp": "f3bb692655819fa6a1b4cb90b6c31c1dfaa3317b",
+    "public/assets/animation/mcfleurdel-pass-behind-right.webp": "b5660eb4feb8885ce33d4889e21384e820273990",
+    "public/assets/animation/mcfleurdel-pass-overhead-right.webp": "554af0c8d4d1051a46034abb280cb499a8c92fda",
+    "public/assets/animation/mcfleurdel-pass-right.webp": "8be18bd68f58f47b17c78b003393493b6f2000d0",
+    "public/assets/animation/mcfleurdel-pickup-right.webp": "d7927d45ce3890d4af80e20239f25e480bdc3908",
+    "public/assets/animation/mcfleurdel-push-right.webp": "c1606e881a0926a683c89e767127fe536f31a423",
+    "public/assets/animation/mcfleurdel-rebound-right.webp": "49b3673b0b8ff624a9a5d2c91e098e37057398c2",
+    "public/assets/animation/mcfleurdel-receive-right.webp": "0fcd2763baeccc79f44fd4ceb645cb0e9c09788b",
+    "public/assets/animation/mcfleurdel-shoot-right.webp": "8e3cc5a2fd66690d2a1af7f11e0554c70dc8d0b1",
+    "public/assets/animation/mcfleurdel-steal-right.webp": "69523628156c1886430af7488b5f8df5c2d37471",
+    "src/content/animation-assets.js": "8313f74cd00e9f9f12c06e4c85ca1f9482fa601c",
+    "src/main.js": "03967ad30648d075db0f05c296c81a6fe8119bc8",
+    "src/render/animation-sprites.js": "5aa00d8d3fde39ddd4cafbd1b6d6c2e0e31253af",
+    "src/render/mcfleurdel-defense-presentation.mjs": "031c4e3d9cd74b98ddb1eb21b4dbd4eb4d6026c7",
+    "src/render/mcfleurdel-motion-presentation.mjs": "d4d4a5892dd56352e4452e18db73d4bec21737cb",
+    "tests/mcfleurdel-motion-presentation.test.mjs": "9532e86385520f228da863427d787df6f40415d1",
+    "tools/build.mjs": "32e8ad35bbacf81bf53061f6d43ddad9b47c84a0",
+    "tools/generate-art/studio/mcfleurdel/production/raw/celebrate.png": "aa1fe5a6a91d4289500a6c6aec8b4a63b848ee81",
+    "tools/generate-art/studio/mcfleurdel/production/raw/clutch.png": "a45b73d503a28b74ca30328f36e7f17ac51c9649",
+    "tools/generate-art/studio/mcfleurdel/production/raw/double.png": "95b26f07f03006e2f0f96ac6777dfbe766a73de4",
+    "tools/generate-art/studio/mcfleurdel/production/raw/dunk-basic.png": "c5a29f10bc77e394ab90636abfbee77a312344b2",
+    "tools/generate-art/studio/mcfleurdel/production/raw/dunk-reverse.png": "ca7ec992868bfef53b9d9bd363dcec250c59e937",
+    "tools/generate-art/studio/mcfleurdel/production/raw/fall-push.png": "9b6af18f58099594bef2631cf930f22f8a30add9",
+    "tools/generate-art/studio/mcfleurdel/production/raw/jumper.png": "abf3dcd27a510e3717902864a0792814b9fa61b6",
+    "tools/generate-art/studio/mcfleurdel/production/raw/layups.png": "50acd7858490f323ca2658ce0b64fc442cbdb9d9",
+    "tools/generate-art/studio/mcfleurdel/production/raw/oop-power.png": "33d7a00bc971cbd09975029bfe3e71f8f10da9aa",
+    "tools/generate-art/studio/mcfleurdel/production/raw/oop-reverse.png": "2d59167409518e0dc3831ce8ddf60fb2313c432d",
+    "tools/generate-art/studio/mcfleurdel/production/raw/passes.png": "0ddd531ca7133dbf163fef069b2cb64ad987911a",
+    "tools/generate-art/studio/mcfleurdel/production/raw/pickup-rebound.png": "78ea94a967824d8e2a5915551779bb3cb6280f2e",
+    "tools/generate-art/studio/mcfleurdel/production/raw/receive-block.png": "ace07cde93dd6917a96fda8c415dae51173a18e1",
+    "tools/generate-art/studio/mcfleurdel/production/raw/scythe.png": "337695d643fa708752c1dfff75f6ce134cd878ab",
+    "tools/generate-art/studio/mcfleurdel/production/raw/spin.png": "d3c3c97c557395e290cfec99ccad567281076dc2",
+    "tools/generate-art/studio/mcfleurdel/production/raw/steal.png": "9e98a6670d98962c98e7680069660635c6af9629",
+    "tools/generate-art/studio/mcfleurdel/production/raw/targeted-bridges.png": "994fa9de3d904ac487f6e78d29ed54e05b3c69d4",
+    "tools/generate-art/studio/mcfleurdel/production/raw/tomahawk-approach.png": "41f7ea098d6f957b5542612423eaf87fee6b1a62",
+    "tools/generate-art/studio/mcfleurdel/production/raw/tomahawk.png": "9d9f16a69335f210d485464e7d21f27e996a67ae",
+    "tools/generate-art/studio/mcfleurdel/production/raw/windmill.png": "2ec0ae26c3a517e236796c83842f2c7f9db49160"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
