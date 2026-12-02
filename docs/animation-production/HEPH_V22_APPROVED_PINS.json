@@ -1,0 +1,155 @@
+{
+  "base": "f86a900a7d667516377c5bebbeb29da8021f3623",
+  "blobs": {
+    "public/assets/animation/heph-alley-oop-power-right.webp": "b39741ed1bf51e2f26e9541a1ce98bc2021826ac",
+    "public/assets/animation/heph-alley-oop-reverse-right.webp": "1770eff35375032a48f3f8ccb6e4c44c87caefa4",
+    "public/assets/animation/heph-block-right.webp": "29fe320865d7e6a902474b54ab5c432fe1b811ef",
+    "public/assets/animation/heph-celebrate-right.webp": "ad76e4ddd10518acebbf0365bf7492c2d1401d30",
+    "public/assets/animation/heph-dunk-360-right.webp": "c0bfbb23c08903b566d59727b1634da31f24a94e",
+    "public/assets/animation/heph-dunk-clutch-right.webp": "1a26cc1aba2045bd290e281b598bd86c35ee4f79",
+    "public/assets/animation/heph-dunk-double-right.webp": "4b0805754a2e6890e24467405943ad56408686eb",
+    "public/assets/animation/heph-dunk-power-right.webp": "69aa2d1198c4aae48f4b57957b257e03aac54c55",
+    "public/assets/animation/heph-dunk-reverse-right.webp": "e0a2d94d63977e87dce9ebdf1c2dfdf98c185d16",
+    "public/assets/animation/heph-dunk-scythe-right.webp": "11fbb826642e0b3fe55640d679420db4f97b8d1c",
+    "public/assets/animation/heph-dunk-tomahawk-right.webp": "4048c7a438c7772615ee1a8841fcd46e7c169f1d",
+    "public/assets/animation/heph-dunk-windmill-right.webp": "37df02509e428ca19924bf2300c8307194165dd6",
+    "public/assets/animation/heph-fall-right.webp": "f68d727c177204824dadd1bcaf99e920fff6ad97",
+    "public/assets/animation/heph-layup-reverse-right.webp": "747b9e8ebfbd6e50cf946936c64bc6fed5978f8e",
+    "public/assets/animation/heph-layup-right.webp": "dea45eedd042d98394e42b844e6118b3518351fa",
+    "public/assets/animation/heph-pass-behind-right.webp": "c758ed087ea41eabcebf3667bd9dd3ce499166d6",
+    "public/assets/animation/heph-pass-overhead-right.webp": "1a45fd881a4a9fa578740c007147dcf08cd0a1e8",
+    "public/assets/animation/heph-pass-right.webp": "893c39406f8644e4d15b5f206247e076b6124000",
+    "public/assets/animation/heph-pickup-right.webp": "078727c121f9759e046d609b41fd90fbeff05c3d",
+    "public/assets/animation/heph-push-right.webp": "6e915db576475e791168a2d6c2bc11a047d42b40",
+    "public/assets/animation/heph-rebound-right.webp": "b5b2988b9611e317e2f25cc5cc8ca3de49e2c3a8",
+    "public/assets/animation/heph-receive-right.webp": "0668b6b9969cc3c14a289159c9fed09a28eae375",
+    "public/assets/animation/heph-shoot-right.webp": "524970dbc94bc907841cddac2b807efa77573f29",
+    "public/assets/animation/heph-steal-right.webp": "830bf521a42b197136c46f33ca2d20e18f38502d",
+    "public/assets/animation/manifest.json": "cacab85ab1c972297e226458c87b58ee788e1fcf",
+    "src/content/animation-assets.js": "4e99ff64ec5369911df82420bebf882a39f9d672",
+    "src/main.js": "2e4118aae7a6cdba851094608381f7e0737e40ec",
+    "src/render/animation-sprites.js": "671c73ca37ec2e1263a6356e8509ac7dc05e0252",
+    "src/render/heph-defense-presentation.mjs": "20a5760d0b77fcc90a1a9195ce7492930267f0b7",
+    "src/render/heph-motion-presentation.mjs": "cb1538284b09ef31629f4bf2d279a941dc436472",
+    "tests/heph-motion-presentation.test.mjs": "66a7254461350c2aeade7a7be02e778aae8396ff",
+    "tools/build.mjs": "9fe39a642f1888f6957e7c66e2eef1f5661b6b2c",
+    "tools/generate-art/studio/heph/production/raw/celebrate.png": "ac8ee30b38def40a76128bbece48e3dd3a1e836b",
+    "tools/generate-art/studio/heph/production/raw/clutch.png": "ee19e7ff63ac1f09314e89a9a2e7b3b87aca65e1",
+    "tools/generate-art/studio/heph/production/raw/double.png": "2e69062ed28f652fa96a3ac851b0c8ad1ecace96",
+    "tools/generate-art/studio/heph/production/raw/dunk-basic.png": "7c492bea710d287140e607bd438690043e95cfc6",
+    "tools/generate-art/studio/heph/production/raw/dunk-reverse.png": "5ca5bc754292b3d07dbe727188c9ec0b98ab935e",
+    "tools/generate-art/studio/heph/production/raw/fall-push.png": "1186c25f626e00b87c3f2e9b87aa9cf1a8e16092",
+    "tools/generate-art/studio/heph/production/raw/jumper.png": "a4cd233e598183b8be7f9464dfb131f85abedfed",
+    "tools/generate-art/studio/heph/production/raw/layups.png": "181d0be5423ecc99729efe4101e93894deb0a068",
+    "tools/generate-art/studio/heph/production/raw/oop-power.png": "43f125041e2dbc163c78eb8a9140f622ac208b5b",
+    "tools/generate-art/studio/heph/production/raw/oop-reverse.png": "d84fa218584d09ed0e268e47e50791db1c6549c8",
+    "tools/generate-art/studio/heph/production/raw/passes.png": "7ca944a56d92016ce0adda8da238cc0ca702ed0f",
+    "tools/generate-art/studio/heph/production/raw/pickup-rebound.png": "cd9406458b7b2a8876a4d6025c181307593ad7ae",
+    "tools/generate-art/studio/heph/production/raw/receive-block.png": "ca8ea1f71be0005c4d90fa19baab134b33aa45f8",
+    "tools/generate-art/studio/heph/production/raw/scythe-bridges.png": "fe977e13b833720391436f8843a84f29b452107f",
+    "tools/generate-art/studio/heph/production/raw/scythe.png": "00f52c82531b4cbd683573a7fd8f4cd882beee6c",
+    "tools/generate-art/studio/heph/production/raw/spin.png": "20217ebf5a58a03073cbfb311c7ce1e462bcc5aa",
+    "tools/generate-art/studio/heph/production/raw/steal.png": "bc4e978040114d26c9806da9cbc7f739e6d74abf",
+    "tools/generate-art/studio/heph/production/raw/tomahawk.png": "781233e66d58c1e0345cf4a79299de566133003d",
+    "tools/generate-art/studio/heph/production/raw/windmill.png": "b4ed199750a23b77a7f63b0c99683935d4a8a4ca"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
