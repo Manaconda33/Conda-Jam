@@ -1,0 +1,154 @@
+{
+  "base": "870dda032c7dd26d0a710dbe099c09803bbf8fd8",
+  "blobs": {
+    "public/assets/animation/manifest.json": "66eb5e5d8671b30f04bafa3cd823f0757ffe042a",
+    "public/assets/animation/steeb-alley-oop-power-right.webp": "d58c1d3fb5c6fda5c61ce921ae0773ea1f7240b8",
+    "public/assets/animation/steeb-alley-oop-reverse-right.webp": "fec2a9504bd4295b810977ee550c4330b79ba3b8",
+    "public/assets/animation/steeb-block-right.webp": "822255ab77fb990a57a1981f0281bd32c97f4a9a",
+    "public/assets/animation/steeb-celebrate-right.webp": "993e93b050dda92252ff86ce622fc511c0b8fcd9",
+    "public/assets/animation/steeb-dunk-360-right.webp": "b1c30a73f0a4b726ac52a70fa8984079a1ed63ab",
+    "public/assets/animation/steeb-dunk-clutch-right.webp": "14669043769bed7b1fc12b249746525fd168f898",
+    "public/assets/animation/steeb-dunk-double-right.webp": "afe651888938ec8616f183d5ad120f22775de3c5",
+    "public/assets/animation/steeb-dunk-power-right.webp": "6275e3b07709989739969dfedf259ca293c9132b",
+    "public/assets/animation/steeb-dunk-reverse-right.webp": "03ffd75b92787d3d434a9e5b5a23222eafb26109",
+    "public/assets/animation/steeb-dunk-scythe-right.webp": "4d7d80008872c33a7ddbd8c330fbd21f94a76d31",
+    "public/assets/animation/steeb-dunk-tomahawk-right.webp": "b7d6fef122789ef9c0c52340f498f5d68735374e",
+    "public/assets/animation/steeb-dunk-windmill-right.webp": "7d9b40ba9afe7df1d5143b76005c92432d6199bc",
+    "public/assets/animation/steeb-fall-right.webp": "78612e3945416cd98a94bd5618cb0bf10c3b513e",
+    "public/assets/animation/steeb-layup-reverse-right.webp": "dccded91ba52fcd8d3fc0b58291c43bca8d09a3a",
+    "public/assets/animation/steeb-layup-right.webp": "261f97972cb9054b7ef3693e94832e474cd01349",
+    "public/assets/animation/steeb-pass-behind-right.webp": "e024f66c7616abc2424e5c8d076b9ab7a2657181",
+    "public/assets/animation/steeb-pass-overhead-right.webp": "c67876c92ee8652ba7d7c54eec2f59237ed09999",
+    "public/assets/animation/steeb-pass-right.webp": "e8a6afb368e5af9250cf417cf2f7db02cab77a93",
+    "public/assets/animation/steeb-pickup-right.webp": "c19aa4da8593111c510fbb4dd60c6dc81eedd238",
+    "public/assets/animation/steeb-push-right.webp": "56547a0bbc5735ceed3aa1d9c236ca03f7174309",
+    "public/assets/animation/steeb-rebound-right.webp": "147d371fad1be79aee9870732c95e95328adccbc",
+    "public/assets/animation/steeb-receive-right.webp": "453ffec6245f433866d2a9b382cb85f774d4e0b1",
+    "public/assets/animation/steeb-shoot-right.webp": "bb93363af92131e4ba2ef6d7e7536a0497e63e8a",
+    "public/assets/animation/steeb-steal-right.webp": "a5cf2351b3d8cb5305e8ea191a66fa7335d553c2",
+    "src/content/animation-assets.js": "b8be777065f95b841994fc40a5cc2ddbd11b1f8c",
+    "src/main.js": "f2087739139091e296e74bb3360b1adf1be62339",
+    "src/render/animation-sprites.js": "92ee5d19f550ed03e81dd678b4b4542d80f1df00",
+    "src/render/steeb-defense-presentation.mjs": "e4e15963c95af09985d27c4994a6e20343353c24",
+    "src/render/steeb-motion-presentation.mjs": "bd0b250d26840620d68f923e8635feffdf7d03a1",
+    "tests/steeb-motion-presentation.test.mjs": "7cd8c221f7c2725dd31415fc4979b0a637e64dc4",
+    "tools/build.mjs": "f73a9446c824fb5d4aac455ba1e65f711928f678",
+    "tools/generate-art/studio/steeb/production/raw/celebrate.png": "4a050912d772d9b6f4037922cdb09e9aa57d7e80",
+    "tools/generate-art/studio/steeb/production/raw/clutch.png": "77fd42a542aaa1bbabb6e085ac386f69510dd7c4",
+    "tools/generate-art/studio/steeb/production/raw/double.png": "4a49dbe969673eb6ecfe1bf0ab71b073261bbecb",
+    "tools/generate-art/studio/steeb/production/raw/dunk-basic.png": "cf760682d939a169760fc554914423cf355ac58c",
+    "tools/generate-art/studio/steeb/production/raw/dunk-reverse.png": "392bccc5b9bc3ed4f13a8b4a43d2a0267bef12da",
+    "tools/generate-art/studio/steeb/production/raw/fall-push.png": "22b7e3b12a94e0f46be880a5e71ed70cb6711385",
+    "tools/generate-art/studio/steeb/production/raw/jumper.png": "95688f756c9deb551bddd554cea84a40697419a6",
+    "tools/generate-art/studio/steeb/production/raw/layups.png": "702fbff495ad7a9abdd3eb3439d3d2e174bbec72",
+    "tools/generate-art/studio/steeb/production/raw/oop-power.png": "524ace5162e3c15fa2deca9e93f8ed4a3e920b93",
+    "tools/generate-art/studio/steeb/production/raw/oop-reverse.png": "dad289ff889dc5911c54b3718995b8165e0aef31",
+    "tools/generate-art/studio/steeb/production/raw/passes.png": "d0b848b8cef9f4d4b9deaa186c6b91b676d1eb30",
+    "tools/generate-art/studio/steeb/production/raw/pickup-rebound.png": "bf5531a747059fc2ae7946f42538bb38901e7cf1",
+    "tools/generate-art/studio/steeb/production/raw/receive-block.png": "a6f00c8beb8cee2e8c32ca3ba7f527051850ec15",
+    "tools/generate-art/studio/steeb/production/raw/scythe.png": "c118e0575746900ed573f1fe1bc750be87fbb198",
+    "tools/generate-art/studio/steeb/production/raw/spin.png": "f2cdaf0abcef24ec6705cebad08d33f793c68a8c",
+    "tools/generate-art/studio/steeb/production/raw/steal.png": "15f799f03685be51cc878c795d3abd5e7956e8f4",
+    "tools/generate-art/studio/steeb/production/raw/tomahawk.png": "60bab8ca27ae5ee2bd462ee8fab92ee4845434f4",
+    "tools/generate-art/studio/steeb/production/raw/windmill.png": "a1704084b05b262797226652f7da890c2ffc2784"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
