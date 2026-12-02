@@ -1,0 +1,148 @@
+{
+  "base": "145c1cc4bb5d02b6f9b645dfb6cb3f8eec6fffd8",
+  "blobs": {
+    "public/assets/animation/liv-alley-oop-power-right.webp": "72b88895d9f3b0f535298890a2257d49faec2077",
+    "public/assets/animation/liv-alley-oop-reverse-right.webp": "1c1025a50a08329da04cea56378d1a65f4655b82",
+    "public/assets/animation/liv-block-right.webp": "877d2da1c7a7e93d2309ef122fc5339604b03224",
+    "public/assets/animation/liv-celebrate-right.webp": "bd94c65b9e09cddefb1540b1c693a2df972e3a3a",
+    "public/assets/animation/liv-dunk-360-right.webp": "550b9e9ec63fb0a78dac53311eb7cd70577e3f61",
+    "public/assets/animation/liv-dunk-clutch-right.webp": "c3bd1eeaae4e974a23203826d34a312b3d247cc1",
+    "public/assets/animation/liv-dunk-double-right.webp": "c1d91c37e51052375acb9287871623bcaef5dc08",
+    "public/assets/animation/liv-dunk-power-right.webp": "4653feb13c8a2e43125b8ab5681ffa86dae3450e",
+    "public/assets/animation/liv-dunk-reverse-right.webp": "9d8541f047a08a9fdebbc6751b195343f9db2c07",
+    "public/assets/animation/liv-dunk-scythe-right.webp": "f34e0818519f4d135d29db1a90a4f66aca9396b1",
+    "public/assets/animation/liv-dunk-tomahawk-right.webp": "4a354010eaf5412762d8b1712118fe0932f250b1",
+    "public/assets/animation/liv-dunk-windmill-right.webp": "a253b3bdd55434ef21e82c688203630971dbc148",
+    "public/assets/animation/liv-fall-right.webp": "ef3912e92d4a15b97e59128fa72744eb562fefad",
+    "public/assets/animation/liv-layup-reverse-right.webp": "1b23a6485174a0d95aeab4567f1d098bfa9a7c93",
+    "public/assets/animation/liv-layup-right.webp": "6740c4205930b06a21ff1eb26c4d1be4d5dfec92",
+    "public/assets/animation/liv-pass-behind-right.webp": "60670ab31aa9e809e17e9a362895f6f3e77cf79d",
+    "public/assets/animation/liv-pass-overhead-right.webp": "0996397bb331b61c3aa6ed78b5d9fd8ce96faf75",
+    "public/assets/animation/liv-pass-right.webp": "736c5ad72e4a8a61c994d047246d865e0f74079b",
+    "public/assets/animation/liv-pickup-right.webp": "ea7d7f9f5ece7f17d5bba68a0eaab76cd6d1ce71",
+    "public/assets/animation/liv-push-right.webp": "3c3e360bc3dfd7607010a27c59e27823134d0a9f",
+    "public/assets/animation/liv-rebound-right.webp": "37116d8d52fa0b04ff4f9d92c19d8dd7eaa56f64",
+    "public/assets/animation/liv-receive-right.webp": "7e457c0aa9d83556b5943bfe8aa44a90926184c9",
+    "public/assets/animation/liv-steal-right.webp": "fbcf98207d3d35883bcb480531080ddb8665d7c5",
+    "public/assets/animation/manifest.json": "d57610d1f206e0cb92779e0a2a61224157d31f41",
+    "src/content/animation-assets.js": "67447ff46d3c23e52804d766d5bc7b02bdf2efef",
+    "src/main.js": "1786be13b49a6ef8fee816d743e462671d8ff821",
+    "src/render/animation-sprites.js": "b950ea9d4271fd2a940ce7155ff73b6556b98a48",
+    "src/render/liv-defense-presentation.mjs": "c918468bd80ad11bb2d5498556bf97d053b285fe",
+    "src/render/liv-motion-presentation.mjs": "fc7bf8c25c0ea893e617c3b2c57e4a2d0823b978",
+    "tests/liv-motion-presentation.test.mjs": "7800c138bbb1085bb46a9b1572096f1114bf9521",
+    "tools/build.mjs": "d2ef768f9a0b9440f7aa4b0dfda16bdd0c25ed1d",
+    "tools/generate-art/studio/liv/production/raw/celebrate.png": "825e71fbb8b094f57ae013c94e56f39cc6213380",
+    "tools/generate-art/studio/liv/production/raw/clutch.png": "28998c861f9f9361c5ba1b8f33d14bb6b267b054",
+    "tools/generate-art/studio/liv/production/raw/double.png": "db352a20c5c45e5390b810a5e7f1a09a5b01576d",
+    "tools/generate-art/studio/liv/production/raw/dunk-basic.png": "9e2408965efb01b6a6aa60f44c461ae923884e51",
+    "tools/generate-art/studio/liv/production/raw/dunk-reverse.png": "28bd72c83c9160afcf336cdd43f2404b9ec47a84",
+    "tools/generate-art/studio/liv/production/raw/fall-push.png": "f20606a2a86d906f58af71789217b25cfbded6a8",
+    "tools/generate-art/studio/liv/production/raw/layups.png": "4e8f1d9da91e8287d1af8b3c46f6767011f5b469",
+    "tools/generate-art/studio/liv/production/raw/oop-power.png": "d6fe92f4260a715e3f4a6a6524ce6e766a2504f6",
+    "tools/generate-art/studio/liv/production/raw/oop-reverse.png": "b9a19584da9ab34dca3eb57a33b2669f26d893fa",
+    "tools/generate-art/studio/liv/production/raw/passes.png": "b0279b5d72a0009963dbdea36cf1e2fd08aafea2",
+    "tools/generate-art/studio/liv/production/raw/pickup-rebound.png": "bb7f8033432aea18013193270b23332e0544c09b",
+    "tools/generate-art/studio/liv/production/raw/receive-block.png": "63ee9cb091a1f024409170788cdca2676d056ba8",
+    "tools/generate-art/studio/liv/production/raw/scythe.png": "3b90da05f3c595d6d302f71770be41d93cb5c205",
+    "tools/generate-art/studio/liv/production/raw/spin.png": "3ee95aed05aebe5f237f55f70a9af3d86afdb47f",
+    "tools/generate-art/studio/liv/production/raw/steal.png": "e65fa6c5552ef751bdbc09b8b2b984dfe6a10812",
+    "tools/generate-art/studio/liv/production/raw/tomahawk.png": "e56cfca52ea61724de75191a66e74145f5914a41",
+    "tools/generate-art/studio/liv/production/raw/windmill.png": "77aca048f82682da75114a6309576eb642994fcc"
+  },
+  "drawings": 241,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
