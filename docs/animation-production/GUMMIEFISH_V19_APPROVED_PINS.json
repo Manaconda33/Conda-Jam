@@ -1,0 +1,156 @@
+{
+  "base": "7b3745c6eaeebf04d5c9215b0443e9028df92654",
+  "blobs": {
+    "public/assets/animation/gummiefish-alley-oop-power-right.webp": "61f9ba75057b7780d3c022dc77f0cc583b8ae849",
+    "public/assets/animation/gummiefish-alley-oop-reverse-right.webp": "1549d502ff3e9ee99d9a6a6262291f6aca991c56",
+    "public/assets/animation/gummiefish-block-right.webp": "840baa8a9de767d31cd94f2b5efd8715f657a14b",
+    "public/assets/animation/gummiefish-celebrate-right.webp": "408732686adf413150decc6c2d132f07ff89498a",
+    "public/assets/animation/gummiefish-dunk-360-right.webp": "74bf61291034c832c43239273ffe471b68d029a0",
+    "public/assets/animation/gummiefish-dunk-clutch-right.webp": "275745319865599310c0712a41dad49b900b4026",
+    "public/assets/animation/gummiefish-dunk-double-right.webp": "3bfa90bde2b9123adb0600dc1cc8663f3b2082c5",
+    "public/assets/animation/gummiefish-dunk-power-right.webp": "293ea2458208f48cf1b640137e4733abd7727748",
+    "public/assets/animation/gummiefish-dunk-reverse-right.webp": "0e989025b3078e50553a62ab7f92991cbc20f5e8",
+    "public/assets/animation/gummiefish-dunk-scythe-right.webp": "4364067fd645b11fb481359b50d0e5ee70c30de1",
+    "public/assets/animation/gummiefish-dunk-tomahawk-right.webp": "b5dd2011dae5e611122eda1c8216836d518ccf62",
+    "public/assets/animation/gummiefish-dunk-windmill-right.webp": "b89bd358ed5a858467c6acbd872d4b338b178d27",
+    "public/assets/animation/gummiefish-fall-right.webp": "d1ff51d06a635c80938b592c878ef95b48b074f0",
+    "public/assets/animation/gummiefish-layup-reverse-right.webp": "1abc3b7a640d9b7173db45c8885a17dbfe5acf06",
+    "public/assets/animation/gummiefish-layup-right.webp": "55a63042af656ab50eadb907530de01f17ca6b95",
+    "public/assets/animation/gummiefish-pass-behind-right.webp": "6e6ad6bbaf21a7e3dd9b272b4d591c2c0e3267a9",
+    "public/assets/animation/gummiefish-pass-overhead-right.webp": "11ce670e75737ddd267bffef8bdb6812256f44b2",
+    "public/assets/animation/gummiefish-pass-right.webp": "449781b2d0103ab6011db4cf751fcd4d61cd0402",
+    "public/assets/animation/gummiefish-pickup-right.webp": "f461128194486b8d63ccede52cd5cb59e3e80763",
+    "public/assets/animation/gummiefish-push-right.webp": "f0dd2b4051a0fcf4aab79b10706ab24c31a564d5",
+    "public/assets/animation/gummiefish-rebound-right.webp": "01c0f24c9bb001ef0f189925cae46e5f3e208fe6",
+    "public/assets/animation/gummiefish-receive-right.webp": "a7e016bb6b13325e8b11945d44799e654e09a020",
+    "public/assets/animation/gummiefish-shoot-right.webp": "1e26c8face4d6f36ea7e4238fa873e22ff380019",
+    "public/assets/animation/gummiefish-steal-right.webp": "619d06ef35bd4fed6299e209180ccfdf46c167f2",
+    "public/assets/animation/manifest.json": "1a570c8c04ec5db413868b31a65e3cb550c0581a",
+    "src/content/animation-assets.js": "e71a0dda7a947a8668bfcba62e8d11ac120eb39d",
+    "src/main.js": "2a334c703e8e81f03be9b9eb92f391cfae74edc4",
+    "src/render/animation-sprites.js": "c596832b2316a847fc70509d9077b9c0d3510a81",
+    "src/render/gummiefish-defense-presentation.mjs": "aa5742fd5513425cc3c8615f4035d7200fd98bbc",
+    "src/render/gummiefish-motion-presentation.mjs": "e2fbed8fc11a7723feb8a849058fde712983c1a2",
+    "tests/gummiefish-motion-presentation.test.mjs": "d4d7a2e03485e6adf68dd57abaaf595ebaa00065",
+    "tools/build.mjs": "2122ab9bcfa428fd27065e19b36e57e9b661c5f7",
+    "tools/generate-art/studio/gummiefish/production/raw/actual-passes.png": "cd5495a69bd9b51d889c34399ab6bf7e9df75522",
+    "tools/generate-art/studio/gummiefish/production/raw/behind-reverse-bridge.png": "df80eb1c267d28e071e852ae9d9ada0549fafb36",
+    "tools/generate-art/studio/gummiefish/production/raw/celebrate.png": "c585812f2ae74427e53229733d2e0843ac5cc942",
+    "tools/generate-art/studio/gummiefish/production/raw/clutch.png": "542bd5f0e23ac03a8f22af9dc33f61775ed704df",
+    "tools/generate-art/studio/gummiefish/production/raw/double.png": "f5caad95144be30605a65b93f8b034f2989fee89",
+    "tools/generate-art/studio/gummiefish/production/raw/dunk-basic.png": "975c695ae9f122c022a2f95fda9d6fcd8f19ef11",
+    "tools/generate-art/studio/gummiefish/production/raw/dunk-reverse.png": "b5a744fa67e753dc2dce88cf0a1514dc5a6d2041",
+    "tools/generate-art/studio/gummiefish/production/raw/fall-push.png": "ed8f56df90685c5b2ffb868d9c653e1b2fdd9d00",
+    "tools/generate-art/studio/gummiefish/production/raw/jumper.png": "e3d6aec49424975c112055488d2bafd8d06a48fa",
+    "tools/generate-art/studio/gummiefish/production/raw/layup-set.png": "4db51caf79f608a6412204f7f2a5b2c6e3cb2a62",
+    "tools/generate-art/studio/gummiefish/production/raw/oop-power.png": "2c2197a803d24f80ac95816dc156a0ec11e77219",
+    "tools/generate-art/studio/gummiefish/production/raw/oop-reverse.png": "fce8044bb4aaedcc825a23d4a596028f417f5992",
+    "tools/generate-art/studio/gummiefish/production/raw/pickup-rebound.png": "78b95aab91f241ce31759b0e2a7a86dd89f15125",
+    "tools/generate-art/studio/gummiefish/production/raw/receive-block.png": "0b31c30a5c0f4276c7cd33855e5bf1606743ea83",
+    "tools/generate-art/studio/gummiefish/production/raw/rim-finishes.png": "f1af903d77acfffb7b76e1df2d8805ba68a4927f",
+    "tools/generate-art/studio/gummiefish/production/raw/scythe.png": "1b4eff178a27da1609482b9a1659c0bd5338ab92",
+    "tools/generate-art/studio/gummiefish/production/raw/spin.png": "b3cd9f638daafa4f7b2e46a4e4982ef117644d26",
+    "tools/generate-art/studio/gummiefish/production/raw/steal.png": "2d5741d3eaaf986201b38e3219b5f47fa7c372e7",
+    "tools/generate-art/studio/gummiefish/production/raw/tomahawk.png": "1cfd16635fe8b59528a7a574c13e465446fcf29b",
+    "tools/generate-art/studio/gummiefish/production/raw/windmill.png": "e001509abcc7d19f1442a12af5cb114a8d93ba16"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
