@@ -28,7 +28,7 @@ for(const character of Object.values(productionManifest.characters))for(const di
   const bytes=await readFile(clip.src),mime=clip.src.endsWith('.webp')?'image/webp':'image/png';
   embeddedAtlases[clip.src]=`data:${mime};base64,${bytes.toString('base64')}`;
 }
-const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='e-indigo'||athlete==='lavi'||athlete==='ria'||athlete==='gummiefish'||athlete==='mcfleurdel')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
+const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='e-indigo'||athlete==='lavi'||athlete==='ria'||athlete==='gummiefish'||athlete==='mcfleurdel'||athlete==='toph')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
 const modules={
   './content/teams.js':await wrapModule('content/teams.js'),
   './content/supporting-donor-map.js':await wrapModule('content/supporting-donor-map.js'),
@@ -80,6 +80,8 @@ const modules={
   './render/lavi-actions-presentation.mjs':await wrapModule('render/lavi-actions-presentation.mjs'),
   './render/gummiefish-defense-presentation.mjs':await wrapModule('render/gummiefish-defense-presentation.mjs'),
   './render/mcfleurdel-defense-presentation.mjs':await wrapModule('render/mcfleurdel-defense-presentation.mjs'),
+  './render/toph-defense-presentation.mjs':await wrapModule('render/toph-defense-presentation.mjs'),
+  './render/toph-motion-presentation.mjs':await wrapModule('render/toph-motion-presentation.mjs'),
   './render/mcfleurdel-motion-presentation.mjs':await wrapModule('render/mcfleurdel-motion-presentation.mjs'),
   './render/gummiefish-motion-presentation.mjs':await wrapModule('render/gummiefish-motion-presentation.mjs'),
   './render/ria-defense-presentation.mjs':await wrapModule('render/ria-defense-presentation.mjs'),
