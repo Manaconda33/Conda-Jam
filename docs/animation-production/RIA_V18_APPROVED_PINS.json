@@ -1,0 +1,189 @@
+{
+  "base": "149710af20936ef4c51110639a5b16f8427574f7",
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right",
+      "atlasSha256": "c8fbc4706214c6829d37d38f3f20177b11644712b2026842f6a750dd903f0dfb"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right",
+      "atlasSha256": "c13909772bd3e842806784706e2b2f2686780db03b334231a2c0a2ea6d31bb40"
+    },
+    {
+      "clip": "block",
+      "direction": "right",
+      "atlasSha256": "bb99e26377dd87f43a98240a8fbc0865940963d4f50b81ae3ba0b0175659cd12"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right",
+      "atlasSha256": "1ae0aae529adf16b243e6cd02e726457b10c1499178022e96ccf752ff9466273"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right",
+      "atlasSha256": "356546f06a124a49cd6d8abb4988933936b8697cf835d8b319c6adbbc6280537"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right",
+      "atlasSha256": "275d3b7fa01a2f8d8e61b78b47c6dd60ff6cf6604333ee1d1bfa5d8eadc0c433"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right",
+      "atlasSha256": "0309cb55e3de126e055d8e1de31dd3a7d1b86d52d377397c26554ec2c2ba101f"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right",
+      "atlasSha256": "a6ce161c95597fc451b3da87030e3bb9f112e11b5bb481ff5c6b35f87a04e00a"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right",
+      "atlasSha256": "3cc3960adc3c3850d1c501c1f70e8cdc254d041173df2b93c4336b3759d61066"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right",
+      "atlasSha256": "eac77705d167caaff794fb900cf564c5a369c7dd833a685bdc54e1439ebce10e"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right",
+      "atlasSha256": "053b87ca3972d0b34df42f8b84344543988c402982260686a28bdf0396333f1f"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right",
+      "atlasSha256": "1b4a8a5fdfdd28f7498895951845790c0a28cffa7eaad1d574598b79b183d7b1"
+    },
+    {
+      "clip": "fall",
+      "direction": "right",
+      "atlasSha256": "f6d7edc09f706b84cc724fc4aeb1973e30ead69bafc16b9566a53144ee28b2ba"
+    },
+    {
+      "clip": "layup",
+      "direction": "right",
+      "atlasSha256": "55855f1cd3bf17fce1964c5c0d604f4bdd65e9dfe5d112219ddcf48fb9bd90a5"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right",
+      "atlasSha256": "2d96a050982174425cbbd73ab080a82c95478bb75fcddaa13187a77d6de04a97"
+    },
+    {
+      "clip": "pass",
+      "direction": "right",
+      "atlasSha256": "5ab92ef8819e09e3bf022e1c025b5e2a40483d3b08877b1c1c2ca795f7dea328"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right",
+      "atlasSha256": "a0a006388f82068fad7731bf415a1abb645bd6f002c20eb3cab887c0bf8d7803"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right",
+      "atlasSha256": "9795c909d72390338133d0d8cbf83d4982cb53d3c3a33f704381596439ef03bd"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right",
+      "atlasSha256": "79ff4aadc9267c3200c9f12601d2fe60071f2abbd7e36c1796ca94120fa145ce"
+    },
+    {
+      "clip": "push",
+      "direction": "right",
+      "atlasSha256": "a8f41f4e266294dcf6ba7b23816fcae0e17ed6bea74446860fad049f79534453"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right",
+      "atlasSha256": "e423cb2da5bff8085fd1021470ad2a5bf374ae2b628642ba085376270a8e3a21"
+    },
+    {
+      "clip": "receive",
+      "direction": "right",
+      "atlasSha256": "7021b94f92310e681f34e4c2b918cc23767fb016a2f11e79c71828e0bdf9a3d5"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right",
+      "atlasSha256": "021863ef9fd853647503f6f24b003c57d42e17f5dcebc55313597d5dcda8a342"
+    },
+    {
+      "clip": "steal",
+      "direction": "right",
+      "atlasSha256": "3ade2eaf0c5dd3dd3de1c3dd0882c99edefed15ad4f1e42a618ac14a448cfa31"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/manifest.json": "afcea387ab8c0c1e06e179287c6bb5a2e3caf416",
+    "public/assets/animation/ria-alley-oop-power-right.webp": "d4617dcfc598fdd6dd00b2853f2e74522580e5dd",
+    "public/assets/animation/ria-alley-oop-reverse-right.webp": "a9dc35e903aef4d2f2032fd1eba2245e9b26f6b8",
+    "public/assets/animation/ria-block-right.webp": "ce250bfd0d7f21ac6af5c25b0f24a702b7764892",
+    "public/assets/animation/ria-celebrate-right.webp": "cd90b2e66e74c46106e44cabd306cf8260ab4d8d",
+    "public/assets/animation/ria-dunk-360-right.webp": "d273e30d9711581630b600af1fa61f251904aad1",
+    "public/assets/animation/ria-dunk-clutch-right.webp": "e2d474b2f5bbe9185a5305aa0068cc0f460bf700",
+    "public/assets/animation/ria-dunk-double-right.webp": "c9b84e588d6c4e8a5e73aa053c40e816fc8cc886",
+    "public/assets/animation/ria-dunk-power-right.webp": "928abcfa8e70b14ac0b14073f3f1e6a4f3338839",
+    "public/assets/animation/ria-dunk-reverse-right.webp": "536525fb9c61172aceb6a531f9fe9306af1504c7",
+    "public/assets/animation/ria-dunk-scythe-right.webp": "2aed6c660d681dcbdddd42b2337dc8e8bb2a9075",
+    "public/assets/animation/ria-dunk-tomahawk-right.webp": "7ab22581911727a230b6f6b6bff5f6c4bcad7be2",
+    "public/assets/animation/ria-dunk-windmill-right.webp": "3ec7a55840143c97f5a18ebd23c8aec98e93b2f2",
+    "public/assets/animation/ria-fall-right.webp": "0d6d95d302ed3278b83256bff97e06f056da7d65",
+    "public/assets/animation/ria-layup-reverse-right.webp": "9ee46cfa7d9bd45dd3f4908cb8e982ee4c1c5e8c",
+    "public/assets/animation/ria-layup-right.webp": "810d2c36b45941483284b8fa4bf22a0ab449bcb8",
+    "public/assets/animation/ria-pass-behind-right.webp": "b61d851465b4092ef3135f1c742f373d3ab72722",
+    "public/assets/animation/ria-pass-overhead-right.webp": "e128afa93d3900cd48b7a9b283ccc5ddb074d5c5",
+    "public/assets/animation/ria-pass-right.webp": "d1e8fa4e668e028410ec2ecc635a2644a37f6fb1",
+    "public/assets/animation/ria-pickup-right.webp": "6a49b6ac30adf5fd5b0ea065fef383675c7dd51a",
+    "public/assets/animation/ria-push-right.webp": "97208bdf90ed66ae503765e836ce71f4eace7c13",
+    "public/assets/animation/ria-rebound-right.webp": "8c6059c45d2c36ed0a9dc81c49f5a478a4c45153",
+    "public/assets/animation/ria-receive-right.webp": "1ef287454727ce8a855107c0fedc1aeef6754413",
+    "public/assets/animation/ria-shoot-right.webp": "c2b12059804bf702ae165ea5268a3681f3060b74",
+    "public/assets/animation/ria-steal-right.webp": "7267605d7cf984855f084fb55bf9912998283c45",
+    "src/content/animation-assets.js": "120aaab1787e91b7d9ff88b81737cb929973eaa8",
+    "src/main.js": "ac369fc79c0c15057384ff94f454b2348f707ac9",
+    "src/render/animation-sprites.js": "f6d6849f86224173ecebefc55d26b84e4974e3c3",
+    "src/render/ria-defense-presentation.mjs": "647e3356a54975af85ab1482e29d827c5f125037",
+    "src/render/ria-dunk-presentation.mjs": "82345bf249552de549c8cd64bceaa30150ae79ce",
+    "src/render/ria-jumper-presentation.mjs": "e9e15896dfe8570f1ba2a3c4a9bb26f9d60800be",
+    "src/render/ria-skills-presentation.mjs": "61118b1a79d90251e133fc3f2e54c2935fa55536",
+    "tests/ria-defense-presentation.test.mjs": "f43d3e9814e835cd496e60679a7cd1ca56b1ad6c",
+    "tools/build.mjs": "a7ab1466355c34be5f25ec7d30444743fa93d357",
+    "tools/generate-art/studio/ria/production/raw/alley-oop-power-01.png": "8b65e1be971833164773297abe70205073c44130",
+    "tools/generate-art/studio/ria/production/raw/alley-oop-reverse-01.png": "790671935565ff933bd8b23ba392af084c787f50",
+    "tools/generate-art/studio/ria/production/raw/block-01.png": "b8478e8e99bd726e652edc36771039ef57846bdb",
+    "tools/generate-art/studio/ria/production/raw/celebrate-01.png": "4848b2a96420354f067cb8cb7cc0ed28d6158492",
+    "tools/generate-art/studio/ria/production/raw/classic-rim-ria-01.png": "6e44b5c0d1eff4f766d1f239d8257f1bb0e32404",
+    "tools/generate-art/studio/ria/production/raw/dunk-360-01.png": "7e38a678b63cf21da0589481a6af92162cce804e",
+    "tools/generate-art/studio/ria/production/raw/dunk-clutch-01.png": "7942b2a7b1721100dfb2a980d08e41bb72ead911",
+    "tools/generate-art/studio/ria/production/raw/dunk-double-01.png": "6ed5e79afcb97b434f273a604847d6fb63856c83",
+    "tools/generate-art/studio/ria/production/raw/dunk-power-01.png": "09fe3ec2e2d055f70a9df6770a293bca38c88bac",
+    "tools/generate-art/studio/ria/production/raw/dunk-reverse-01.png": "b1cef6a415441a51bcefd8913611e9b8dd69c365",
+    "tools/generate-art/studio/ria/production/raw/dunk-scythe-01.png": "7e732d6131299281e9ddea08872c4f78d34e12cd",
+    "tools/generate-art/studio/ria/production/raw/dunk-tomahawk-01.png": "14812d8208d8c8c261a416da7bacad0991717e2d",
+    "tools/generate-art/studio/ria/production/raw/dunk-transition-ria-01.png": "020ab3dbb7915f707e8f368757120dd1458d6fe1",
+    "tools/generate-art/studio/ria/production/raw/dunk-windmill-01.png": "e4b2f2bec8cc7b73bd06f980e97544adc6062f42",
+    "tools/generate-art/studio/ria/production/raw/fall-01.png": "cb88a88cd77d52a689df1ab161b4885642c4b1ce",
+    "tools/generate-art/studio/ria/production/raw/jumper-01.png": "258165762e0ea2e366db04988db78a4fa6c4084c",
+    "tools/generate-art/studio/ria/production/raw/jumper-bridge-01.png": "8b7fadeee7ef2ac6ec1d6a7fcb4e990a725a6794",
+    "tools/generate-art/studio/ria/production/raw/layup-01.png": "3ae49acd4307ee12ffc1e06b4c6263f3903d885e",
+    "tools/generate-art/studio/ria/production/raw/layup-reverse-01.png": "15af650e20df229cf110c6d5b079f1de51a6f72d",
+    "tools/generate-art/studio/ria/production/raw/pass-01.png": "94355516a31c80ac364ab1d7f4d35c374b130d9e",
+    "tools/generate-art/studio/ria/production/raw/pass-behind-01.png": "f5b3f80c2e593aab3a0b72aaafc6352c93c408b3",
+    "tools/generate-art/studio/ria/production/raw/pass-overhead-01.png": "bb9cfa7c2d6892716a16ce134a339af99da7f3a4",
+    "tools/generate-art/studio/ria/production/raw/pickup-01.png": "deefecbf5f00bb914d96ccb10c8a3b281354e20e",
+    "tools/generate-art/studio/ria/production/raw/push-01.png": "4b7e2d5a855457197d19a4cd2066a7a8df9a4d3f",
+    "tools/generate-art/studio/ria/production/raw/rebound-02.png": "888a71db76140861549f82fd142c4b6e701cc384",
+    "tools/generate-art/studio/ria/production/raw/receive-01.png": "ec0735f3b2e034300b660ff428d73022a1cb5183",
+    "tools/generate-art/studio/ria/production/raw/steal-01.png": "32c98d89807f11c339dcb9d1c9eff37b27e812cd"
+  }
+}
