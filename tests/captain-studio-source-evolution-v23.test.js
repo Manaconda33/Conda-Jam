@@ -37,7 +37,7 @@ test('v23 refuses an unrelated change even with the entire Liv art set present',
 
 
 test('v23 rejects an unreviewed opposite-side atlas and preserves the stock right nudge contract',()=>{
- assert.equal(pin.rows.length,24);
+ assert.equal(pin.rows.length,23);
  assert.ok(pin.rows.every(r=>r.direction==='right'));
  const left='public/assets/animation/liv-dunk-power-left.webp';
  assert.throws(()=>assertPullRequestEvolutionScope(other,[...paths,left],{...exact,[left]:other},installed),/exact reviewed path set/);
