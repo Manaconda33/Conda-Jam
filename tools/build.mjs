@@ -87,6 +87,8 @@ const modules={
   './render/steeb-defense-presentation.mjs':await wrapModule('render/steeb-defense-presentation.mjs'),
   './render/jennifer-defense-presentation.mjs':await wrapModule('render/jennifer-defense-presentation.mjs'),
   './render/eow-defense-presentation.mjs':await wrapModule('render/eow-defense-presentation.mjs'),
+  './render/6foot10-motion-presentation.mjs':await wrapModule('render/6foot10-motion-presentation.mjs'),
+  './render/6foot10-defense-presentation.mjs':await wrapModule('render/6foot10-defense-presentation.mjs'),
   './render/suga-defense-presentation.mjs':await wrapModule('render/suga-defense-presentation.mjs'),
   './render/suga-motion-presentation.mjs':await wrapModule('render/suga-motion-presentation.mjs'),
   './render/eow-motion-presentation.mjs':await wrapModule('render/eow-motion-presentation.mjs'),
