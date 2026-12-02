@@ -28,7 +28,7 @@ for(const character of Object.values(productionManifest.characters))for(const di
   const bytes=await readFile(clip.src),mime=clip.src.endsWith('.webp')?'image/webp':'image/png';
   embeddedAtlases[clip.src]=`data:${mime};base64,${bytes.toString('base64')}`;
 }
-const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='e-indigo'||athlete==='lavi')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
+const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='e-indigo'||athlete==='lavi'||athlete==='ria')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
 const modules={
   './content/teams.js':await wrapModule('content/teams.js'),
   './content/supporting-donor-map.js':await wrapModule('content/supporting-donor-map.js'),
@@ -78,6 +78,10 @@ const modules={
   './render/dragon-queen-layup-presentation.mjs':await wrapModule('render/dragon-queen-layup-presentation.mjs'),
   './render/e-indigo-block-presentation.mjs':await wrapModule('render/e-indigo-block-presentation.mjs'),
   './render/lavi-actions-presentation.mjs':await wrapModule('render/lavi-actions-presentation.mjs'),
+  './render/ria-defense-presentation.mjs':await wrapModule('render/ria-defense-presentation.mjs'),
+  './render/ria-dunk-presentation.mjs':await wrapModule('render/ria-dunk-presentation.mjs'),
+  './render/ria-jumper-presentation.mjs':await wrapModule('render/ria-jumper-presentation.mjs'),
+  './render/ria-skills-presentation.mjs':await wrapModule('render/ria-skills-presentation.mjs'),
   './render/lavi-block-presentation.mjs':await wrapModule('render/lavi-block-presentation.mjs'),
   './render/lavi-dunk-presentation.mjs':await wrapModule('render/lavi-dunk-presentation.mjs'),
   './render/lavi-hand-presentation.mjs':await wrapModule('render/lavi-hand-presentation.mjs'),
