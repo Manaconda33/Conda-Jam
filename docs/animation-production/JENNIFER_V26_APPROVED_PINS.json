@@ -1,0 +1,155 @@
+{
+  "base": "a3a6cfe761ddf0cb4afeabb0e4f87bfecdfb97be",
+  "blobs": {
+    "public/assets/animation/jennifer-alley-oop-power-right.webp": "bbb505e7cdd0d8f1ab8eeebfad06143eccc5af25",
+    "public/assets/animation/jennifer-alley-oop-reverse-right.webp": "e84b103c798b598771ff9914470f71bd4215e8d5",
+    "public/assets/animation/jennifer-block-right.webp": "96ff930546d53c70ad594dba902664cc122663aa",
+    "public/assets/animation/jennifer-celebrate-right.webp": "c090049816c9df6656fcbb14a1ba035278ac739a",
+    "public/assets/animation/jennifer-dunk-360-right.webp": "9e3d757c50db2b4792fb5a36aa5486a4af08dc4d",
+    "public/assets/animation/jennifer-dunk-clutch-right.webp": "b9128e582123fb4c686345c46fa22ff6bbb289a3",
+    "public/assets/animation/jennifer-dunk-double-right.webp": "bcb35d605789e0605ff7df9d2fd1556c5f8011c3",
+    "public/assets/animation/jennifer-dunk-power-right.webp": "923a96026a81c5d46321fa41f34b85df6ecf0af9",
+    "public/assets/animation/jennifer-dunk-reverse-right.webp": "efe1e230cb4462140f4098f7436004159816da57",
+    "public/assets/animation/jennifer-dunk-scythe-right.webp": "405624b35dfa8e0d2439c14e6048f9ee2dec7cba",
+    "public/assets/animation/jennifer-dunk-tomahawk-right.webp": "fb6ef8a98214739351d9deb5ee6465f25ba07c8a",
+    "public/assets/animation/jennifer-dunk-windmill-right.webp": "4dd96ad962c6582cd8b15d424d196ed8e48674f7",
+    "public/assets/animation/jennifer-fall-right.webp": "a45bf6e2693f4d966c132807f2da9e5628ad67a8",
+    "public/assets/animation/jennifer-layup-reverse-right.webp": "116ea0c11658a33d406203230433478994ab5bd5",
+    "public/assets/animation/jennifer-layup-right.webp": "8ee185cc40662a48e96dd5b6bac4d82694a98340",
+    "public/assets/animation/jennifer-pass-behind-right.webp": "ad69931464261b3229c028feec3e23b2f4c8a0cd",
+    "public/assets/animation/jennifer-pass-overhead-right.webp": "d5dae1c29da7ccb2bd646becf69ce9ede6c7fed1",
+    "public/assets/animation/jennifer-pass-right.webp": "a7ce58963ee9d22f1a91135d9ec22240c7af62b2",
+    "public/assets/animation/jennifer-pickup-right.webp": "e5ec5b8ff74cecbfbc5a9d28a199963904200548",
+    "public/assets/animation/jennifer-push-right.webp": "2fe4da04534ad658440e34b3b5ab996fbdbd97a5",
+    "public/assets/animation/jennifer-rebound-right.webp": "5e7750675b0502545b4f7a4b9c792fb70c4eb440",
+    "public/assets/animation/jennifer-receive-right.webp": "1a7f822a15756a8ff54a6e361adc44328a1c478b",
+    "public/assets/animation/jennifer-shoot-right.webp": "45fe692f46cec6c564bbcec54cfae0bf0430fe3e",
+    "public/assets/animation/jennifer-steal-right.webp": "d691c5c484e7ca9a874ab62e69a3b563b29c01a8",
+    "public/assets/animation/manifest.json": "070aefcdeddb442afdbd681b4790cf1fe982ff96",
+    "src/content/animation-assets.js": "bab359daf15b53fd216e5c6298085a4f76aeffa8",
+    "src/main.js": "92a3f11c2c116f37d4a93ff2a6247d05056ff938",
+    "src/render/animation-sprites.js": "fb07bb6fc62841f5db62c1623ee788b7be0dc56e",
+    "src/render/jennifer-defense-presentation.mjs": "2a04f15e633a67ef9c62a5d7a5ae324a0a866d39",
+    "src/render/jennifer-motion-presentation.mjs": "6e7f6134bee81bc66fa22784efa806587938a51d",
+    "tests/jennifer-motion-presentation.test.mjs": "8c753d8c3ada19bc951e8eebfb8d3509dcac808e",
+    "tools/build.mjs": "c51ce8b47596c7d9368a228e18f46ecc15fccb24",
+    "tools/generate-art/studio/jennifer/production/raw/celebrate.png": "12cb8b5db31cf3e185c401f74d9601f32c4c1fae",
+    "tools/generate-art/studio/jennifer/production/raw/clutch.png": "9a76b2299e34dbe2bc7884c73ca9be342141bbfe",
+    "tools/generate-art/studio/jennifer/production/raw/double.png": "9aff4cbd29a7e07de8c62726b425945d2c21f842",
+    "tools/generate-art/studio/jennifer/production/raw/dunk-basic.png": "de61e43db20ccf8b6cff7d44b1f1537a3f4c0e1c",
+    "tools/generate-art/studio/jennifer/production/raw/dunk-reverse.png": "2371c681a63ca0386a6fbf86713a35d07546b4b8",
+    "tools/generate-art/studio/jennifer/production/raw/fall-push.png": "85d3c46ff2abc262161488871a594ee03a7aa87e",
+    "tools/generate-art/studio/jennifer/production/raw/jumper.png": "a0cd6e7ec60f64507869097feb7bee583499cd43",
+    "tools/generate-art/studio/jennifer/production/raw/layups.png": "67abc4676fa33a8679e8d6f70801e1128c1f7970",
+    "tools/generate-art/studio/jennifer/production/raw/oop-power.png": "8f9288419aac6cd1fd028602432c7315fe0f7d05",
+    "tools/generate-art/studio/jennifer/production/raw/oop-reverse.png": "1cd906e6c819bcda862c44d7de19a468090be6ae",
+    "tools/generate-art/studio/jennifer/production/raw/passes.png": "dc8025ccd702b7f1792f30309f1aa8f1c1001aed",
+    "tools/generate-art/studio/jennifer/production/raw/pickup-rebound.png": "71d3d2df84c3d7bc13151910c4d10c3eef70ba40",
+    "tools/generate-art/studio/jennifer/production/raw/pickup-rise.png": "73d5bc6bba610c81083a4609491ca38fd49fcf7d",
+    "tools/generate-art/studio/jennifer/production/raw/receive-block.png": "6db463b8be7c48ea4a2f6b9bbab5736a086d2777",
+    "tools/generate-art/studio/jennifer/production/raw/scythe.png": "033ebc19ca3ceca2302688aa6bc04c577fe88396",
+    "tools/generate-art/studio/jennifer/production/raw/spin.png": "c344424bc6dd0d4a76c0e4f1f454356feb0772a7",
+    "tools/generate-art/studio/jennifer/production/raw/steal.png": "b921a7aea17a4cba6c49bfc2bbf959ea2087adec",
+    "tools/generate-art/studio/jennifer/production/raw/tomahawk.png": "e70dc03f1aabd91f104c5cb8fe7d419185442a8f",
+    "tools/generate-art/studio/jennifer/production/raw/windmill.png": "525ca64fa3968668367a3cba2653210a57a2c0b2"
+  },
+  "drawings": 251,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ]
+}
