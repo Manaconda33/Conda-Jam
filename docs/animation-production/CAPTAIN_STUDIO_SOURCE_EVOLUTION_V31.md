@@ -1,0 +1,3 @@
+# Captain Studio v31: Jragena only
+
+Review base: `1db83a6dc9fa276f8367607d580168e949a8afd2`. No widening of previous game history, release checks or approval gates. The first change is policy verification only, no game files. The second may match only the exact reviewed path and blob set pinned here, comprising all 23 missing Jragena moves through one mirror-safe original orientation, 241 primary cels, exact original source lineage and Jragena presentation utilities. The stock animation timing is unchanged. The live audit moves only the 23 Jragena missing rows. No ratings, simulation, tracks or other athletes are admitted. This gate does not authorize any subsequent captain assets.
