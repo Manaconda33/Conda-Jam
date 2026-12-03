@@ -681,7 +681,7 @@
     {
       "clip": "block",
       "direction": "right",
-      "sha256": "c32827b7b5fd30825aff3bd3ae7d417e58158c73dde4a6b217f9f9f232c2f049",
+      "sha256": "75646ccb3ef3d1a3060df232ce759546a81599b0b132d38e1a49d841b9bb2f60",
       "frameSources": [
         {
           "frame": 0,
@@ -732,7 +732,7 @@
     {
       "clip": "steal",
       "direction": "right",
-      "sha256": "b338af8631d4200922ded7fdfddc75d1d9ab064fba61e25697ed0c21cc5f0039",
+      "sha256": "bc955a489368c3c7bfc2bb9698786f82e46ad9db96efcdf61763d32fc9ca0a88",
       "frameSources": [
         {
           "frame": 0,
@@ -827,7 +827,7 @@
     {
       "clip": "push",
       "direction": "right",
-      "sha256": "c0d3c0fdb9066bfc3e57d8ad17d87f5072845d73871d538b0251deeb620b94dc",
+      "sha256": "6f577e3b52781d20e5cbd417520fa2c887667c87d343ab45ec30654a217371a0",
       "frameSources": [
         {
           "frame": 0,
