@@ -75,6 +75,7 @@ jobs:
             /docs/animation-production/QUIRKY_V33_APPROVED_PINS.json
             /docs/animation-production/LULA_V34_APPROVED_PINS.json
             /docs/animation-production/FINAL_VISUAL_V35_APPROVED_PINS.json
+            /docs/animation-production/KRIOS_VISUAL_V36_APPROVED_PINS.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -119,6 +120,7 @@ jobs:
           const {assertPullRequestEvolutionScope: assertV33Scope,V33_MODULE,V33_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v33.mjs');
           const {assertPullRequestEvolutionScope: assertV34Scope,V34_MODULE,V34_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v34.mjs');
           const {assertPullRequestEvolutionScope: assertV35Scope,V35_MODULE,V35_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v35.mjs');
+          const {assertPullRequestEvolutionScope: assertV36Scope,V36_MODULE,V36_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v36.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -128,10 +130,13 @@ jobs:
           const gitBlob = path => execFileSync('git', ['rev-parse', '--verify', 'HEAD:' + path],
             { encoding: 'utf8' }).trim();
           const blobs = Object.fromEntries(paths.map(path => [path, gitBlob(path)]));
+          const v36Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V36_MODULE],{encoding:'utf8'}).trim()===V36_MODULE;
+          const bootstrapV36=!v36Installed&&paths.includes(V36_MODULE);
+          if(v36Installed&&paths.some(path=>V36_POLICY_FILES.includes(path)))throw Error('Installed v36 policy cannot change');
           const v35Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V35_MODULE],{encoding:'utf8'}).trim()===V35_MODULE;
           const bootstrapV35=!v35Installed&&paths.includes(V35_MODULE);
-          if(v35Installed&&paths.some(path=>V35_POLICY_FILES.includes(path)))throw Error('Installed v35 policy cannot change');
-          const guardPaths=bootstrapV35?paths.filter(path=>!V35_POLICY_FILES.includes(path)):paths;
+          if(v35Installed&&paths.filter(path=>!bootstrapV36||!V36_POLICY_FILES.includes(path)).some(path=>V35_POLICY_FILES.includes(path)))throw Error('Installed v35 policy cannot change');
+          const guardPaths=bootstrapV36?paths.filter(path=>!V36_POLICY_FILES.includes(path)):bootstrapV35?paths.filter(path=>!V35_POLICY_FILES.includes(path)):paths;
           // Historical v3 call shape: assertPullRequestEvolutionScope(base, paths, blobs)
           const v6Installed = execFileSync('git', ['ls-tree', '--name-only', base, '--', V6_MODULE],
             {encoding:'utf8'}).trim() === V6_MODULE;
@@ -222,7 +227,9 @@ jobs:
             try{return [path,execFileSync('git',['rev-parse','--verify',base+':'+path],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()]}
             catch{return [path,null]}
           }));
-          const scope=v35Installed||bootstrapV35
+          const scope=v36Installed||bootstrapV36
+            ? assertV36Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed,v30Installed,v31Installed,v32Installed,v33Installed,v34Installed,v35Installed,v36Installed},before)
+            : v35Installed||bootstrapV35
             ? assertV35Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed,v30Installed,v31Installed,v32Installed,v33Installed,v34Installed,v35Installed},before)
             : v34Installed||bootstrapV34
             ? assertV34Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed,v30Installed,v31Installed,v32Installed,v33Installed,v34Installed})
@@ -330,6 +337,7 @@ jobs:
             /docs/animation-production/QUIRKY_V33_APPROVED_PINS.json
             /docs/animation-production/LULA_V34_APPROVED_PINS.json
             /docs/animation-production/FINAL_VISUAL_V35_APPROVED_PINS.json
+            /docs/animation-production/KRIOS_VISUAL_V36_APPROVED_PINS.json
             /docs/animation-production/CAPTAIN_STUDIO_BASELINE.json
             /docs/animation-production/CAPTAIN_GAP_MATRIX.csv
             /docs/animation-production/ASSET_AUDIT_LATEST.json

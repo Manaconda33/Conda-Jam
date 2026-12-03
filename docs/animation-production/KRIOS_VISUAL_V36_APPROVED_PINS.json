@@ -1,0 +1,55 @@
+{
+  "base": "89660497dcc225c20ae11c1f1cbadc6e33690b0f",
+  "blobs": {
+    "public/assets/animation/jragena-pickup-right.webp": {
+      "before": "c1ce100344ae7a1263ae101d5cdcc9b8bafb78e5",
+      "after": "eb12836d6c84788d80d7c91f80fd30181fa91d8c",
+      "cumulative": true
+    },
+    "public/assets/animation/jragena-rebound-right.webp": {
+      "before": "f877b4cb71257bd057397cbbbd21a1e826380729",
+      "after": "c03546a6796913dcde7596c9e08965fdb119da1f",
+      "cumulative": true
+    },
+    "public/assets/animation/jragena-receive-right.webp": {
+      "before": "1e80282fdc126b2b91c59c18f9f2118ba756ea51",
+      "after": "f2466ae7e49b1f80bbcd99b9256ae6da80ccfbf7",
+      "cumulative": true
+    },
+    "public/assets/animation/krios-alley-oop-power-right.png": {
+      "before": "95a038f495dc8f040da0598cc8fb77387734c333",
+      "after": "dd2ba8e24b4e683eeffa929e744617e365e701c1",
+      "cumulative": false
+    },
+    "public/assets/animation/krios-alley-oop-reverse-right.png": {
+      "before": "6000c4f0ca5372b39a8ea75ec4cf51000c05e030",
+      "after": "cd513b22bac229d830bfe431f0364920d395850d",
+      "cumulative": false
+    },
+    "public/assets/animation/krios-dunk-clutch-right.png": {
+      "before": "c78810132c06cc8f57a4f3fdbfcf7c3289b4aa8f",
+      "after": "c6606d6825a19f81cd27a810e1e89e9c23b3b740",
+      "cumulative": false
+    },
+    "public/assets/animation/manifest.json": {
+      "before": "d186254ba508c4da0f0823bdc6102428343fecb4",
+      "after": "3e7d4aa3f184718b7707c824b3dbb0655ebda502",
+      "cumulative": true
+    },
+    "src/content/animation-assets.js": {
+      "before": "752cb1af3376d9fcc6a0f6e1590f17ca8cd78b95",
+      "after": "502ec48909361a606755d6402bac9b08c6bb8a89",
+      "cumulative": true
+    },
+    "src/render/animation-sprites.js": {
+      "before": "5a1d04af215c8456eea673f978fb9a7cd470ae8d",
+      "after": "7096b4bcba695f9a1b23db83b79ee9dcb6530f2a",
+      "cumulative": true
+    },
+    "tools/generate-art/studio/jragena/production/receipt.json": {
+      "before": "7e8b9ee3216c2e7174c6add9f704fae417c8f2f4",
+      "after": "576c47bd54cd9bade4eb57ed1a0f52602c019086",
+      "cumulative": true
+    }
+  }
+}
