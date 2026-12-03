@@ -1,0 +1,171 @@
+{
+  "base": "e8ca01978410627df8b846cd954b7476d19b8ab0",
+  "athlete": "pack-mama",
+  "drawings": 241,
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/manifest.json": "d22656aca4a1f1f0a7c9dd0cce8e4b06f239ae8d",
+    "public/assets/animation/pack-mama-alley-oop-power-right.webp": "fca72f61b438b4d237995a545ead2eae4af2e1c7",
+    "public/assets/animation/pack-mama-alley-oop-reverse-right.webp": "ddd4e69d0d6d9e44825347148d85997b4ebe7572",
+    "public/assets/animation/pack-mama-block-right.webp": "24952f36d5bd80f0ba5c86ea7b46b5a97321e850",
+    "public/assets/animation/pack-mama-celebrate-right.webp": "3a57ba37822fbff8e5732a29327054527b61c47b",
+    "public/assets/animation/pack-mama-dunk-360-right.webp": "8fbfca829275b00f9400ace621b6ed61d6e9e76e",
+    "public/assets/animation/pack-mama-dunk-clutch-right.webp": "c994c1537012235a44f711e990e38a96e780acc4",
+    "public/assets/animation/pack-mama-dunk-double-right.webp": "67f89c222041bdb6c9eb3d775d88f58a5f9ee6c7",
+    "public/assets/animation/pack-mama-dunk-power-right.webp": "293fc73bacd35c115bb5681264dfc44d5035d3f0",
+    "public/assets/animation/pack-mama-dunk-reverse-right.webp": "f7c41bdbd560ffa4fff50794487362d5df9e54da",
+    "public/assets/animation/pack-mama-dunk-scythe-right.webp": "a5735125d35e630bb4bda81b2a4fa5fa90561e05",
+    "public/assets/animation/pack-mama-dunk-tomahawk-right.webp": "403a2bc97e920b262f8d539cc51f779563aa57b5",
+    "public/assets/animation/pack-mama-dunk-windmill-right.webp": "fde1c41a2661b01f9066b4642702a651105b47cd",
+    "public/assets/animation/pack-mama-fall-right.webp": "b9a1b73666fd4b11292af1686a49ecaad1dd1338",
+    "public/assets/animation/pack-mama-layup-reverse-right.webp": "bf01a7da1564824904981b25d123be5b681758d2",
+    "public/assets/animation/pack-mama-layup-right.webp": "bc969d9f6f9aba5f754e6808013f393b87044f49",
+    "public/assets/animation/pack-mama-pass-behind-right.webp": "873610b452ee9d9763b28f1d0bbe32a205313ac5",
+    "public/assets/animation/pack-mama-pass-overhead-right.webp": "2d76d57b766e88979a533c1e9befaff7e769a6f0",
+    "public/assets/animation/pack-mama-pass-right.webp": "539e1ec4c2ecd76e36c3d8436c67c821dd27ae8b",
+    "public/assets/animation/pack-mama-pickup-right.webp": "303b2018bb94125908b4ba8cb32ac72ec16f796d",
+    "public/assets/animation/pack-mama-push-right.webp": "fa47b630d49bb0fca5e467e5d584b3a8a7556940",
+    "public/assets/animation/pack-mama-rebound-right.webp": "abf59c4ed8a7ddb135b7cf61117936780c796d18",
+    "public/assets/animation/pack-mama-receive-right.webp": "583cd672ca33dbf8b5a2cb2abb49c639588a2aae",
+    "public/assets/animation/pack-mama-steal-right.webp": "b5d84c346b6c5d9f68cea42e8cdc9433422f27e0",
+    "src/content/animation-assets.js": "a8be667b6f081e09ef270b34da6225174a061bbe",
+    "src/main.js": "6fc750eca0b15094758bbff999ed49bebceab9af",
+    "src/render/animation-sprites.js": "cd6a3801bfed346f09897c9a37cf55215bc9bf20",
+    "src/render/pm-defense-presentation.mjs": "8c697f287eec3293eba83f802eaad81009c3ca74",
+    "src/render/pm-dunk-presentation.mjs": "75b53c52a3a254f02ef3c3a38584207319271410",
+    "src/render/pm-skill-presentation.mjs": "953b68c6fb827d2cf24016e0a49ddcf57adda5e7",
+    "tools/build.mjs": "4272cc34638e8c0215dd654110331a2b4d4d0b63",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-alley-oop-power-source-01.png": "962397592729e8e86a3d2735cf2e3064b891ff4f",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-alley-oop-power-source-01.prompt.txt": "998e06fd205133b4162005bd789b0fc5651699dc",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-alley-oop-reverse-source-02.png": "17727de4ad12c87a8ac2495cb6d79c133c702688",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-alley-oop-reverse-source-02.prompt.txt": "809c6607f474f2f17ce61d7f50ff1593cbc6ee72",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-celebrate-source-02.png": "5cc0ff534e3beec0c518757640f8de2cef8be200",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-celebrate-source-02.prompt.txt": "8aebb3e9e49c30a3ac9e5599a9a1d714b7f63c92",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-defense-source-01.png": "b41f3f7bf38b590df85219c6c479d2dfdd0eacd2",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-defense-source-01.prompt.txt": "a8cbcd1720eec1dd4b012c17aef612b7edf06748",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-360-source-01.png": "a1ce73e0a9471f03f78abd879ed98feb3e93e383",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-360-source-01.prompt.txt": "26977a4c95afa8994ec18b04b4899dd28a8b4340",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-clutch-source-01.png": "47ade84155a5d895920d6926a7f1bf4ce937320d",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-clutch-source-01.prompt.txt": "410a42ea91375108f45429c51fbeee19cc12aad4",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-double-source-01.png": "a94273761486ed1cec5a17027faed52d55ed8f92",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-double-source-01.prompt.txt": "acd5425860a89431d6cb2ee1411aea6d258d6f1d",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-power-source-01.png": "465c1680cc30903f36bb7133014402750e4d3ad9",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-power-source-01.prompt.txt": "3db2ad0a2693152dbe5f154ef7b7121a03a16e59",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-reverse-source-01.png": "3a2d569072b093ff7bc2f900e84663b7c5d1b9ca",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-reverse-source-01.prompt.txt": "b01977f064915027891152cc1a716bc228b757c7",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-scythe-source-01.png": "08175997ebbd453f7d88f05d6f08d6cdf5434a53",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-scythe-source-01.prompt.txt": "dad1c47c60833e5d2a8f16db5ddbd5b4ede36451",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-tomahawk-source-01.png": "9f630acebbdac9ba54da50e97186956a10280494",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-tomahawk-source-01.prompt.txt": "6c70ab40989ed99ed5caae8b4359172e371bcb28",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-windmill-source-02.png": "8df436d515606b2a78392b6d4c4fe36765c72594",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-dunk-windmill-source-02.prompt.txt": "d4cba4e21268f773f347843d1ead4ae7b20ae17d",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-fall-source-01.png": "301c80b5d05dc2b4790cca96718fe874175fc47e",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-fall-source-01.prompt.txt": "8287f2c31a937f760f19e90b0f336d8265fc3f58",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-gathers-source-01.png": "ec787c9d0ba19a975f7bc698f0e2cecc899f4163",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-gathers-source-01.prompt.txt": "913ae95d70905712cfc7894d152866840cad034a",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-layups-source-01.png": "2f3113c5439f58d6c3b89573ee1dfebf1b277c08",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-layups-source-01.prompt.txt": "d2127e410315a117a891c220e990c432f7199b1f",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-behind-source-01.png": "8caacc8cad78ff6246b4d498b27dc214a950f1c4",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-behind-source-01.prompt.txt": "af8140c9a52632f8e22d64d970f7ef7530c56d33",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-overhead-source-01.png": "c0799ac758606c3b0dc7161b5bb366779965d47c",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-overhead-source-01.prompt.txt": "dad54095b46cd3e4594f1d2a80f38094042daa44",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-source-01.png": "6b4d62adf9f9e424b1c0abf349c7dec7edfd9c87",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-pass-source-01.prompt.txt": "4a42db525dc03514df596bc484dedf1f01254001",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-push-source-01.png": "ca042ab6ca8503f03ff27d15f54cd603d2e99f59",
+    "tools/generate-art/studio/pack-mama/production/raw/pack-mama-push-source-01.prompt.txt": "a0dd940b5dc21701d2de76e11288fc55cf73198c",
+    "tools/generate-art/studio/pack-mama/production/receipt.json": "c2f19f895b26354fedcb019aae31071d34bdce0c"
+  }
+}
