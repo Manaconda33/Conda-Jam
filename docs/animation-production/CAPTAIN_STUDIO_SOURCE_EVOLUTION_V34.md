@@ -1,0 +1,3 @@
+# Captain Studio v34: Lula only
+
+Review base: `957c1a99c9af0d0170be7478f5fbf244d98dda26`. No widening of previous game history, release checks or approval gates. The first change is policy verification only, no game files. The second may match only the exact reviewed path and blob set pinned here, comprising all 23 missing Lula moves through one mirror-safe original orientation, 241 primary cels, exact original source lineage and Lula presentation utilities. The stock animation timing is unchanged. The live audit moves only the 23 Lula missing rows. No ratings, simulation, tracks or other athletes are admitted. This gate does not authorize any subsequent captain assets.
