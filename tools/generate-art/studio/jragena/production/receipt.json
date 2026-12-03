@@ -1,0 +1,2972 @@
+{
+  "athlete": "jragena",
+  "base": "1db83a6dc9fa276f8367607d580168e949a8afd2",
+  "sources": {
+    "jragena-passes-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-passes-source-01.png",
+      "rawSha256": "c1375c34a6e917a2f324e19e119a308760bb04d3a8928e8c6d7c5b2cf299abe9",
+      "prompt": "Transparent individually authored full-body pixel-art basketball game sprite atlas, exact Jragena from the actual attached canonical idle reference: athletic dark-purple-skinned winged woman with subtle freckles and visible dark rectangular eyewear, long vivid warm copper-orange curly hair, two small dark curled horns, attached dark plum/magenta leathery dragon wings held close to the back, dark nearly black athletic top with crimson accents and matching dark shorts, plum high tops. Keep her dark skin and natural facial likeness, no staff, no accessories beyond glasses and horns. Facing RIGHT. Clear gutters and feet aligned, full intact toes, hair and wings. No floor, ball, lettering, numbered cells, shadows, outlines in white, background or rim. Old-school solid pixel clusters, approximately 96px cells after packing. 18 unique cels, 6 columns \u00d7 3 rows. Row 1 chest pass held at torso gathers then both arms extend to the right, open palms; row 2 two hands raise above forehead then extend high forward; row 3 one hand wraps behind lower back and emerges on opposite side before recovery. Six poses per row in reading order, maintain coherent feet and folded attached wings; do not paint the ball.",
+      "promptSha256": "8f3d3d893aea89f1c7f43d5018d8cc09c850110f830c0f6513bc053adfa4495a",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:30:09Z"
+    },
+    "jragena-pass-overhead-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-pass-overhead-source-02.png",
+      "rawSha256": "eb7b4281ece43c1fbf203c26285b60a2063032fe7e63c8eb563ed443c203f895",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly six separate cels in ONE row. 0 ready palms at waist, 1 gather by chest, 2 raise both hands together well ABOVE the horn tips, visibly holding imaginary ball, 3 pushes both arms upward and slightly right from overhead with palms open (pass release), 4 both hands follow high then lower, 5 reset. Hero full body, attaches wings compactly, no ball. Strong high overhead silhouette not chest-level.",
+      "promptSha256": "2c8b130c29510bb22d8039e46ed8db052f82bf4ecdd5eaf4ddf57d68f43218e7",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:53:51Z"
+    },
+    "jragena-pass-behind-source-03.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-pass-behind-source-03.png",
+      "rawSha256": "06bef11e5498216c1cc963bb3d06a8b5d9c3f51de1b4718832cb2084442db9b0",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. One SINGLE horizontal row, exactly SIX full-body distinct 2D pixel art cels with ample gutters, no grid, same feet baseline. Facing right. 0 open holding imaginary ball by front belt. 1 right hand brings ball to rear hip. 2 same right arm sweeps distinctly BEHIND her hips to LEFT SIDE of the image, arm visibly sticks far out LEFT past the wings. 3 whip same arm far LEFT and slightly up behind waist, palm fully open to show release, right shoulder twisted, must see the open hand at least one full head-width left of rear wing. 4 followthrough facing right with arm returning from left behind. 5 normal ready. Loose atmospheric effects and ball forbidden. Keep wing silhouette compact and make releasing hand clear even at 96 pixels. The mid-sequence pose should read as a backhand pass to the left, not standing.",
+      "promptSha256": "414903f529485c8ea7dccc529238160a4f6fea0d7c1c7ca8ac4fc245c0b755ab",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T07:33:59Z"
+    },
+    "jragena-gathers-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-gathers-source-01.png",
+      "rawSha256": "98b287da1d340446ea56070b70a63d091edc1e81d4cd59275b5f192504680e61",
+      "prompt": "Transparent individually authored full-body pixel-art basketball game sprite atlas, exact Jragena from the actual attached canonical idle reference: athletic dark-purple-skinned winged woman with subtle freckles and visible dark rectangular eyewear, long vivid warm copper-orange curly hair, two small dark curled horns, attached dark plum/magenta leathery dragon wings held close to the back, dark nearly black athletic top with crimson accents and matching dark shorts, plum high tops. Keep her dark skin and natural facial likeness, no staff, no accessories beyond glasses and horns. Facing RIGHT. Clear gutters and feet aligned, full intact toes, hair and wings. No floor, ball, lettering, numbered cells, shadows, outlines in white, background or rim. Old-school solid pixel clusters, approximately 96px cells after packing. 15 cels in 5 columns \u00d73 rows. Row one is 5 receive poses: ready, two empty forward hands enclosing space in front, close at chest, grounded ready; row two 5 low pickups ranging from ready to bent-knee floor contact with intact fingers then rises; row three 5 high rebounds hands above head in real high jump with short attached wings and clutch/land. Independently readable; no imaginary ball rendered.",
+      "promptSha256": "d0429d8ac6308ace06822934691052d6ddae5ce370ea4d585edbc3e78aa02a58",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:31:05Z"
+    },
+    "jragena-layups-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-layups-source-01.png",
+      "rawSha256": "62e666a7b397f311f8711a6f57b55763a4594faf589d4563be8c654c002f7b19",
+      "prompt": "Transparent individually authored full-body pixel-art basketball game sprite atlas, exact Jragena from the actual attached canonical idle reference: athletic dark-purple-skinned winged woman with subtle freckles and visible dark rectangular eyewear, long vivid warm copper-orange curly hair, two small dark curled horns, attached dark plum/magenta leathery dragon wings held close to the back, dark nearly black athletic top with crimson accents and matching dark shorts, plum high tops. Keep her dark skin and natural facial likeness, no staff, no accessories beyond glasses and horns. Facing RIGHT. Clear gutters and feet aligned, full intact toes, hair and wings. No floor, ball, lettering, numbered cells, shadows, outlines in white, background or rim. Old-school solid pixel clusters, approximately 96px cells after packing. 16 individually drawn cels, 8 columns \u00d72 rows. Top forward layup approaches right, rises, rightward scoop from hip to high extended fingertips on cel5, then follow-through and landing. Bottom reverse layup starts toward right rim, passes underneath, points muzzle LEFT by cel3, reaches up and behind head toward RIGHT hand-side rim at cel5, lands and returns; upper arms do not cross wings incoherently. Same scale, each silhouette wholly inside its own cell.",
+      "promptSha256": "01a778a4377edb2837348555f2878625be1c0f2abc5cc61ef04aa1bda8bf6e5d",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:31:33Z"
+    },
+    "jragena-defense-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-defense-source-01.png",
+      "rawSha256": "edbecd5b294735418608d400b457e3d8833d2f0e7039338d457d8fcd4f249d2f",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 in a strictly 5-column \u00d73-row grid. Top five cels block (ready, lean, jump with one extended upward palm visible ABOVE horns, land, reset). Next two rows steal: read, lunge, hand reaches, low poke with empty hand, raised poke at upper chest, two-handed low recovery, slide, reset then two isolated unused extra idle variants. Do not add a second person.",
+      "promptSha256": "a548045a1afc398eaf52f97265e52b14a8848dc1c1720a75c55c8cad0a294e42",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:53:25Z"
+    },
+    "jragena-push-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-push-source-01.png",
+      "rawSha256": "8dfeab10747c3a0333ea2654579893db787e592af057ef55e38a3232a60776c7",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 12 separate 6\u00d72 cels. Feet set, step and brace, two wrists and open palms at chest level, both palms extended strongly RIGHT at impact (cel 5\u20136) then withdraw, settle ready; two arms only, body leaning into shove but wings stay folded. No other person.",
+      "promptSha256": "0c446702bbc3ad31875f3b2325d23970695b9d680ddc00308e461aa5d18dcc1b",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:54:32Z"
+    },
+    "jragena-fall-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-fall-source-02.png",
+      "rawSha256": "6ce6bfc972545fb3183c680c889d7d9b57c5d66ac77a14fe968b5ba8641d4a89",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. 10 original separated full sprites in exactly FIVE columns \u00d7 TWO rows. Facing RIGHT, gets shoved forward, stumbles, reaches forward, hands and knees planted ahead in direction of travel, steady upright recovery by final pose. Attached dark wings fold in as she falls. No mat, character overlap or margins cut.",
+      "promptSha256": "0f456ab3de2fa0843b4ff125cfa33f75083a61aa1ab4f492f7dcb7ec0a1aab85",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T06:28:04Z"
+    },
+    "jragena-celebrate-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-celebrate-source-02.png",
+      "rawSha256": "52bc5c6559d40fd3236d992fac1a260a19f63dd38f364d757bd2bf308d6d8286",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. 10 original separated sprites in exactly FIVE columns \u00d7 TWO rows. Collar and horns unobstructed. Celebrate with one lifted fist and open grin, slightly flare wings without detaching, plant feet, then natural standing reset. No glitter, matte, or floor. All 10 separate cels actually different.",
+      "promptSha256": "64fc38c676c0383bb2032a7c6efd9571c148b66659fdb58f556f5ceaf7906eca",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T06:27:23Z"
+    },
+    "jragena-dunk-power-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-power-source-01.png",
+      "rawSha256": "bd663ba0965f62c207ecd46c542c85a8ff9198fbe868806a36bd1bd1c79bb9fe",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 original game cels in a strict 5-column grid by 3 rows. 0\u20131 ready and approach, 2\u20133 takeoff and rise, 4\u20139 distinct airborne carry, 10 release, 11 follow-through, 12\u201314 landing and recovery. Faces right through release. Two cupped hands carry the unseen ball gradually from chest to high and forward in a two-handed slam over the right-side rim. At cel 9 move hands smoothly toward cel10, not an abrupt jump.",
+      "promptSha256": "09ea5f751ebb178d2c412736448f1a569331d18f2fca7d1a61f3628b0d948a12",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:40:15Z"
+    },
+    "jragena-dunk-windmill-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-windmill-source-02.png",
+      "rawSha256": "4ebcc773ca389cbd8898ac87cd3cffc4fcdb43cb0a92223b6132bc787a17800b",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. 15 physically separated cels in 5x3 with fully transparent wide gutters and NO GRID LINES. Ready 0, run 1, jump 2\u20133, carry 4\u20139, release 10, follow-through 11, land and reset12\u201314.The same single empty dominant palm starts very LOW directly in front of near knee, sweeps forwards and up in a full visible arm rotation by cels5\u20139; at cel9 it is above horns and at cel10 extends upper RIGHT toward imagined rim. The far arm counterbalances but never catches. No ball.",
+      "promptSha256": "02de3710b07b48d33b703939a93f32329d9b818537e5268e5811e6a7efe87500",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T06:29:24Z"
+    },
+    "jragena-dunk-reverse-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-reverse-source-02.png",
+      "rawSha256": "1f5febbe013e1b31ec16c2cd314169a1a9225ce0d959e0d81b574002157a5d13",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. 15 physically separated cels in 5x3 with fully transparent wide gutters and NO GRID LINES. Ready 0, run 1, jump 2\u20133, carry 4\u20139, release 10, follow-through 11, land and reset12\u201314.Cels 0\u20133 face RIGHT. 4\u20136 visibly turn around. At 7\u201311 head and nose FACE SCREEN LEFT while both open hands reach BACKWARDS behind head toward screen RIGHT basket. The finished release at 10 must have both outstretched palms extremely far RIGHT of head, nose LEFT. No duplicate of forward power.",
+      "promptSha256": "0294fa18d7df6b2f33eab28e84ddf26af9d9961104732d54f46b0696d744671c",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T06:28:47Z"
+    },
+    "jragena-dunk-360-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-360-source-02.png",
+      "rawSha256": "9c3e94972b4e196608d2f1b7a074389bcae2537719e300c22f5ea20c004ce300",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 different poses in exactly THREE rows of FIVE, transparent with absolutely no grid. All figures must show two whole shoes, use generous empty gutters. Row 1: hold at hip, running carry, load, launch right, airborne turn toward camera, holding near hand close chest. Row 2: front, left profile, back three-quarter, full back, turn right carrying the near hand overhead. Row 3: single arm high to upper right SLAM with fingers extended at rim height; follow-through arm extended; drop; bent landing; upright. Retain smooth rotation, no reversals. Keep the reaching hand clear of wing and head. Focus clean pixel edges.",
+      "promptSha256": "8d17553efaef0c4c1c245f8a1991a5e945e161ea6386fdf8c8acc198ae8ea5d1",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T07:33:57Z"
+    },
+    "jragena-dunk-tomahawk-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-tomahawk-source-02.png",
+      "rawSha256": "fe3f225edcdade7c4a38a166a944482d3ed1f4c0267cb988f7ee5ce4409eb69a",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 different poses in exactly THREE rows of FIVE on transparent background, absolutely no grid. All figures must show two complete shoes, with generous gutters. Row 1: hold, step, second step, knee-loaded crouch, launch. Row 2: air rise, right palm high near head, cock same hand high BEHIND her head elbow bent, deepest overhead backswing, whip the same hand high and forward toward right. Row 3: high one-handed slam far right at rim height with fully extended arm, continue arm down, descend, absorbing crouch, upright. No windmill dip: all motion high. Keep cocked or raised fingers clear of hair, avoid white holes in any silhouette.",
+      "promptSha256": "e491ab8dcfe4bf93342d12da05daf511712f0aeceea84841212e17fafa04d567",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T07:33:04Z"
+    },
+    "jragena-dunk-double-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-double-source-01.png",
+      "rawSha256": "3e172ba1209642b5a53b8a6e5adc6249d9dfd5aac913375403ea81bf40317994",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 unique cels in 5 columns x 3 rows read left-right. Native takeoff cel2, apex cel7, release cel10, follow11, land12\u201314. Two empty palms high for the unmistakable first fake, then together low beside leading knee at cel7, then rise again overhead. High/low/high in one clip. Faces right, two hands slam.",
+      "promptSha256": "a6726e517ace80b6a68d2f317e39862f010ebbd34e520007113b61795db3e3c1",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:51:08Z"
+    },
+    "jragena-dunk-clutch-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-clutch-source-01.png",
+      "rawSha256": "60bf74c42ab2240ee77514cd80a0837045e614510b57b4f177b83e47a0b2d3fd",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 unique cels in 5 columns x 3 rows read left-right. Native takeoff cel2, apex cel7, release cel10, follow11, land12\u201314. Hands stay low at waist through ascent and tuck tightly beside hip at apex; only one late lift to forehead then single-arm slam, no high fake or dips. Facing right.",
+      "promptSha256": "10ac8928a9ec052d1de05c83a18525ea291ad078dcd03083e80405809b715d0d",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:52:44Z"
+    },
+    "jragena-dunk-scythe-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-dunk-scythe-source-02.png",
+      "rawSha256": "ff4f58396b6a5127f710324613fbb8c30da3017f13f00452f672b46581304bdf",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 different full-body poses in three rows of exactly five. No grid, blank clear background. Strongly distinct upward athletic jump: bent knees and rightward air travel, legs tucked under in middle row. Row 1: normal low carry, run, load, takeoff, rise with one hand cocked high behind head. Row 2: same hand carves diagonally down across chest toward RIGHT FRONT HIP, then begins rebounding back up, knee tucked, raises hand toward rim beside head. Row 3: unmistakable extended one-hand high slam to RIGHT at top of cell, follow-through, descent, crouch on landing, upright. The other arm never takes the ball; just a counterbalance. Never sweep to the left at release. Keep full disconnected fingers and both complete shoes and wings inside every cell.",
+      "promptSha256": "ec006135d395e2a9b7928d48666113ea9c55c99654a9dec9031c0b2c9a580f83",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T07:32:07Z"
+    },
+    "jragena-alley-oop-power-source-02.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-power-source-02.png",
+      "rawSha256": "801d970608d5793105f82c47eb83098a64078c7e5cea84a1b6a658e9f88e3d90",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. 15 physically separated cels in 5x3 with fully transparent wide gutters and NO GRID LINES. Ready 0, run 1, jump 2\u20133, carry 4\u20139, release 10, follow-through 11, land and reset12\u201314.Both empty paws clearly anticipate and catch a lob near forehead at cel5, then drive above head to a powerful two-palm finish RIGHT at cel10. Distinct receiving silhouette and good body rotation. Absolutely no border or background mat, no gray squares, no labeling, no floor.",
+      "promptSha256": "cf262bd1ba5e803d483e22df760a0ab198db68b26148d6f918c6137444ae05bc",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T06:26:28Z"
+    },
+    "jragena-alley-oop-reverse-source-01.png": {
+      "raw": "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-reverse-source-01.png",
+      "rawSha256": "59136bc9dfbc0707c564a7674edfc8edbca2980deb41b23c40aba455f7a58a64",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade pixel-art basketball cels of Jragena from the exact attached idle image: very dark purple skin, freckles, dark rectangular glasses, long orange-copper curls, dark curled horns, attached plum/magenta leathery dragon wings folded close (no oversized sweeping wing), dark basketball top with crimson trim, dark shorts, plum high tops. No staff. Full body, shoes, hair, horn and both complete wings. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 15 unique cels in 5 columns x 3 rows read left-right. Native takeoff cel2, apex cel7, release cel10, follow11, land12\u201314. Early 0\u20134 track incoming lob, two hands open, cel5 actual cupped catch overhead. 6\u20137 torso turns AWAY from right rim; cels8\u201310 arms rise high toward SCREEN RIGHT on opposite side of head to LEFT-FACING nose. Head looks screen LEFT throughout release; both hands unmistakably reach RIGHT behind her toward the right rim. Not power, no ball.",
+      "promptSha256": "3747452e49dab67152e0aba70cddac2e250616d73b367b20bcd262965d4b23b4",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T05:53:25Z"
+    }
+  },
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right",
+      "sha256": "6b271971b04eaaab416361f6b2f6c879597dc0e83c8b15890d2b0a823fabbd6c",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            81,
+            5,
+            148,
+            281
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            377,
+            5,
+            159,
+            281
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            673,
+            5,
+            153,
+            281
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            968,
+            5,
+            182,
+            281
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1264,
+            5,
+            191,
+            281
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-passes-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1560,
+            4,
+            203,
+            282
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right",
+      "sha256": "a1472af3609dbffd841f2c043c0c01576012d8f2d4487dcab8d74b23403253ad",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            39,
+            130,
+            279,
+            546
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            398,
+            130,
+            273,
+            546
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            759,
+            65,
+            263,
+            611
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1116,
+            79,
+            331,
+            597
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1486,
+            134,
+            316,
+            542
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-pass-overhead-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            1846,
+            130,
+            283,
+            546
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right",
+      "sha256": "dc8b4fb23d3535afcdfe64d15eacba6a9b3221425517ec32fefc51ca9b1ae45d",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 0,
+          "rect": [
+            48,
+            78,
+            279,
+            560
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 1,
+          "rect": [
+            407,
+            77,
+            280,
+            561
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 2,
+          "rect": [
+            726,
+            78,
+            322,
+            560
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 3,
+          "rect": [
+            1073,
+            76,
+            358,
+            562
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 4,
+          "rect": [
+            1498,
+            75,
+            289,
+            563
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-pass-behind-source-03.png",
+          "fromPose": 5,
+          "rect": [
+            1863,
+            78,
+            274,
+            560
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "receive",
+      "direction": "right",
+      "sha256": "476d2213a5201ecefc38383d4f7dc63c62e5bdb4fb350cfdb0ddd676cc9102d2",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            85,
+            12,
+            179,
+            298
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            387,
+            13,
+            199,
+            297
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            687,
+            13,
+            208,
+            297
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            990,
+            13,
+            174,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pickup",
+      "direction": "right",
+      "sha256": "eec1dce49f2ceba8ecea212cb3474fb793c66a0a2528b1372d2b168cd4c830c1",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            79,
+            340,
+            180,
+            284
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            376,
+            354,
+            195,
+            270
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            670,
+            379,
+            193,
+            245
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            969,
+            406,
+            198,
+            218
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1278,
+            358,
+            192,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "layup",
+      "direction": "right",
+      "sha256": "92ffaba03dece34e0038d3373ab68b55628c7190615ac6a76216eaa8ffefd5dd",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            43,
+            37,
+            171,
+            307
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            307,
+            52,
+            182,
+            290
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            571,
+            60,
+            183,
+            281
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            842,
+            56,
+            185,
+            285
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1118,
+            38,
+            217,
+            299
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1384,
+            13,
+            213,
+            320
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            1651,
+            39,
+            235,
+            302
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            1918,
+            60,
+            180,
+            284
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right",
+      "sha256": "3e98eb9941d704c7406bdbfb2933e12fc96a2223c6824ce0aadd7770c86e94a5",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            43,
+            399,
+            171,
+            307
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            307,
+            415,
+            183,
+            284
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            580,
+            420,
+            196,
+            274
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            841,
+            415,
+            204,
+            285
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            1103,
+            405,
+            199,
+            295
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1384,
+            383,
+            209,
+            308
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1645,
+            411,
+            227,
+            283
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-layups-source-01.png",
+          "fromPose": 15,
+          "rect": [
+            1925,
+            422,
+            174,
+            285
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "block",
+      "direction": "right",
+      "sha256": "c32827b7b5fd30825aff3bd3ae7d417e58158c73dde4a6b217f9f9f232c2f049",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            103,
+            15,
+            153,
+            293
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            410,
+            40,
+            185,
+            267
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            727,
+            6,
+            181,
+            284
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1044,
+            50,
+            187,
+            258
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "steal",
+      "direction": "right",
+      "sha256": "b338af8631d4200922ded7fdfddc75d1d9ab064fba61e25697ed0c21cc5f0039",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            84,
+            339,
+            159,
+            292
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            378,
+            360,
+            215,
+            269
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            700,
+            368,
+            229,
+            263
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1027,
+            388,
+            230,
+            244
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1362,
+            363,
+            222,
+            268
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            73,
+            712,
+            177,
+            243
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            385,
+            697,
+            206,
+            259
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-defense-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            726,
+            664,
+            156,
+            295
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "push",
+      "direction": "right",
+      "sha256": "c0d3c0fdb9066bfc3e57d8ad17d87f5072845d73871d538b0251deeb620b94dc",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            80,
+            0,
+            195,
+            357
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            448,
+            0,
+            195,
+            358
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            804,
+            0,
+            211,
+            358
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1163,
+            0,
+            237,
+            358
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1529,
+            0,
+            269,
+            356
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1880,
+            1,
+            291,
+            356
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            73,
+            366,
+            265,
+            356
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            441,
+            363,
+            235,
+            359
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            803,
+            365,
+            214,
+            357
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1172,
+            365,
+            200,
+            357
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-push-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            1527,
+            365,
+            209,
+            357
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "rebound",
+      "direction": "right",
+      "sha256": "6c7e1d2b099b95634bdd58153379c4c935d910781aa8beea5e9674b0bcf39cba",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            78,
+            699,
+            176,
+            292
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            378,
+            669,
+            216,
+            305
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            665,
+            646,
+            205,
+            303
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            965,
+            646,
+            180,
+            274
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-gathers-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1273,
+            695,
+            195,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "fall",
+      "direction": "right",
+      "sha256": "e9914cf35ab636d9074a51988055f78932a2a9d6c1e3dc8e2eb609ec3bf0d71b",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            113,
+            9,
+            179,
+            374
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            496,
+            15,
+            210,
+            367
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            878,
+            28,
+            232,
+            346
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1226,
+            48,
+            336,
+            326
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1628,
+            103,
+            337,
+            271
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            41,
+            548,
+            326,
+            231
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            452,
+            534,
+            295,
+            247
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            854,
+            491,
+            277,
+            285
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            1269,
+            448,
+            247,
+            330
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-fall-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1692,
+            405,
+            188,
+            376
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right",
+      "sha256": "593d735f6b0b2305c4938ca420903bc12957518ca182e39dfe890afe2aa7771f",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            120,
+            18,
+            187,
+            360
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            513,
+            19,
+            190,
+            360
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            901,
+            20,
+            199,
+            359
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1287,
+            22,
+            211,
+            357
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1664,
+            13,
+            246,
+            366
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            78,
+            413,
+            246,
+            363
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            487,
+            420,
+            229,
+            356
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            895,
+            418,
+            208,
+            358
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            1298,
+            420,
+            198,
+            356
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-celebrate-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1704,
+            418,
+            188,
+            358
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right",
+      "sha256": "de38472aa14ab40024fa4f0e8dcfebf8a4e8b749e8627ea70de6e3fd27dd3863",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            103,
+            11,
+            145,
+            296
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            422,
+            17,
+            152,
+            289
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            735,
+            37,
+            163,
+            269
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1056,
+            25,
+            157,
+            277
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1375,
+            10,
+            165,
+            279
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            85,
+            335,
+            163,
+            263
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            400,
+            332,
+            171,
+            253
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            714,
+            331,
+            171,
+            243
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1034,
+            331,
+            188,
+            257
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1352,
+            327,
+            201,
+            271
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            63,
+            650,
+            201,
+            286
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            382,
+            662,
+            207,
+            277
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            707,
+            669,
+            191,
+            272
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1032,
+            673,
+            173,
+            270
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-power-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1359,
+            672,
+            144,
+            272
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right",
+      "sha256": "b2d84252598183091018530665448864a46d6e6c7c5716d6a7097b4417a35993",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            106,
+            18,
+            146,
+            258
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            458,
+            31,
+            158,
+            245
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            809,
+            19,
+            186,
+            254
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1160,
+            3,
+            194,
+            250
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1523,
+            14,
+            199,
+            258
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            111,
+            316,
+            191,
+            246
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            467,
+            312,
+            176,
+            240
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            821,
+            309,
+            166,
+            237
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            1168,
+            309,
+            165,
+            235
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1522,
+            304,
+            161,
+            242
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            104,
+            597,
+            162,
+            255
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            456,
+            610,
+            161,
+            253
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            806,
+            617,
+            163,
+            252
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            1164,
+            614,
+            159,
+            255
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-windmill-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1516,
+            611,
+            149,
+            258
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right",
+      "sha256": "3ac33a46a38240c50b4a1fcc99d3fcba3f362463342fa0c7fc17893b21b7eab8",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            96,
+            28,
+            158,
+            284
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            396,
+            33,
+            177,
+            273
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            699,
+            20,
+            175,
+            283
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1002,
+            9,
+            165,
+            251
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1305,
+            5,
+            157,
+            258
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            104,
+            353,
+            155,
+            276
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            403,
+            353,
+            151,
+            281
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            698,
+            359,
+            148,
+            266
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            998,
+            359,
+            165,
+            268
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1299,
+            361,
+            199,
+            268
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            88,
+            709,
+            231,
+            285
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            390,
+            714,
+            205,
+            279
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            672,
+            723,
+            172,
+            275
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            1002,
+            719,
+            146,
+            280
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-reverse-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1305,
+            715,
+            139,
+            282
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right",
+      "sha256": "177358a782833838df77c75edc0aa0694169246b99ff330d6ab351c6d7e8e9a0",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            91,
+            33,
+            151,
+            283
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            361,
+            36,
+            199,
+            279
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            667,
+            52,
+            172,
+            264
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            960,
+            15,
+            219,
+            302
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1268,
+            11,
+            162,
+            252
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            88,
+            372,
+            154,
+            279
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            402,
+            369,
+            110,
+            283
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            693,
+            369,
+            130,
+            283
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            997,
+            371,
+            131,
+            281
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1278,
+            354,
+            173,
+            301
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            72,
+            684,
+            211,
+            322
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            375,
+            715,
+            220,
+            291
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            668,
+            727,
+            192,
+            279
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            960,
+            757,
+            170,
+            249
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-360-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1274,
+            723,
+            150,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right",
+      "sha256": "a3236f221d8c87053c07b27ce87b6d9038e0f1d7506c12ef38d2f519e55650bb",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            105,
+            13,
+            145,
+            277
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            385,
+            19,
+            156,
+            270
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            680,
+            31,
+            161,
+            258
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            970,
+            60,
+            173,
+            229
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1289,
+            9,
+            155,
+            277
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            86,
+            348,
+            171,
+            282
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            390,
+            336,
+            178,
+            295
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            678,
+            345,
+            201,
+            282
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            954,
+            331,
+            226,
+            292
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1255,
+            336,
+            245,
+            296
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            41,
+            685,
+            271,
+            297
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            360,
+            703,
+            235,
+            283
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            657,
+            722,
+            208,
+            270
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            953,
+            755,
+            200,
+            239
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-tomahawk-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1276,
+            693,
+            169,
+            301
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right",
+      "sha256": "05df51c476b468c90eaadcb34bca520e9693768779ed71e956bc6c492b5c8c2b",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            88,
+            12,
+            159,
+            295
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            402,
+            26,
+            189,
+            281
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            722,
+            25,
+            194,
+            282
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1046,
+            22,
+            194,
+            285
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1364,
+            6,
+            177,
+            301
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            66,
+            338,
+            182,
+            293
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            394,
+            366,
+            153,
+            265
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            716,
+            367,
+            153,
+            264
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1042,
+            355,
+            183,
+            276
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1363,
+            338,
+            180,
+            293
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            71,
+            657,
+            183,
+            299
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            400,
+            664,
+            183,
+            292
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            720,
+            675,
+            190,
+            281
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1044,
+            674,
+            167,
+            282
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-double-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1376,
+            665,
+            163,
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right",
+      "sha256": "d2274c5c09301b03cad8269be86cbdcc8ac3ca1fe2db6eead5916973c09e2b17",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            89,
+            20,
+            154,
+            291
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            412,
+            37,
+            163,
+            274
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            733,
+            43,
+            167,
+            266
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1067,
+            31,
+            150,
+            273
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1390,
+            8,
+            143,
+            274
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            95,
+            334,
+            144,
+            273
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            414,
+            328,
+            149,
+            263
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            727,
+            327,
+            163,
+            266
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1049,
+            327,
+            168,
+            272
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1367,
+            326,
+            221,
+            273
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            69,
+            656,
+            214,
+            275
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            394,
+            669,
+            167,
+            275
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            719,
+            681,
+            164,
+            270
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1052,
+            672,
+            157,
+            282
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-clutch-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1376,
+            661,
+            157,
+            293
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right",
+      "sha256": "981f8e3f2b3aa424fcc15a9a876fe4f7590d3789557e58815bb9b752bd68e1bc",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            77,
+            15,
+            161,
+            294
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            374,
+            21,
+            183,
+            286
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            672,
+            39,
+            208,
+            267
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            972,
+            65,
+            192,
+            242
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1272,
+            12,
+            214,
+            275
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            58,
+            364,
+            192,
+            276
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            367,
+            362,
+            194,
+            270
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            661,
+            357,
+            215,
+            237
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            964,
+            353,
+            210,
+            228
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1275,
+            343,
+            217,
+            238
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            57,
+            686,
+            240,
+            298
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            361,
+            692,
+            242,
+            301
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            662,
+            705,
+            217,
+            286
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            968,
+            746,
+            198,
+            249
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-dunk-scythe-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1284,
+            700,
+            166,
+            294
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right",
+      "sha256": "9ab789567c8c427c8eb9f1134c693dcca5680fbc46dde2b80d8ac54e6698e896",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 0,
+          "rect": [
+            152,
+            28,
+            129,
+            242
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 1,
+          "rect": [
+            457,
+            39,
+            150,
+            234
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 2,
+          "rect": [
+            778,
+            44,
+            150,
+            220
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 3,
+          "rect": [
+            1088,
+            64,
+            163,
+            206
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 4,
+          "rect": [
+            1406,
+            21,
+            196,
+            248
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 5,
+          "rect": [
+            117,
+            327,
+            187,
+            249
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 6,
+          "rect": [
+            444,
+            326,
+            157,
+            239
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 7,
+          "rect": [
+            768,
+            312,
+            148,
+            245
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 8,
+          "rect": [
+            1089,
+            304,
+            140,
+            256
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 9,
+          "rect": [
+            1408,
+            296,
+            145,
+            257
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 10,
+          "rect": [
+            112,
+            612,
+            215,
+            227
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 11,
+          "rect": [
+            438,
+            623,
+            213,
+            238
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 12,
+          "rect": [
+            756,
+            648,
+            164,
+            224
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 13,
+          "rect": [
+            1080,
+            639,
+            152,
+            234
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-alley-oop-power-source-02.png",
+          "fromPose": 14,
+          "rect": [
+            1409,
+            628,
+            137,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right",
+      "sha256": "3173b0f9972741290fb178a621b5867a86e2975562380c1eb6f6c4aef05cd7e4",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            122,
+            18,
+            144,
+            289
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            425,
+            32,
+            173,
+            272
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            738,
+            19,
+            176,
+            280
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1045,
+            9,
+            169,
+            278
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1357,
+            0,
+            140,
+            277
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            118,
+            324,
+            145,
+            279
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            432,
+            324,
+            141,
+            281
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            737,
+            329,
+            145,
+            287
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1042,
+            336,
+            179,
+            291
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1348,
+            340,
+            199,
+            289
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            105,
+            666,
+            207,
+            287
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            414,
+            671,
+            190,
+            282
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            722,
+            673,
+            181,
+            280
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1036,
+            670,
+            157,
+            283
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "jragena-alley-oop-reverse-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1354,
+            663,
+            152,
+            290
+          ]
+        }
+      ]
+    }
+  ]
+}
