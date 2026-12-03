@@ -28,7 +28,7 @@ for(const character of Object.values(productionManifest.characters))for(const di
   const bytes=await readFile(clip.src),mime=clip.src.endsWith('.webp')?'image/webp':'image/png';
   embeddedAtlases[clip.src]=`data:${mime};base64,${bytes.toString('base64')}`;
 }
-const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='pack-mama'||athlete==='jragena'||athlete==='gb-design'||athlete==='e-indigo'||athlete==='lavi'||athlete==='ria'||athlete==='gummiefish'||athlete==='mcfleurdel'||athlete==='toph'||athlete==='heph'||athlete==='liv'||athlete==='wicked'||athlete==='steeb'||athlete==='jennifer'||athlete==='eow'||athlete==='suga')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
+const manifestSource=`const embeddedAtlases=${JSON.stringify(embeddedAtlases)};\nexport const animationAssetManifest=${JSON.stringify(productionManifest)};\nfor(const [athlete,character] of Object.entries(animationAssetManifest.characters))for(const direction of Object.values(character.directions??{}))for(const clip of Object.values(direction)){if(athlete==='quirky'||athlete==='pack-mama'||athlete==='jragena'||athlete==='gb-design'||athlete==='e-indigo'||athlete==='lavi'||athlete==='ria'||athlete==='gummiefish'||athlete==='mcfleurdel'||athlete==='toph'||athlete==='heph'||athlete==='liv'||athlete==='wicked'||athlete==='steeb'||athlete==='jennifer'||athlete==='eow'||athlete==='suga')clip.authoredSource=clip.src;clip.src=embeddedAtlases[clip.src];}`;
 const modules={
   './content/teams.js':await wrapModule('content/teams.js'),
   './content/supporting-donor-map.js':await wrapModule('content/supporting-donor-map.js'),
@@ -92,6 +92,9 @@ const modules={
   './render/gb-dunk-presentation.mjs':await wrapModule('render/gb-dunk-presentation.mjs'),
   './render/jr-dunk-presentation.mjs':await wrapModule('render/jr-dunk-presentation.mjs'),
   './render/pm-dunk-presentation.mjs':await wrapModule('render/pm-dunk-presentation.mjs'),
+  './render/q-dunk-presentation.mjs':await wrapModule('render/q-dunk-presentation.mjs'),
+  './render/q-defense-presentation.mjs':await wrapModule('render/q-defense-presentation.mjs'),
+  './render/q-skill-presentation.mjs':await wrapModule('render/q-skill-presentation.mjs'),
   './render/pm-defense-presentation.mjs':await wrapModule('render/pm-defense-presentation.mjs'),
   './render/pm-skill-presentation.mjs':await wrapModule('render/pm-skill-presentation.mjs'),
   './render/jr-defense-presentation.mjs':await wrapModule('render/jr-defense-presentation.mjs'),

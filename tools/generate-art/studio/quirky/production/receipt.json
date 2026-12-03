@@ -1,0 +1,2972 @@
+{
+  "athlete": "quirky",
+  "base": "c0a272f468904162a91857511e9e7a04a22aa020",
+  "sources": {
+    "quirky-pass-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-pass-source-01.png",
+      "rawSha256": "542f068d37a438a0fdcd3ae72301f8e19bb33ef605e7529e050a58639307c5fa",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly six distinct full-body pixel-art sprites, SINGLE row of 6 and no gridlines. Face right. primate two-handed chest pass from first frame through sixth: (1) both hands hold near waist, (2) set with both palms at front chest, (3) step in and push both elbows forward, (4) outstretched two palms push forward chest-level at release, (5) wrists out and fingers down with follow-through, (6) settle into ready. Full primate feet all on consistent floorline; athletic motion and joined contact pose. Do not draw ball. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "1164271bfda2e73e9ec505b0a479bb451dc970561c7ba300d627e18a58a7176f",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:34:04Z"
+    },
+    "quirky-pass-overhead-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-pass-overhead-source-01.png",
+      "rawSha256": "906dadb6045a97dc93ebb17893bdb01ce7fe50f4c6f6197e01bacb93e8aa279a",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly one row of six distinct whole body sprites. Both primate hands load imaginary basketball above mane, then pass high forward RIGHT and return ready: (1) hold roughly chest, (2) bring hands above crown, (3) overhead load behind head, (4) two hands thrust up-forward over mane, (5) fingers out follow-through, (6) recover. Stay on the ground. Clear palm separation from ivory mane with no white holes/artifacts. Large empty gutters; no gridlines. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "79bef38015eed0ea940c8393cb1d0ec63a5567a08767d8b692a19be4646ce1e8",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:33Z"
+    },
+    "quirky-pass-behind-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-pass-behind-source-01.png",
+      "rawSha256": "b870bd8c0d7c9ac578bfa438821b9bab6012140eef07a00103bccceb2b883592",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly one row of six distinct whole body sprites. Facing right, perform a real behind-the-back pass to his LEFT. Frame 1 hands hold near front belt. Frame 2 one arm wraps behind hips. Frame 3 passing hand clearly sticks out to LEFT past his rear silhouette. Frame 4 release: same passing arm extends far left behind his hip, palm open a full head-width left of his body, shoulders twist while stance faces right. Frame 5 follow-through, frame 6 ready. Do not draw the ball. All six complete primate feet and feet lining up. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "ca30af436428160e7a8d11a1ae18ad14fe93bde48f2689ae882d2cd0b119d68f",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:27Z"
+    },
+    "quirky-gathers-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-gathers-source-01.png",
+      "rawSha256": "d1f67275c8fdb888392df5cff157ba60b0bfe62bff79cfde34ac528de99f3232",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly 3 rows with 4, 5, 5 full-body transparent poses respectively (14 separate cels), no grids. Top row right-facing receive: ready, both hands extend to a chest-level pass, cup the empty space in palms, draw safely to chest. Middle row low pickup: ready, hinge, deep knee bend with both hands low, two palms cup ankle-height approaching floor, recover with hands near belt. Bottom row rebound: prepare under rim, drive both arms high, leap with both cupped palms forward overhead, pull imaginary ball down, absorb landing and ready. primate feet visible, grounded poses share the same foot level and body proportions. Do not include any ball. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "eefc091b7b1a8e97fac22a3caf73be7e6c7ae6fa33d2cce7756857c98d2e6dc4",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:41:17Z"
+    },
+    "quirky-layups-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-layups-source-01.png",
+      "rawSha256": "502c89457cbf40f025e3efe1e22192d347b630ca9f737e55c5fddaed49cf8c23",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly TWO rows of EIGHT individually authored whole sprites, no gridlines or marks. Row 1 forward right-handed basketball layup: carry, quick approach step, gather, knee lift, high right handed fingertip finger roll toward RIGHT rim just above mane, follow through, absorb landing, upright. Row 2 reverse layup: approach right, beyond rim, TURN back to basket while facing left, move both empty hands across upper chest, raise left-to-right visible hand above front of head, backhand behind shoulder to upper RIGHT at the rim, land, settle. Real hand reach, distinct silhouette. Same proportions and unmistakable orange-fur zebra-striped mane, no literal primate or horse anatomy or tail. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "ba99310476cb97afd7484bf2561818a1205fe5ecbe401b532ab34ba816ceb08b",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:35:37Z"
+    },
+    "quirky-defense-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-defense-source-01.png",
+      "rawSha256": "e3b7f67dda18a4b99086e25efd2b99c7e5e42f3ca6c90a7e2e56609e4ddc2bbf",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly TWO rows with 4 and 8 distinctly different complete poses respectively; no grid or labels, big blank gutters, variable width for each row. First row SHOT BLOCK: ready, bend knees, rising leap with one open palm way high above orange-fur mane, land crouched. Second row STEAL: wait, lower athletic stance, reach one open palm distinctly forward at chest-height, reach low in short lunge, quick firm poke forward up slightly toward right, pin-open hands near waist, two hands cup imaginary ball at belt height still in low crouch, reset. Complete primate feet in each; primate no fangs or claws. No ball or motion lines. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "67fc0531c1caaebbcb024295f898394f1bbba1476c36da42976c5326e3f53377",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:03Z"
+    },
+    "quirky-push-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-push-source-01.png",
+      "rawSha256": "3c6e3cc7b342eaca64ea21e9708811131b973fd7acd04e8989909a332f6f8d37",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly ELEVEN unique whole-body drawings, TWO rows with SIX then FIVE, generous transparent gutters. Rightward two-palmed basketball shove: ready, ready crouch, opens palms, takes step toward right, both hands raise, opens elbows, both palms extended square and chest-level, both palms drive directly right at shoulder height, release, recover upright, ready. No ball, no opponent, no effects. mane ears and black-and-orange jersey remain same in all poses. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "e7ee474d0208928c45113d0e589b7efa41789a435e64f3a6cc09dc40a765f4f2",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:41:14Z"
+    },
+    "quirky-fall-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-fall-source-01.png",
+      "rawSha256": "9417a5167d8e635024e8ad869399452a6f3a82e9e26a08296a86188de82bbc6c",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Exactly TEN unique whole-body drawings, two rows of FIVE. Character faces RIGHT, and stumbles/falls in same RIGHT travel direction. Row 1 upright reaction, stumble forward with right foot ahead, lurch, reach both hands toward floor in front, palm brace forward with knees trailing LEFT. Row 2 on palms and knees looking right, one knee planted to get up, low crouch with hands off floor, straighten, fully upright same pose/footline as idle. No backwards seat or fall, no injury, no ball, no effects. Art clear in 96px cell. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "1d51b2ec10576687a920c8c15d59b095b283af5db8a97f12ac4a3db2f99539bb",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:39:34Z"
+    },
+    "quirky-celebrate-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-celebrate-source-01.png",
+      "rawSha256": "68b4cff33fc92829002d61cb8df31e562ccb6fab8eb17ee8a3db8014a745678f",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Ten different full body arcade pixel basketball poses in exactly two rows of five, large separate transparent gutters and consistent floor line. No white outer stroke, no borders, no glow, no labels. Make it visibly joyous and distinct beyond static heads: standing neutral, broad smile with right fist at belt, lifts fist to chest, drives right fist up near mane, holds a strong overhead victory fist; then two arms fall into triumphant power pose, taps right hand to chest, bows/nods, rises with hands on hips, resets to upright ready. Wolves mane and whole body stay intact. No ball. One consistent framing. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "8a101b79c32f63a7cb01b99e15a03f682c7057ec0a43d895276672a25db6d967",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:48Z"
+    },
+    "quirky-dunk-power-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-power-source-01.png",
+      "rawSha256": "7efeff5ad130d048ba95fc10743b94584591ec5eb81209b7535a91590ba699f7",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Two-handed power dunk. Exactly FIFTEEN visibly different full-body sprites in THREE rows of FIVE, every complete shoe and mane inside its cell, no gridlines or repeating lineup. Court direction to RIGHT; use rightward jumping, knees tucked as appropriate, floor level consistent. Same basketball uniform throughout, no lion anatomy. Row 1: hold at belt, drive, gather, load, spring off rightward. Row 2: rising with two cupped hands, both palms at upper chest, bring both hands overhead, head under hands, drive forward right. Row 3: two hands extended high forward at imaginary rim, two hands release follow-through, descend, grounded landing crouch, upright. Strong distinction of each pose. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "59c7945cd43faf2871a0eb0dc7be93a593af437556daf0968157a45d473ccd45",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:34Z"
+    },
+    "quirky-dunk-windmill-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-windmill-source-01.png",
+      "rawSha256": "18ecf9f87e0d9b2fe2cb6fbc6bc51a68f8376846f8a446cbdd16d2154330d0fe",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Clean game sprite source sheet with EXACTLY 15 unique full-body poses, 3 rows of 5 in a 3:2 landscape canvas. No white outline, mat, grid, drop shadow, stickers, labels or duplicate/doubled bodies. Hoops to right. Row 1 neutral, step right, stride right, gather low, jump with near hand LOW in front of his knee. Row 2 sweeping near hand opens right near knee level, right in front at belt, right in front at chest, lifts above head, drive forward high. Row 3 fully extend one raised hand at right rim, wrist snap, follow-through, low crouched landing, upright. Make each pose spatially separated and consistent size. Same primate black-and-orange attire. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "9425b458b872ed3babfc2880949959eda1c4e08fbd0147f4159df4a0e18d2ddc",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:39:40Z"
+    },
+    "quirky-dunk-reverse-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-reverse-source-01.png",
+      "rawSha256": "18c1da9462c6d93e1749780d7fb57374fc8ca186eddd42e1b6af2f7926c25fe6",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Two-handed reverse dunk. Exactly FIFTEEN visibly different full-body sprites in THREE rows of FIVE, every complete shoe and mane inside its cell, no gridlines or repeating lineup. Court direction to RIGHT; use rightward jumping, knees tucked as appropriate, floor level consistent. Same basketball uniform throughout, no lion anatomy. Row 1: carry heading right toward the imaginary rim, step gather, load, jump and start spinning AWAY from the rim. Row 2: turn back to right hoop, now FACE LEFT, hoist both cupped hands behind the head toward RIGHT, both hands high extended behind over right shoulder. Row 3: still FACE LEFT while both arms fully reach backwards UP AND RIGHT to rim, follow through same direction, descend, rotate to landing stance, upright. This is not a mirrored power dunk. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "58c11e740deb84a45957d3305889757f07540cc5988af69491febfb032d895c3",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:41:16Z"
+    },
+    "quirky-dunk-360-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-360-source-01.png",
+      "rawSha256": "cc1021b2db8d6400394b2ddcc0b0485a7617adde34ff7f5b3ce9e6f96e6eb851",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Full 360-degree basketball dunk. Exactly FIFTEEN visibly different full-body sprites in THREE rows of FIVE, every complete shoe and mane inside its cell, no gridlines or repeating lineup. Court direction to RIGHT; use rightward jumping, knees tucked as appropriate, floor level consistent. Same basketball uniform throughout, no lion anatomy. Row 1: hold, drive, load, launch right, turning into near-front view. Row 2: front, left profile, back three-quarter left, full back with recognizable orange-fur, right back three-quarter with near hand raising high. Row 3: facing right again with one arm outstretched high right at rim, follow-through, drop, crouched landing, ready. One smooth turn, never reversing rotation; action in midair even when torso views change. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "f48e21754a46bd13e08b28f3d666528a480384651ad9a43ade6d9b388776a6fd",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:37:54Z"
+    },
+    "quirky-dunk-tomahawk-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-tomahawk-source-01.png",
+      "rawSha256": "5598d42756f78d83d2d3ebd916fe9698b01c31bffdeccb12d5e657249e07c9ac",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. One-armed tomahawk dunk. Exactly FIFTEEN visibly different full-body sprites in THREE rows of FIVE, every complete shoe and mane inside its cell, no gridlines or repeating lineup. Court direction to RIGHT; use rightward jumping, knees tucked as appropriate, floor level consistent. Same basketball uniform throughout, no lion anatomy. Row 1: start carry, run, second step, crouch load, launch and bring imaginary ball toward shoulder. Row 2: near arm and hand move high behind head, cock elbow farther back and up behind mane, hold highest backswing, whip same hand over mane toward right then forward. Row 3: fully extend same one hand UP AND FORWARD high at rim, chop down in follow-through, descend, land crouched, stand. Never windmill down by hip after takeoff. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "69d37f2f88f34cc4a49303cc012d3f1f50017d5d8db269a82539396a9f920e63",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:35Z"
+    },
+    "quirky-dunk-double-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-double-source-01.png",
+      "rawSha256": "ed8eebe7abf0433c9adba5c2cb2273f2930642be5d2568f596a6ef6aa1bbc1be",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Double-pump dunk. Exactly FIFTEEN full-body sprites in THREE rows of FIVE, complete shoe and mane in each, transparent with no gridlines. Hoops to the RIGHT. Preserve primate physique and distinctive black-and-orange orange-fur mane. Row 1: hold, stride, gather, jump, lift both hands high. Row 2: high initial fake at t10, lower through chest, dip low alongside leading knee with elbows folded, lift from waist, both palms raise overhead again. Row 3: final high two-handed slam to right, wrists follow-through, descend, land, upright. Clearly distinct high-to-low-to-high rhythm. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "67a96bd3e51c1e44301c5cbee3dde0dcf7cc87f5d4f26b7f9a665955c2c8d632",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:35:20Z"
+    },
+    "quirky-dunk-clutch-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-clutch-source-01.png",
+      "rawSha256": "9d73b51f53ed6ea20f15cc495b79b6ede8e7881c65642dc7bfe3f0d96cfc2c1c",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Protected clutch dunk. Exactly FIFTEEN full-body sprites in THREE rows of FIVE, complete shoe and mane in each, transparent with no gridlines. Hoops to the RIGHT. Preserve primate physique and distinctive black-and-orange orange-fur mane. Row 1: start low ball carry, drive, gather low, launch, elbows tight. Row 2: low protected waist carry, tuck both hands near belt, deepest hip tuck, late lift to chest, one hand finally rises toward rim. Row 3 finish with single high arm to right, follow-through, descend, balanced landing, stand. Do not use two high lifts; long low carry and one late lift. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "83fe48835b3c5aac467dc0e02aa3638e9e1dc105bd1da9c881de11427ad8329d",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:37:55Z"
+    },
+    "quirky-dunk-scythe-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-dunk-scythe-source-01.png",
+      "rawSha256": "55dabc15537aca19c2079075ba08d0b243dd8eb515ee76ceb022f7e9884b21e3",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Scythe dunk with clearly distinct diagonal cut. Exactly FIFTEEN full-body sprites in THREE rows of FIVE, complete shoe and mane in each, transparent with no gridlines. Hoops to the RIGHT. Preserve primate physique and distinctive black-and-orange orange-fur mane. Row 1: carry, drive, load, leap, near shooting hand high behind mane. Row 2: dramatic same-arm diagonal down through chest to forward right hip, compact knee tuck, rebound toward upper right with end of sweep. Row 3: same shooting hand outstretched high right at release, follow-through down, descend, landing, upright. Do not windmill from low, do not clutch the whole rise. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "fd6130eabc82a93212f08f4f8ef5748f34233d391b07c7ce5d2440e6e6009154",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:35Z"
+    },
+    "quirky-alley-oop-power-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-power-source-01.png",
+      "rawSha256": "d80a6604053a807df3be16983989ea73154ec192c8bd0ece62ddb1939b796cbc",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. Two-handed incoming alley-oop power dunk. Exactly FIFTEEN full-body sprites in THREE rows of FIVE, complete shoe and mane in each, transparent with no gridlines. Hoops to the RIGHT. Preserve primate physique and distinctive black-and-orange orange-fur mane. Row 1: hands initially EMPTY while moving toward right rim, eyes follow incoming lob up-right, crouch, jump, both hands open at upper-right to receive the pass. Row 2: two cupped palms high near forehead catch empty space at frame five, rise, cup stays intact, lift above head, drive both arms forward-right. Row 3: both hands outstretched at right rim, natural follow-through, descend, land and recover. Draw no ball or incoming trail. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "d09e5511c5d888ce881fecafe2f709f3b224e580a688f8302f0ae9a46c876286",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:41:17Z"
+    },
+    "quirky-alley-oop-reverse-source-01.png": {
+      "raw": "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-reverse-source-01.png",
+      "rawSha256": "8742be5759bf511f11133addfd972ecc9c1ddcaff6289dfec24f1c278b444755",
+      "prompt": "Create a transparent source atlas, individually authored full-body arcade basketball pixel-art cels of Quirky from the exact attached in-game idle: tall, stocky original orangutan-zebra hybrid. Long low-hanging strong orange-furred arms and large natural five-fingered primate hands, orange hood-like mane (fur, not clothing), expressive pale-gray primate face, black sleeveless basketball jersey and shorts with orange piping, true black-and-white zebra bands on upper arms and thighs, long orange lower arms and lower legs, original broad primate feet. Keep distinct proportions, stripe contrast and orange fur across the cels, never turn him into a human or horse, no long muzzle, no hooves, no tail, no armor. Full body, both natural primate feet, orange mane, and both complete long arms in every sprite. No wings or horns. Hoops off-screen to RIGHT. Do not draw any ball, labels, stickers, background, halos, floor, or shadow. Precisely aligned equal cells with clear gutters. EXACTLY 15 new full-body 2D pixel poses in 3 rows of exactly 5, all poses same character scale. Build a true reverse alley-oop: row 1 right-facing approach, ready hands up for incoming to right, leap and twist partially. Row 2 opens cupped palms overhead to follow the incoming pass, then his face CLEARLY TURNS TO LEFT in profile, nose and both eyes unmistakably aimed toward LEFT, while he extends both arms upward-and-BEHIND his head to RIGHT under the rim. Row 3 cel 10 critical: face LEFT, chest turned away from basket, both hands reach far UP-RIGHT behind his mane; then follow-through, descend, turn right on landing, settle. Do not reuse the power pose. Context is court; no hoop or ball drawn. No white outline or gridlines. Make Quirky's long, orange forearms and zebra striped upper limbs unmistakable, and never add sleeves covering his hands or any wings, horns or tail.",
+      "promptSha256": "82354159e96b54c3e255de23a16df5ef22cfb5043742b0414e745df4f090a4e4",
+      "promptVerbatim": true,
+      "generatedAt": "2026-12-03T09:40:27Z"
+    }
+  },
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right",
+      "sha256": "27f89decadb3a1e95dc3ac5fffead5e75b56d42dd97484069088209d14bee0fa",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            23,
+            178,
+            290,
+            449
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            380,
+            169,
+            309,
+            458
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            706,
+            165,
+            353,
+            462
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1044,
+            160,
+            425,
+            467
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1414,
+            168,
+            408,
+            459
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-pass-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1839,
+            174,
+            310,
+            453
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right",
+      "sha256": "c6b41d5a4848d300a0404eb9bebb5b2ea23e5d5be8ea875fecc6037c9367d456",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            38,
+            202,
+            270,
+            424
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            392,
+            167,
+            281,
+            459
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            747,
+            160,
+            278,
+            465
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1101,
+            137,
+            323,
+            489
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1451,
+            159,
+            381,
+            467
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-pass-overhead-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1841,
+            203,
+            268,
+            423
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right",
+      "sha256": "ec3eb642bd0e15a99f37dbabdf07aa8a98184ce63d210b07d8a7919d777b53d5",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            43,
+            140,
+            280,
+            478
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            368,
+            140,
+            310,
+            478
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            695,
+            140,
+            345,
+            478
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1049,
+            140,
+            381,
+            478
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1459,
+            140,
+            343,
+            478
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-pass-behind-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1849,
+            140,
+            311,
+            478
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "receive",
+      "direction": "right",
+      "sha256": "09436e6fa85460c0457eaafadf0697b579298b033698afba05c480a31ace624c",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            132,
+            16,
+            210,
+            303
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            494,
+            16,
+            262,
+            303
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            845,
+            16,
+            274,
+            302
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1199,
+            16,
+            197,
+            302
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "pickup",
+      "direction": "right",
+      "sha256": "8ebf2d8c63519596363d3101af18adbd554b9fc9e1bbf59b5e373ee9a06571a2",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            53,
+            360,
+            199,
+            277
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            359,
+            369,
+            216,
+            268
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            657,
+            383,
+            238,
+            252
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            958,
+            405,
+            233,
+            236
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1270,
+            358,
+            186,
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "layup",
+      "direction": "right",
+      "sha256": "3818c51c848b9140887d5352b1cb33296f15614bf522737e4224231b5e40f18d",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            15,
+            112,
+            191,
+            269
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            229,
+            103,
+            209,
+            282
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            472,
+            93,
+            191,
+            293
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            673,
+            77,
+            205,
+            309
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            905,
+            13,
+            218,
+            367
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1137,
+            43,
+            209,
+            343
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            1358,
+            93,
+            179,
+            293
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            1574,
+            96,
+            187,
+            286
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right",
+      "sha256": "7f9972f156885e795651456fc33009a2094089f9f89ea5afdd7fec00969879e6",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            11,
+            558,
+            186,
+            269
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            222,
+            552,
+            216,
+            275
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            449,
+            547,
+            208,
+            280
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            670,
+            539,
+            210,
+            288
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            880,
+            499,
+            196,
+            330
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1100,
+            496,
+            230,
+            331
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1340,
+            549,
+            193,
+            278
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-layups-source-01.png",
+          "fromPose": 15,
+          "rect": [
+            1570,
+            550,
+            188,
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "block",
+      "direction": "right",
+      "sha256": "ab0e91220fd0ead6c55d7828f21901727f82ad38e2e083f4a06970308a7f9ca0",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            335,
+            61,
+            243,
+            331
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            746,
+            105,
+            272,
+            286
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            1117,
+            4,
+            334,
+            351
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1563,
+            137,
+            289,
+            254
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "steal",
+      "direction": "right",
+      "sha256": "623a9f91a51c1f9d2e86b63f648dce9e7513970eadc2146821af37706c59655c",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            40,
+            455,
+            166,
+            238
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            273,
+            483,
+            199,
+            210
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            511,
+            475,
+            261,
+            217
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            780,
+            513,
+            297,
+            179
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1098,
+            482,
+            288,
+            210
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1396,
+            479,
+            220,
+            214
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            1686,
+            481,
+            187,
+            212
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-defense-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            1953,
+            454,
+            177,
+            239
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "push",
+      "direction": "right",
+      "sha256": "1c1571459f14ea09346f07dba74feea5d51aa791ecd437bfbe92193ea8311041",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            26,
+            64,
+            248,
+            326
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            335,
+            89,
+            243,
+            301
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            645,
+            81,
+            253,
+            307
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            936,
+            78,
+            257,
+            310
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1237,
+            65,
+            259,
+            323
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            1538,
+            61,
+            277,
+            327
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            24,
+            484,
+            323,
+            326
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            370,
+            484,
+            366,
+            326
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            757,
+            483,
+            332,
+            327
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1158,
+            480,
+            262,
+            330
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-push-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            1521,
+            484,
+            248,
+            328
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "rebound",
+      "direction": "right",
+      "sha256": "b90c808d6697f65eea1e4943f2a4afa95ae8fb334ee67df8179a421267af7e2c",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            59,
+            735,
+            239,
+            276
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            363,
+            718,
+            261,
+            293
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            663,
+            662,
+            247,
+            327
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            949,
+            724,
+            218,
+            286
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-gathers-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1254,
+            736,
+            228,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "fall",
+      "direction": "right",
+      "sha256": "d7875c1d12835b96f20bda91192e8f6c0704ddf5ed24360dbb987c2b295fcfa8",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            48,
+            26,
+            261,
+            377
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            396,
+            26,
+            284,
+            377
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            733,
+            42,
+            312,
+            355
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1080,
+            66,
+            330,
+            331
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1430,
+            127,
+            336,
+            278
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            15,
+            582,
+            330,
+            276
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            377,
+            545,
+            319,
+            309
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            752,
+            504,
+            274,
+            342
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1110,
+            472,
+            269,
+            375
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-fall-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1461,
+            468,
+            261,
+            379
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right",
+      "sha256": "989343d16b35867e24669ac8074982765a254a99173232b272a36d7fb757daaf",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            80,
+            29,
+            264,
+            348
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            484,
+            29,
+            260,
+            344
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            880,
+            29,
+            248,
+            344
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1264,
+            30,
+            249,
+            343
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1662,
+            5,
+            239,
+            368
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            57,
+            421,
+            295,
+            349
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            482,
+            421,
+            258,
+            350
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            853,
+            450,
+            260,
+            322
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1239,
+            420,
+            290,
+            350
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-celebrate-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1643,
+            422,
+            264,
+            348
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right",
+      "sha256": "254f2c02c0fda4ea56d758a6ce85b255a43b9d27e050881f345c1708a68d9618",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            53,
+            23,
+            220,
+            296
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            336,
+            33,
+            274,
+            280
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            643,
+            47,
+            243,
+            269
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            980,
+            66,
+            203,
+            250
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1266,
+            14,
+            251,
+            276
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            40,
+            370,
+            241,
+            275
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            353,
+            366,
+            224,
+            273
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            640,
+            358,
+            237,
+            289
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            953,
+            346,
+            233,
+            293
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1238,
+            336,
+            257,
+            300
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            11,
+            681,
+            285,
+            304
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            342,
+            695,
+            260,
+            311
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            643,
+            732,
+            265,
+            259
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            949,
+            761,
+            259,
+            250
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-power-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1267,
+            738,
+            238,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right",
+      "sha256": "3d2007c64b18ce33c47952f760b9c6796fbb3333870432b468d3ad18bf49d504",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            63,
+            31,
+            209,
+            281
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            368,
+            33,
+            213,
+            279
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            640,
+            39,
+            256,
+            270
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            982,
+            54,
+            213,
+            258
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1265,
+            56,
+            232,
+            256
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            39,
+            387,
+            280,
+            262
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            367,
+            377,
+            212,
+            272
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            651,
+            372,
+            252,
+            277
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            944,
+            354,
+            254,
+            294
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1239,
+            345,
+            270,
+            304
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            32,
+            675,
+            265,
+            320
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            333,
+            689,
+            256,
+            307
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            632,
+            703,
+            258,
+            293
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            944,
+            745,
+            250,
+            251
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-windmill-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1253,
+            721,
+            217,
+            274
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right",
+      "sha256": "1ff5fd69e6a3d70aa492cb2d75772b7512b3b05186c841b68ef88555b5d75399",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            40,
+            45,
+            234,
+            271
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            337,
+            45,
+            266,
+            271
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            653,
+            56,
+            252,
+            260
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            978,
+            23,
+            242,
+            273
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1296,
+            13,
+            221,
+            266
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            36,
+            352,
+            250,
+            270
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            347,
+            369,
+            240,
+            250
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            652,
+            367,
+            229,
+            268
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            954,
+            349,
+            239,
+            298
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1260,
+            340,
+            231,
+            312
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            43,
+            681,
+            236,
+            319
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            353,
+            694,
+            246,
+            304
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            660,
+            726,
+            241,
+            283
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            968,
+            733,
+            208,
+            274
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-reverse-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1292,
+            722,
+            195,
+            285
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right",
+      "sha256": "962e44a426a7a868d3f4f7bb34543db524036e70e21569ebf1e1be07182cead6",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            48,
+            22,
+            222,
+            282
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            359,
+            38,
+            265,
+            259
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            694,
+            37,
+            255,
+            260
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            996,
+            14,
+            283,
+            248
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1310,
+            14,
+            297,
+            248
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            12,
+            337,
+            300,
+            258
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            368,
+            339,
+            211,
+            261
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            661,
+            342,
+            281,
+            258
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            984,
+            340,
+            295,
+            258
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1307,
+            324,
+            306,
+            290
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            12,
+            652,
+            301,
+            305
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            335,
+            675,
+            304,
+            276
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            689,
+            678,
+            272,
+            254
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1006,
+            705,
+            265,
+            242
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-360-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1333,
+            684,
+            253,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right",
+      "sha256": "1426e3cd216a9d535cde6d090dc483564835b154cb8e6ba4f73f180cbd74af42",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            54,
+            34,
+            214,
+            272
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            327,
+            43,
+            253,
+            267
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            636,
+            47,
+            248,
+            259
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            953,
+            80,
+            247,
+            226
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1261,
+            22,
+            249,
+            268
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            46,
+            370,
+            254,
+            269
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            358,
+            370,
+            241,
+            256
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            657,
+            348,
+            244,
+            272
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            958,
+            343,
+            250,
+            273
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1309,
+            339,
+            197,
+            286
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            68,
+            689,
+            214,
+            292
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            368,
+            730,
+            214,
+            257
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            658,
+            734,
+            224,
+            266
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            963,
+            757,
+            228,
+            243
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-tomahawk-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1278,
+            721,
+            209,
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right",
+      "sha256": "5db1b664bc60c7105bc528900866036e5fbe0bab2610d5992be40b380ce4154d",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            55,
+            47,
+            212,
+            262
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            335,
+            46,
+            275,
+            263
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            671,
+            51,
+            227,
+            258
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            981,
+            21,
+            256,
+            272
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1273,
+            10,
+            235,
+            283
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            60,
+            342,
+            212,
+            313
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            344,
+            388,
+            233,
+            253
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            652,
+            434,
+            212,
+            225
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            958,
+            405,
+            236,
+            252
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1278,
+            346,
+            219,
+            308
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            34,
+            683,
+            270,
+            302
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            370,
+            723,
+            243,
+            265
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            649,
+            746,
+            251,
+            253
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            961,
+            758,
+            238,
+            245
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-double-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1265,
+            738,
+            225,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right",
+      "sha256": "7d902148fbb50f3839123eb874c29b64477f9c64da4282b466de29d385af742f",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            48,
+            21,
+            220,
+            285
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            338,
+            27,
+            258,
+            281
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            630,
+            31,
+            261,
+            277
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            945,
+            23,
+            242,
+            293
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1266,
+            11,
+            218,
+            289
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            47,
+            354,
+            201,
+            288
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            349,
+            355,
+            199,
+            285
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            657,
+            355,
+            182,
+            280
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            951,
+            348,
+            207,
+            296
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1252,
+            343,
+            269,
+            301
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            30,
+            687,
+            265,
+            311
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            318,
+            698,
+            282,
+            309
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            623,
+            712,
+            265,
+            285
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            944,
+            721,
+            248,
+            270
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-clutch-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1259,
+            711,
+            222,
+            280
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right",
+      "sha256": "094172732846d4e701a2bd21110c904ac67102de3d522546418f50829482a617",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            61,
+            36,
+            206,
+            283
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            344,
+            44,
+            238,
+            274
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            664,
+            56,
+            231,
+            259
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            954,
+            30,
+            252,
+            260
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1269,
+            9,
+            242,
+            281
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            62,
+            353,
+            243,
+            266
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            388,
+            362,
+            225,
+            250
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            671,
+            370,
+            239,
+            250
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            977,
+            368,
+            228,
+            223
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1264,
+            351,
+            253,
+            291
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            31,
+            687,
+            287,
+            311
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            336,
+            705,
+            277,
+            300
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            636,
+            733,
+            259,
+            272
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            945,
+            748,
+            246,
+            254
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-dunk-scythe-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1267,
+            726,
+            218,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right",
+      "sha256": "5a015c9d2565cd59358d79333daa613edc11cc0ada58bad82d898fd52cc30383",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            58,
+            33,
+            218,
+            280
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            344,
+            36,
+            238,
+            277
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            618,
+            58,
+            264,
+            255
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            944,
+            28,
+            293,
+            278
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1250,
+            12,
+            277,
+            284
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            54,
+            365,
+            229,
+            275
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            359,
+            366,
+            230,
+            272
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            648,
+            352,
+            239,
+            288
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            950,
+            340,
+            227,
+            301
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1225,
+            341,
+            301,
+            306
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            20,
+            692,
+            302,
+            305
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            341,
+            708,
+            273,
+            289
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            662,
+            723,
+            246,
+            281
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            954,
+            733,
+            240,
+            269
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-alley-oop-power-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1265,
+            733,
+            232,
+            268
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right",
+      "sha256": "59dd5d6ba0f21b86af5fcfb257f62435556be4412c1a733f8caecbdff24c2af9",
+      "frameSources": [
+        {
+          "frame": 0,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 0,
+          "rect": [
+            71,
+            40,
+            212,
+            261
+          ]
+        },
+        {
+          "frame": 1,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 1,
+          "rect": [
+            377,
+            37,
+            241,
+            264
+          ]
+        },
+        {
+          "frame": 2,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 2,
+          "rect": [
+            713,
+            32,
+            233,
+            269
+          ]
+        },
+        {
+          "frame": 3,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 3,
+          "rect": [
+            1030,
+            19,
+            240,
+            278
+          ]
+        },
+        {
+          "frame": 4,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 4,
+          "rect": [
+            1355,
+            11,
+            229,
+            268
+          ]
+        },
+        {
+          "frame": 5,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 5,
+          "rect": [
+            80,
+            337,
+            224,
+            265
+          ]
+        },
+        {
+          "frame": 6,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 6,
+          "rect": [
+            399,
+            333,
+            217,
+            283
+          ]
+        },
+        {
+          "frame": 7,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 7,
+          "rect": [
+            700,
+            334,
+            228,
+            285
+          ]
+        },
+        {
+          "frame": 8,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 8,
+          "rect": [
+            1009,
+            325,
+            240,
+            296
+          ]
+        },
+        {
+          "frame": 9,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 9,
+          "rect": [
+            1323,
+            325,
+            275,
+            310
+          ]
+        },
+        {
+          "frame": 10,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 10,
+          "rect": [
+            56,
+            653,
+            253,
+            303
+          ]
+        },
+        {
+          "frame": 11,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 11,
+          "rect": [
+            377,
+            667,
+            259,
+            286
+          ]
+        },
+        {
+          "frame": 12,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 12,
+          "rect": [
+            689,
+            679,
+            262,
+            276
+          ]
+        },
+        {
+          "frame": 13,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 13,
+          "rect": [
+            1021,
+            687,
+            228,
+            268
+          ]
+        },
+        {
+          "frame": 14,
+          "source": "quirky-alley-oop-reverse-source-01.png",
+          "fromPose": 14,
+          "rect": [
+            1344,
+            689,
+            217,
+            264
+          ]
+        }
+      ]
+    }
+  ]
+}
