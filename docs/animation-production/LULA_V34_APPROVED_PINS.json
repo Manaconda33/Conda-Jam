@@ -1,0 +1,171 @@
+{
+  "base": "957c1a99c9af0d0170be7478f5fbf244d98dda26",
+  "athlete": "lula",
+  "drawings": 241,
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/lula-alley-oop-power-right.webp": "20dfa8a599ea90714c21267531f3166deef0aec2",
+    "public/assets/animation/lula-alley-oop-reverse-right.webp": "955503d55ee55adc3c755043153983c732c62d8c",
+    "public/assets/animation/lula-block-right.webp": "2d2cf152ffe7e50631c2143e8435bc460448f276",
+    "public/assets/animation/lula-celebrate-right.webp": "7db2e906c2d37ef2249f85d0333267f9bc3eaee3",
+    "public/assets/animation/lula-dunk-360-right.webp": "cd27d108203ff9e2a78c9fd78a71f92c5a715cc2",
+    "public/assets/animation/lula-dunk-clutch-right.webp": "66213d980bc9944f642ca036eca4e8a9a1ea774a",
+    "public/assets/animation/lula-dunk-double-right.webp": "72d702dc43c196fa44a52e4930cdebe433046519",
+    "public/assets/animation/lula-dunk-power-right.webp": "96a992071016bc56e16d53475acbe8f4c0e9b925",
+    "public/assets/animation/lula-dunk-reverse-right.webp": "5cf2e0beec4a38f4d2c148154c6785616d9595f3",
+    "public/assets/animation/lula-dunk-scythe-right.webp": "905873a7e6baf87ed65ef4a5ddc119ac654616f7",
+    "public/assets/animation/lula-dunk-tomahawk-right.webp": "4bd3123ad325d47bb127e74b197daa0ad62760eb",
+    "public/assets/animation/lula-dunk-windmill-right.webp": "1a4f09cf87a0c08315a0168e764d0decbd1478e5",
+    "public/assets/animation/lula-fall-right.webp": "afe29efe8bb1180976ef1d32fd0ed7018af25ba7",
+    "public/assets/animation/lula-layup-reverse-right.webp": "456d8aa86323e82181d18a6ac93a26043f7d53c4",
+    "public/assets/animation/lula-layup-right.webp": "cfb52f7d07dcd7e53e65ef361abde3a7eaf5b510",
+    "public/assets/animation/lula-pass-behind-right.webp": "708beff7b40de4ad1ee7914c9ee69edb25363824",
+    "public/assets/animation/lula-pass-overhead-right.webp": "9a03022c9e6614556f766fe02005db60064c3a4f",
+    "public/assets/animation/lula-pass-right.webp": "c2681fb25e1f28ce5661a0f154d4530ecfe8047f",
+    "public/assets/animation/lula-pickup-right.webp": "85f7d132a372a8da11f1ba450bbb8dac4e8c90f8",
+    "public/assets/animation/lula-push-right.webp": "a0cc3dec56046b3a1788998cd7e70962e8e251b2",
+    "public/assets/animation/lula-rebound-right.webp": "1e76b0bbbbea0e86c68ee253e092951b4cb76827",
+    "public/assets/animation/lula-receive-right.webp": "5ce3dc3646601d2c23e3ed87f8e7be125045c736",
+    "public/assets/animation/lula-steal-right.webp": "24055f273bf28748b2d10b2898250c12802c06d4",
+    "public/assets/animation/manifest.json": "9e3b0306f0a6b5f85e81c6e946dae8e0bd64268d",
+    "src/content/animation-assets.js": "847a8f52e70ba7f9d7d2f3959f5177b9961d6de2",
+    "src/main.js": "86a6d5792b782c984f0c4ea6d4233b2402b25014",
+    "src/render/animation-sprites.js": "5a1d04af215c8456eea673f978fb9a7cd470ae8d",
+    "src/render/l-defense-presentation.mjs": "f72e4027b0748bef2758ada843c4d86d4e84da21",
+    "src/render/l-dunk-presentation.mjs": "13ebebb68bfc6acb551a3b6b0856bc11b7d66607",
+    "src/render/l-skill-presentation.mjs": "43c0875459fbac6146eff99d52a149a5c87b7442",
+    "tools/build.mjs": "99315ddb34f5695aa9d23b5ed372b1961dcfe3bc",
+    "tools/generate-art/studio/lula/production/raw/lula-alley-oop-power-source-02.png": "b829e6b326aabba6485e233133bbf1799a0d6d06",
+    "tools/generate-art/studio/lula/production/raw/lula-alley-oop-power-source-02.prompt.txt": "d20e63377bf4d6dbc21b0cc49193b8b790b1eef9",
+    "tools/generate-art/studio/lula/production/raw/lula-alley-oop-reverse-source-02.png": "eab7070c2b581c7f04ed881e981eab976105b16b",
+    "tools/generate-art/studio/lula/production/raw/lula-alley-oop-reverse-source-02.prompt.txt": "bbf5a064cb34452097eecb535acf92acd7049bfa",
+    "tools/generate-art/studio/lula/production/raw/lula-celebrate-source-01.png": "6829fd8e65cabab0088945dfc71b52859d3d3f59",
+    "tools/generate-art/studio/lula/production/raw/lula-celebrate-source-01.prompt.txt": "4caf7d3a6e585df3b0e6de430dabee02c3c5486c",
+    "tools/generate-art/studio/lula/production/raw/lula-defense-source-01.png": "fb845e3df6e56c5a15ff2d5a5df254ced3181054",
+    "tools/generate-art/studio/lula/production/raw/lula-defense-source-01.prompt.txt": "2f1df1c36a37ec1e83e4b6ef0d48fe12ec5fd9be",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-360-source-02.png": "f58bbbcaa1bffbb84aeaeb8d497c6511050f2363",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-360-source-02.prompt.txt": "d0011f60a71a658dc7e1c145576da1bb1d94bffb",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-clutch-source-01.png": "e6a3d9a6c15c0e8bf1ac62f0f778136894aa0f35",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-clutch-source-01.prompt.txt": "9ac2c26abc5444097d51149716f9d1981a06fce6",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-double-source-01.png": "e8db569a52051808049a85f9ccf16600056a79e9",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-double-source-01.prompt.txt": "54ea2c5acf2ed0657f09927962f2a19ec2666aa1",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-power-source-01.png": "b1ff78186dc433392db83420704178b4e628fc6c",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-power-source-01.prompt.txt": "3f33c91e670153df5e990c34172a63078f756f79",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-reverse-source-01.png": "e1602b54c893401d4325af3ec11be06bb0ea85a2",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-reverse-source-01.prompt.txt": "f629d5c348fa0f225f3793c47d8f48f0903b8d1d",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-scythe-source-01.png": "7708ce64c2d261e38d66387a8bd6d107d52b5626",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-scythe-source-01.prompt.txt": "8cbfdab522918bfc47834ef78474b57b57168d84",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-tomahawk-source-01.png": "5ad6b31cf84adf19e7eb5078652c091c73ef928c",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-tomahawk-source-01.prompt.txt": "a4d22568e8829965b840284283f28684a177ef49",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-windmill-source-01.png": "25e02f1e56461ff2bf5c256f53f76477eed4b843",
+    "tools/generate-art/studio/lula/production/raw/lula-dunk-windmill-source-01.prompt.txt": "ca22805a12f8edd1226fd363f1d6a7283ff99e50",
+    "tools/generate-art/studio/lula/production/raw/lula-fall-source-01.png": "1e80b46ada3fe3c966e47b180df660328ad6b024",
+    "tools/generate-art/studio/lula/production/raw/lula-fall-source-01.prompt.txt": "147c41c1cf32a15facdf2375df3c6b23e78613f7",
+    "tools/generate-art/studio/lula/production/raw/lula-gathers-source-01.png": "0b527ef601a0b751163feb47af81d24e55007eda",
+    "tools/generate-art/studio/lula/production/raw/lula-gathers-source-01.prompt.txt": "40f927747293d83cdc45a3726e5da21bcb253eea",
+    "tools/generate-art/studio/lula/production/raw/lula-layups-source-01.png": "b89cdde1501c62e2f2184d5a75d241c346c39671",
+    "tools/generate-art/studio/lula/production/raw/lula-layups-source-01.prompt.txt": "8d90aafc484f30427c51df1c39c160cc34261c58",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-behind-source-01.png": "187d46ad2d5322128d47acac9ec8341ce442df69",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-behind-source-01.prompt.txt": "4e20dabfbfcf1678956f26272ed46c7f5dcab61c",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-overhead-source-01.png": "bf58aafeb1756daf554ef21ca725d5ce10f45b94",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-overhead-source-01.prompt.txt": "2bd9c47e7546124a2a9aeca1526a915b1598577a",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-source-01.png": "76497fc9b82206d4c7d3ddca832d2e30f0b160fe",
+    "tools/generate-art/studio/lula/production/raw/lula-pass-source-01.prompt.txt": "9de239c3e80deea5c9fdcff6182c45b0747e8887",
+    "tools/generate-art/studio/lula/production/raw/lula-push-source-01.png": "1f2c525aced2560291b379706e2cc4eec844c65e",
+    "tools/generate-art/studio/lula/production/raw/lula-push-source-01.prompt.txt": "e8f5b909cdd46c5501934584bea077415f01f897",
+    "tools/generate-art/studio/lula/production/receipt.json": "c9a7bb727d76342061b437522dd38525232c292e"
+  }
+}
