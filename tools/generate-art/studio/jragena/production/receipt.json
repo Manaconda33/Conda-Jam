@@ -378,7 +378,7 @@
     {
       "clip": "receive",
       "direction": "right",
-      "sha256": "476d2213a5201ecefc38383d4f7dc63c62e5bdb4fb350cfdb0ddd676cc9102d2",
+      "sha256": "d722dab492e336172e4dbba5e9e4cca8dd0fa4678d17b94f4b29bea40fec9405",
       "frameSources": [
         {
           "frame": 0,
@@ -429,7 +429,7 @@
     {
       "clip": "pickup",
       "direction": "right",
-      "sha256": "eec1dce49f2ceba8ecea212cb3474fb793c66a0a2528b1372d2b168cd4c830c1",
+      "sha256": "a3b59777662da22e7aaa6fa4c8d49075152d9e86cdefec53a5f1e3ecd9f82ee6",
       "frameSources": [
         {
           "frame": 0,
@@ -955,7 +955,7 @@
     {
       "clip": "rebound",
       "direction": "right",
-      "sha256": "6c7e1d2b099b95634bdd58153379c4c935d910781aa8beea5e9674b0bcf39cba",
+      "sha256": "eb1566e4964505ed4dfc8633adfacf1a6efb7b29ebbe6ce2703b62499028adf8",
       "frameSources": [
         {
           "frame": 0,
