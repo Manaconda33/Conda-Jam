@@ -1,0 +1,3 @@
+# Captain Studio v32: Pack Mama only
+
+Review base: `e8ca01978410627df8b846cd954b7476d19b8ab0`. No widening of previous game history, release checks or approval gates. The first change is policy verification only, no game files. The second may match only the exact reviewed path and blob set pinned here, comprising all 23 missing Pack Mama moves through one mirror-safe original orientation, 241 primary cels, exact original source lineage and Pack Mama presentation utilities. The stock animation timing is unchanged. The live audit moves only the 23 Pack Mama missing rows. No ratings, simulation, tracks or other athletes are admitted. This gate does not authorize any subsequent captain assets.
