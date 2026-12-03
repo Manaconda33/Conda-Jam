@@ -1,0 +1,171 @@
+{
+  "base": "c0a272f468904162a91857511e9e7a04a22aa020",
+  "athlete": "quirky",
+  "drawings": 241,
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/manifest.json": "08936bc153748dae9dc6d9a969c36355ad782a4e",
+    "public/assets/animation/quirky-alley-oop-power-right.webp": "39c16620ac1f6563ab82ce3a706860d72d7a8ced",
+    "public/assets/animation/quirky-alley-oop-reverse-right.webp": "d693d41e015c7463deaad6ac167240e6ab9b2cb1",
+    "public/assets/animation/quirky-block-right.webp": "1b6d12691b0db1b5034013268b59e0ab1537c467",
+    "public/assets/animation/quirky-celebrate-right.webp": "d839f510b71f2ca800e0284ece932019a5eaddfe",
+    "public/assets/animation/quirky-dunk-360-right.webp": "c1152e35d2d6fc9d6c79267262e48c6ec4142ddf",
+    "public/assets/animation/quirky-dunk-clutch-right.webp": "a430211a0b79d5aeeb72ac83c1359c02070efa30",
+    "public/assets/animation/quirky-dunk-double-right.webp": "0885a5a379fe59d5cc3b3639f548b819253945ea",
+    "public/assets/animation/quirky-dunk-power-right.webp": "c0fe6dff3a44cd8899cf2116b6e6dfa4ff54c427",
+    "public/assets/animation/quirky-dunk-reverse-right.webp": "55bf8ca7516371158ef0ca1e8f0d27ddc435fec8",
+    "public/assets/animation/quirky-dunk-scythe-right.webp": "e06655182c2ea3fbc9851a38480082d4b903ce40",
+    "public/assets/animation/quirky-dunk-tomahawk-right.webp": "6c019a37aa01143e74c468c6609b96a3c6936165",
+    "public/assets/animation/quirky-dunk-windmill-right.webp": "60a965646d25b3938993e719ae35fb0f16c82ad6",
+    "public/assets/animation/quirky-fall-right.webp": "6a6e19aae34c8259ed06467d81917b20b100c12a",
+    "public/assets/animation/quirky-layup-reverse-right.webp": "d51a0d05d4cb19bbbb4c59a6b7ac93411f863631",
+    "public/assets/animation/quirky-layup-right.webp": "eda0edd9fa7504d6b100e5e5f9584298fc01efd1",
+    "public/assets/animation/quirky-pass-behind-right.webp": "aee80cd23ba7630928efb9cb79727a8ab7862167",
+    "public/assets/animation/quirky-pass-overhead-right.webp": "62c4023483e39b61730c8d1389ccbaeeb22ab59b",
+    "public/assets/animation/quirky-pass-right.webp": "f5110faf55d52968e908033478b6930baddeefc8",
+    "public/assets/animation/quirky-pickup-right.webp": "bd67240047a9e2c738be35e3a5aca0bdb1b2cb0f",
+    "public/assets/animation/quirky-push-right.webp": "d7e650bb9d4801645eeaa5aebfff71711c37b5a9",
+    "public/assets/animation/quirky-rebound-right.webp": "01404b31a90295473ef6b2bf1a74f564bdc55368",
+    "public/assets/animation/quirky-receive-right.webp": "02e7571e2f8032b9b6cd13cc6b5e8bdde57d918d",
+    "public/assets/animation/quirky-steal-right.webp": "4e3f8bdfa9e8b6c65d0741340b3d21cec556470f",
+    "src/content/animation-assets.js": "c8aaa5a1584017f4422c62764cb9599348c00991",
+    "src/main.js": "9b3e827ef37db1f3051d33107dec0745730a03a1",
+    "src/render/animation-sprites.js": "36eb4cdf39a8bac5bdb996104e8f89bf5212c62f",
+    "src/render/q-defense-presentation.mjs": "78e9289fe02e7e304bebb2dcd079dfe63002c935",
+    "src/render/q-dunk-presentation.mjs": "be6b63d0871a6d5cc9815d018d99f75c187727f5",
+    "src/render/q-skill-presentation.mjs": "4f970cff4a823e750699255b7cb6e6fa80dc1a75",
+    "tools/build.mjs": "561704290337680e2d8b1a18d558142dc7e8a4f9",
+    "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-power-source-01.png": "fae8ce2c310a1bef56f27d7a5cc6d1330414a411",
+    "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-power-source-01.prompt.txt": "51a9f138c33214fdf75f423a23f23335441cc831",
+    "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-reverse-source-01.png": "15628b0c4d60884ddcdaf428ef894eb2bcbcd8d9",
+    "tools/generate-art/studio/quirky/production/raw/quirky-alley-oop-reverse-source-01.prompt.txt": "d5b3098d4cd41ec6800d8dd61c38190444b74768",
+    "tools/generate-art/studio/quirky/production/raw/quirky-celebrate-source-01.png": "7e1663f336758c0e2fe108d63d769ea69bf92fd3",
+    "tools/generate-art/studio/quirky/production/raw/quirky-celebrate-source-01.prompt.txt": "c32d5e68e96eeb3b22858f53c3b8a69d407ce0e9",
+    "tools/generate-art/studio/quirky/production/raw/quirky-defense-source-01.png": "fed6f88fb6bea54c9abab7a3fa24af86976134e9",
+    "tools/generate-art/studio/quirky/production/raw/quirky-defense-source-01.prompt.txt": "a3e1702a120a5d12ae6bc63570f128148cedc824",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-360-source-01.png": "967cedcb460fcaeb5fb061574a7d04f649e29b52",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-360-source-01.prompt.txt": "7a28d827539450cc7e2024e945db2c0c9803b109",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-clutch-source-01.png": "3a780538feecb35f00905c5960ab251d685ea05e",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-clutch-source-01.prompt.txt": "da185477420d6d26b038539177663fa4ee67bf4d",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-double-source-01.png": "ffb50707e44183e1280561c83c5d553c73e0e55d",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-double-source-01.prompt.txt": "90c86ab26513ae92d060ee8384d312989cef2f71",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-power-source-01.png": "546f7bd5e9ed990e7d3c79edbd299b06941fd65c",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-power-source-01.prompt.txt": "bc5a19bd5be4c33140ebd6104256f83155f1057c",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-reverse-source-01.png": "b02c1170e3f8f641edaafab6c3c53a664f9f4346",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-reverse-source-01.prompt.txt": "cc7e54da39a92964eb0753b733f20503ed40a96b",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-scythe-source-01.png": "0c458283eeffab1af270190deb2c275a1928d4da",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-scythe-source-01.prompt.txt": "4e73678504c13e1e2fd6d0f4f7098547e52381e1",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-tomahawk-source-01.png": "5271304f891bf0d9a808a81060045c196527e534",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-tomahawk-source-01.prompt.txt": "cef85e51a4e3b0783a1701166bc6dd5ad1f977cb",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-windmill-source-01.png": "200ec1f445bfacd901b496aa8c092086945a1e94",
+    "tools/generate-art/studio/quirky/production/raw/quirky-dunk-windmill-source-01.prompt.txt": "acbceb6f10cb2701a8519f41cafd0b39e338e22e",
+    "tools/generate-art/studio/quirky/production/raw/quirky-fall-source-01.png": "c3196d9134b07c67e7393bc07c4ed1adc17d34d3",
+    "tools/generate-art/studio/quirky/production/raw/quirky-fall-source-01.prompt.txt": "a5e85e873a2115d7be65b1fecee892d7e0036d77",
+    "tools/generate-art/studio/quirky/production/raw/quirky-gathers-source-01.png": "c576e24422293e8c1526c2cd8d8c4bd8a76c17c7",
+    "tools/generate-art/studio/quirky/production/raw/quirky-gathers-source-01.prompt.txt": "3e35d502b8b28a45450d0e4c099eb141440bc7e0",
+    "tools/generate-art/studio/quirky/production/raw/quirky-layups-source-01.png": "8b356caab84c38d53eaa3561e7bc2cbbd3b37274",
+    "tools/generate-art/studio/quirky/production/raw/quirky-layups-source-01.prompt.txt": "f1f8f250a4f7577e68057a135a59664989a1df89",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-behind-source-01.png": "fbd5718d2ab6d9b4f781832a5481fc2c7f4e3c9e",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-behind-source-01.prompt.txt": "fe9fe82f362b2bf347a824f62330842b0f86bc48",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-overhead-source-01.png": "e6446e13489a93caebeabb9e7a7e8374e1facafb",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-overhead-source-01.prompt.txt": "ab1279eb385057298dcbb4ef903c31f4dc9f8bd7",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-source-01.png": "764eda2ecec23c856388929d36e63771ee011838",
+    "tools/generate-art/studio/quirky/production/raw/quirky-pass-source-01.prompt.txt": "813c411f5ed335204411b768f2bcd44c0025ba20",
+    "tools/generate-art/studio/quirky/production/raw/quirky-push-source-01.png": "87c3ca26ca196fff7f76798e64811fa31bb63369",
+    "tools/generate-art/studio/quirky/production/raw/quirky-push-source-01.prompt.txt": "e56d16e0163dedd9a74e83852e8eb6e99aa63160",
+    "tools/generate-art/studio/quirky/production/receipt.json": "a70a41446e203bfe73c73355f5aa105c2464546a"
+  }
+}
