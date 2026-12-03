@@ -10,7 +10,10 @@ export function indigoDunkVariantPalm(p,s,b,stage){
  if(special)return s.sx===special[0]&&s.sy===special[1]?special.slice(2):null;
  if(t===20||t===19&&stage){
   if(s.frame!==9||s.sy!==288||s.sx!==(stage?96:0))return null;
-  return (stage?row.stage:row.classic).slice();
+  const palm=(stage?row.stage:row.classic).slice();
+  // This widened Stage source rectangle adds symmetric padding around the old pose.
+  if(stage&&k==='dunk-scythe'&&d==='left'&&s.sourceWidth===120)palm[0]+=12;
+  return palm;
  }
  if(s.frame<0||s.frame>9||s.sx!==s.frame%5*96||s.sy!==Math.floor(s.frame/5)*96)return null;
  return row.base[s.frame].slice();
