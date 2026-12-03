@@ -1,0 +1,171 @@
+{
+  "base": "1db83a6dc9fa276f8367607d580168e949a8afd2",
+  "athlete": "jragena",
+  "drawings": 241,
+  "rows": [
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/jragena-alley-oop-power-right.webp": "af63ddea4368ab32f77e803d6104036841927d3c",
+    "public/assets/animation/jragena-alley-oop-reverse-right.webp": "11d27bdc47c755f773f6812a2f0b42ef91bcb771",
+    "public/assets/animation/jragena-block-right.webp": "de71f530960009e70893e99b7b6079c6e92adf84",
+    "public/assets/animation/jragena-celebrate-right.webp": "2b136688e650f6dfbcd6681ee1495ce1a3bd4de4",
+    "public/assets/animation/jragena-dunk-360-right.webp": "3c90a323a36bd725953f8bc94b92bbb6f57a3705",
+    "public/assets/animation/jragena-dunk-clutch-right.webp": "2038b88af6e9fc6cfa5740dea1899e2ad1423637",
+    "public/assets/animation/jragena-dunk-double-right.webp": "61a9f5e3f7f63bdf59621399b7b290fd5f644427",
+    "public/assets/animation/jragena-dunk-power-right.webp": "78bebc4181fae7c4b912ecb90076a3d296e4d1b9",
+    "public/assets/animation/jragena-dunk-reverse-right.webp": "f6fdf89ad05581db000bad98c82d63a615e7704f",
+    "public/assets/animation/jragena-dunk-scythe-right.webp": "9c1bdfd77a9ae6bc5277308a4fabed861a3d688a",
+    "public/assets/animation/jragena-dunk-tomahawk-right.webp": "c7981acb90a129dbcc37073cfa0f6190291e5a5f",
+    "public/assets/animation/jragena-dunk-windmill-right.webp": "e9554b01c136418282a9fb03594fff6265618b10",
+    "public/assets/animation/jragena-fall-right.webp": "6718196ad6d95802cda389def4ec87f3777909a6",
+    "public/assets/animation/jragena-layup-reverse-right.webp": "0cdfe47e3faade988db0ed1edad414ddf061de5f",
+    "public/assets/animation/jragena-layup-right.webp": "3d1ad211df2c034c313c00954f1638e28b084be5",
+    "public/assets/animation/jragena-pass-behind-right.webp": "1a16559a837822e748079cda2f7f013fb0cb70c9",
+    "public/assets/animation/jragena-pass-overhead-right.webp": "434f67ee12125d47af644bb3dd7b8f2d64e9d9e0",
+    "public/assets/animation/jragena-pass-right.webp": "59dc0d574811bdb7f99b4f6cd5fcca16d38d9eac",
+    "public/assets/animation/jragena-pickup-right.webp": "c1ce100344ae7a1263ae101d5cdcc9b8bafb78e5",
+    "public/assets/animation/jragena-push-right.webp": "149044eefa78a7cb61e1c2e1471ebbf414aa0f7f",
+    "public/assets/animation/jragena-rebound-right.webp": "f877b4cb71257bd057397cbbbd21a1e826380729",
+    "public/assets/animation/jragena-receive-right.webp": "1e80282fdc126b2b91c59c18f9f2118ba756ea51",
+    "public/assets/animation/jragena-steal-right.webp": "33e26755bae73813b360acc0d08f4ea609f0892f",
+    "public/assets/animation/manifest.json": "4275a661245544ba3d17452f1106179fa368b45b",
+    "src/content/animation-assets.js": "2b04f726799e17fd2c1dcfea6823907cc8bd49e5",
+    "src/main.js": "257ca959c1b1f8f9799487031be5c2ac6492f76c",
+    "src/render/animation-sprites.js": "229997c362173b6ca1f7cd42140b47258db1cd77",
+    "src/render/jr-defense-presentation.mjs": "26aae70c8da699cbaa772c6b845d07793231acec",
+    "src/render/jr-dunk-presentation.mjs": "08aa95ed20b46d1f14ff67c5954b26d297538588",
+    "src/render/jr-skill-presentation.mjs": "3c385ad522fd3c172e8418548ab8fb69371c76c2",
+    "tools/build.mjs": "1c01370f9ed1f733647c9b840dcf403a0fd9464e",
+    "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-power-source-02.png": "d6f67e90796c2a3680282815b781fabf8838db32",
+    "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-power-source-02.prompt.txt": "c4bcf14bfff2ae38e269799d3cda6fa1f8848c88",
+    "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-reverse-source-01.png": "0b5ecdb1c6b3d4efd261bc83188ca7f432f99192",
+    "tools/generate-art/studio/jragena/production/raw/jragena-alley-oop-reverse-source-01.prompt.txt": "01f0893edb4ff3244998a9565fe7f7ecb89f1c12",
+    "tools/generate-art/studio/jragena/production/raw/jragena-celebrate-source-02.png": "400ca073e3bb1e4f57fdd0cd51ce798fc894e36b",
+    "tools/generate-art/studio/jragena/production/raw/jragena-celebrate-source-02.prompt.txt": "4945bb98284c814bb55b588a288926cb37b2faca",
+    "tools/generate-art/studio/jragena/production/raw/jragena-defense-source-01.png": "2fa10221955f1049c752cbff9ff1874b212ab373",
+    "tools/generate-art/studio/jragena/production/raw/jragena-defense-source-01.prompt.txt": "6da3788919705aabed2d3d854a41ad7fea2aba19",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-360-source-02.png": "8bdda2e9b79b6d90a275f0135cfe5da2d4b61272",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-360-source-02.prompt.txt": "7ef5527f483dc98f0917ea28318058110aa24267",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-clutch-source-01.png": "7a96a4b2e7f304daebef38318f23012024cdbf13",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-clutch-source-01.prompt.txt": "e58ac38f10bb902b670417f94e1cda81072bc7a9",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-double-source-01.png": "54747852b95878bfb6d49735706ad29f672b1635",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-double-source-01.prompt.txt": "8791a5773a528c2d0bc5eb2babc7055f98168e33",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-power-source-01.png": "aeba12a64a3b0e2bce55bce4363b524756ef243e",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-power-source-01.prompt.txt": "ced7bcf5f9ab0eb86799de6e9bad1e12d2446676",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-reverse-source-02.png": "64b8fadcc0df75610b7fa74f119f299cde4a66ff",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-reverse-source-02.prompt.txt": "20a8c7e968bdb760929b3809891e76052ec79e5e",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-scythe-source-02.png": "093140e2d8cfb9086987df7bdf48262df4ac560b",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-scythe-source-02.prompt.txt": "eee74e0cbdb5fa35a972257cbc79569d680fc01f",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-tomahawk-source-02.png": "9a3353e4418fe150d7fe0c235b1a2ae097f48a50",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-tomahawk-source-02.prompt.txt": "dfdbc58bfddd0f8f410031be236316a3f9f7b789",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-windmill-source-02.png": "56602e85d2cf821c8f8d857ae08d0156aee690f5",
+    "tools/generate-art/studio/jragena/production/raw/jragena-dunk-windmill-source-02.prompt.txt": "930d73717dcdaaa637fc215ed96dc3889738f8e1",
+    "tools/generate-art/studio/jragena/production/raw/jragena-fall-source-02.png": "610f728831f9d4d1c6b9d7c06deff3f15ab39786",
+    "tools/generate-art/studio/jragena/production/raw/jragena-fall-source-02.prompt.txt": "35b7cb8ac92224f446539434d66166d40ae47a62",
+    "tools/generate-art/studio/jragena/production/raw/jragena-gathers-source-01.png": "64d123eef850f98da7c5416c36d909776f837f3d",
+    "tools/generate-art/studio/jragena/production/raw/jragena-gathers-source-01.prompt.txt": "bbf12679e0f6fa21250319764d1e2b5c98eb567d",
+    "tools/generate-art/studio/jragena/production/raw/jragena-layups-source-01.png": "551cdab9bc3e1b0dee7f57cee36b03482ce6fbf4",
+    "tools/generate-art/studio/jragena/production/raw/jragena-layups-source-01.prompt.txt": "bf3d642b16fca516c2889e811784fda741760815",
+    "tools/generate-art/studio/jragena/production/raw/jragena-pass-behind-source-03.png": "8be6a22682dc4cee0f8e973eddfe81d88b46225f",
+    "tools/generate-art/studio/jragena/production/raw/jragena-pass-behind-source-03.prompt.txt": "07a36e585ccbcc4a9526615dea9b1d99d001934e",
+    "tools/generate-art/studio/jragena/production/raw/jragena-pass-overhead-source-02.png": "13588c4bab5cbeb3223880fd8e283f1e7162b5f5",
+    "tools/generate-art/studio/jragena/production/raw/jragena-pass-overhead-source-02.prompt.txt": "320a2eb6cf805c41051ae21f64f239a5896d1fe6",
+    "tools/generate-art/studio/jragena/production/raw/jragena-passes-source-01.png": "cb85d3c249beefbbd53afd64fdeefddd61b4bf7b",
+    "tools/generate-art/studio/jragena/production/raw/jragena-passes-source-01.prompt.txt": "f6f93dfd0cc45d015f841f4b90721bd89242824d",
+    "tools/generate-art/studio/jragena/production/raw/jragena-push-source-01.png": "13c987617c048483a5242656cf5dca763fb5dba8",
+    "tools/generate-art/studio/jragena/production/raw/jragena-push-source-01.prompt.txt": "0fb1f4b71436aeb42ad0d7f83455ebeb722f5ade",
+    "tools/generate-art/studio/jragena/production/receipt.json": "be86cb035d10deacef04d04f1c71684e22241397"
+  }
+}

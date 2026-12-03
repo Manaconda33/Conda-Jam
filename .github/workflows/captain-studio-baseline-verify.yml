@@ -70,11 +70,12 @@ jobs:
             /docs/animation-production/SUGA_V28_APPROVED_PINS.json
             /docs/animation-production/SIXFOOT10_V29_APPROVED_PINS.json
             /docs/animation-production/GB_DESIGN_V30_APPROVED_PINS.json
+            /docs/animation-production/JRAGENA_V31_APPROVED_PINS.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check entire trusted PR diff against v30 scoped policy
+      - name: Check entire trusted PR diff against v31 scoped policy
         shell: bash
         env:
           CAPTAIN_STUDIO_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -109,6 +110,7 @@ jobs:
           const {assertPullRequestEvolutionScope: assertV28Scope,V28_MODULE,V28_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v28.mjs');
           const {assertPullRequestEvolutionScope: assertV29Scope,V29_MODULE,V29_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v29.mjs');
           const {assertPullRequestEvolutionScope: assertV30Scope,V30_MODULE,V30_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v30.mjs');
+          const {assertPullRequestEvolutionScope: assertV31Scope,V31_MODULE,V31_POLICY_FILES}=await import('./tools/captain-studio/source-evolution-contract-v31.mjs');
           const V6_MODULE = 'tools/captain-studio/source-evolution-contract-v6.mjs';
           const base = process.env.CAPTAIN_STUDIO_PR_BASE;
           if (!/^[a-f0-9]{40}$/.test(base ?? '')) throw Error('Missing trusted GitHub PR base SHA');
@@ -143,9 +145,12 @@ jobs:
           const bootstrapV16=!v16Installed&&paths.includes(V16_MODULE);
           const v17Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V17_MODULE],{encoding:'utf8'}).trim()===V17_MODULE;
           const bootstrapV17=!v17Installed&&paths.includes(V17_MODULE);
+          const v31Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V31_MODULE],{encoding:'utf8'}).trim()===V31_MODULE;
+          const bootstrapV31=!v31Installed&&paths.includes(V31_MODULE);
+          if(v31Installed&&paths.some(path=>V31_POLICY_FILES.includes(path)))throw Error('Installed v31 policy cannot change in a gameplay PR');
           const v30Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V30_MODULE],{encoding:'utf8'}).trim()===V30_MODULE;
           const bootstrapV30=!v30Installed&&paths.includes(V30_MODULE);
-          if(v30Installed&&paths.some(path=>V30_POLICY_FILES.includes(path)))throw Error('Installed v30 policy cannot change in a gameplay PR');
+          if(v30Installed&&paths.filter(path=>!bootstrapV31||!V31_POLICY_FILES.includes(path)).some(path=>V30_POLICY_FILES.includes(path)))throw Error('Installed v30 policy cannot change in a gameplay PR');
           const v29Installed=execFileSync('git',['ls-tree','--name-only',base,'--',V29_MODULE],{encoding:'utf8'}).trim()===V29_MODULE;
           const bootstrapV29=!v29Installed&&paths.includes(V29_MODULE);
           if(v29Installed&&paths.filter(path=>!bootstrapV30||!V30_POLICY_FILES.includes(path)).some(path=>V29_POLICY_FILES.includes(path)))throw Error('Installed v29 policy cannot change in a gameplay PR');
@@ -192,7 +197,9 @@ jobs:
           if(v10Installed&&!bootstrapV11&&paths.filter(path=>!bootstrapV30||!V30_POLICY_FILES.includes(path)).some(path=>(!bootstrapV29||!V29_POLICY_FILES.includes(path))&&((((((V10_POLICY_FILES.includes(path)&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))&&(!bootstrapV21||!V21_POLICY_FILES.includes(path))&&(!bootstrapV22||!V22_POLICY_FILES.includes(path))&&(!bootstrapV23||!V23_POLICY_FILES.includes(path))&&(!bootstrapV24||!V24_POLICY_FILES.includes(path))&&(!bootstrapV25||!V25_POLICY_FILES.includes(path))&&(!bootstrapV26||!V26_POLICY_FILES.includes(path))&&(!bootstrapV27||!V27_POLICY_FILES.includes(path))&&(!bootstrapV28||!V28_POLICY_FILES.includes(path))))throw Error('Installed v10 policy cannot change in a gameplay PR');
           if(v9Installed&&!bootstrapV10&&paths.filter(path=>!bootstrapV30||!V30_POLICY_FILES.includes(path)).some(path=>(!bootstrapV29||!V29_POLICY_FILES.includes(path))&&((((((V9_POLICY_FILES.includes(path)&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))&&(!bootstrapV21||!V21_POLICY_FILES.includes(path))&&(!bootstrapV22||!V22_POLICY_FILES.includes(path))&&(!bootstrapV23||!V23_POLICY_FILES.includes(path))&&(!bootstrapV24||!V24_POLICY_FILES.includes(path))&&(!bootstrapV25||!V25_POLICY_FILES.includes(path))&&(!bootstrapV26||!V26_POLICY_FILES.includes(path))&&(!bootstrapV27||!V27_POLICY_FILES.includes(path))&&(!bootstrapV28||!V28_POLICY_FILES.includes(path))))throw Error('Installed v9 policy cannot change in a gameplay PR');
           if(v8Installed&&!bootstrapV9&&paths.filter(path=>!bootstrapV30||!V30_POLICY_FILES.includes(path)).some(path=>(!bootstrapV29||!V29_POLICY_FILES.includes(path))&&((((((V8_POLICY_FILES.includes(path)&&(!bootstrapV10||!V10_POLICY_FILES.includes(path))&&(!bootstrapV11||!V11_POLICY_FILES.includes(path))&&(!bootstrapV12||!V12_POLICY_FILES.includes(path)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(path)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(path)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(path)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(path)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(path)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(path))&&(!bootstrapV19||!V19_POLICY_FILES.includes(path))&&(!bootstrapV20||!V20_POLICY_FILES.includes(path))&&(!bootstrapV21||!V21_POLICY_FILES.includes(path))&&(!bootstrapV22||!V22_POLICY_FILES.includes(path))&&(!bootstrapV23||!V23_POLICY_FILES.includes(path))&&(!bootstrapV24||!V24_POLICY_FILES.includes(path))&&(!bootstrapV25||!V25_POLICY_FILES.includes(path))&&(!bootstrapV26||!V26_POLICY_FILES.includes(path))&&(!bootstrapV27||!V27_POLICY_FILES.includes(path))&&(!bootstrapV28||!V28_POLICY_FILES.includes(path))))throw Error('Installed v8 policy cannot change in a gameplay PR');
-          const scope=v30Installed||bootstrapV30
+          const scope=v31Installed||bootstrapV31
+            ? assertV31Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed,v30Installed,v31Installed})
+            : v30Installed||bootstrapV30
             ? assertV30Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed,v30Installed})
             : v29Installed||bootstrapV29
             ? assertV29Scope(base,paths,blobs,{v6Installed,v7Installed,v8Installed,v9Installed,v10Installed,v11Installed,v12Installed,v13Installed,v14Installed,v15Installed,v16Installed,v17Installed,v18Installed,v19Installed,v20Installed,v21Installed,v22Installed,v23Installed,v24Installed,v25Installed,v26Installed,v27Installed,v28Installed,v29Installed})
@@ -285,6 +292,7 @@ jobs:
             /docs/animation-production/SUGA_V28_APPROVED_PINS.json
             /docs/animation-production/SIXFOOT10_V29_APPROVED_PINS.json
             /docs/animation-production/GB_DESIGN_V30_APPROVED_PINS.json
+            /docs/animation-production/JRAGENA_V31_APPROVED_PINS.json
             /docs/animation-production/CAPTAIN_STUDIO_BASELINE.json
             /docs/animation-production/CAPTAIN_GAP_MATRIX.csv
             /docs/animation-production/ASSET_AUDIT_LATEST.json
