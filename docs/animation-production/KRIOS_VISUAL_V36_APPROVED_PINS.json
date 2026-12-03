@@ -1,0 +1,35 @@
+{
+  "base": "89660497dcc225c20ae11c1f1cbadc6e33690b0f",
+  "blobs": {
+    "public/assets/animation/krios-alley-oop-power-right.png": {
+      "before": "95a038f495dc8f040da0598cc8fb77387734c333",
+      "after": "dd2ba8e24b4e683eeffa929e744617e365e701c1",
+      "cumulative": false
+    },
+    "public/assets/animation/krios-alley-oop-reverse-right.png": {
+      "before": "6000c4f0ca5372b39a8ea75ec4cf51000c05e030",
+      "after": "cd513b22bac229d830bfe431f0364920d395850d",
+      "cumulative": false
+    },
+    "public/assets/animation/krios-dunk-clutch-right.png": {
+      "before": "c78810132c06cc8f57a4f3fdbfcf7c3289b4aa8f",
+      "after": "c6606d6825a19f81cd27a810e1e89e9c23b3b740",
+      "cumulative": false
+    },
+    "public/assets/animation/manifest.json": {
+      "before": "d186254ba508c4da0f0823bdc6102428343fecb4",
+      "after": "ccf95c397297368190ac5e3d94c3a311e5f98f1e",
+      "cumulative": true
+    },
+    "src/content/animation-assets.js": {
+      "before": "752cb1af3376d9fcc6a0f6e1590f17ca8cd78b95",
+      "after": "d740048251ebf98a162e4438e22462e04c330254",
+      "cumulative": true
+    },
+    "src/render/animation-sprites.js": {
+      "before": "5a1d04af215c8456eea673f978fb9a7cd470ae8d",
+      "after": "7096b4bcba695f9a1b23db83b79ee9dcb6530f2a",
+      "cumulative": true
+    }
+  }
+}
