@@ -1,0 +1,357 @@
+{
+  "base": "0ac66ad3275cd0e717078cc165eda0f4664be5a1",
+  "athlete": "gb-design",
+  "drawings": 502,
+  "rows": [
+    {
+      "clip": "alley-oop-power",
+      "direction": "left"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "block",
+      "direction": "left"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "left"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "left"
+    },
+    {
+      "clip": "fall",
+      "direction": "left"
+    },
+    {
+      "clip": "layup",
+      "direction": "left"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "left"
+    },
+    {
+      "clip": "pass",
+      "direction": "left"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "left"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "left"
+    },
+    {
+      "clip": "pickup",
+      "direction": "left"
+    },
+    {
+      "clip": "push",
+      "direction": "left"
+    },
+    {
+      "clip": "rebound",
+      "direction": "left"
+    },
+    {
+      "clip": "receive",
+      "direction": "left"
+    },
+    {
+      "clip": "shoot",
+      "direction": "left"
+    },
+    {
+      "clip": "steal",
+      "direction": "left"
+    },
+    {
+      "clip": "alley-oop-power",
+      "direction": "right"
+    },
+    {
+      "clip": "alley-oop-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "block",
+      "direction": "right"
+    },
+    {
+      "clip": "celebrate",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-360",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-clutch",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-double",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-power",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-scythe",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-tomahawk",
+      "direction": "right"
+    },
+    {
+      "clip": "dunk-windmill",
+      "direction": "right"
+    },
+    {
+      "clip": "fall",
+      "direction": "right"
+    },
+    {
+      "clip": "layup",
+      "direction": "right"
+    },
+    {
+      "clip": "layup-reverse",
+      "direction": "right"
+    },
+    {
+      "clip": "pass",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-behind",
+      "direction": "right"
+    },
+    {
+      "clip": "pass-overhead",
+      "direction": "right"
+    },
+    {
+      "clip": "pickup",
+      "direction": "right"
+    },
+    {
+      "clip": "push",
+      "direction": "right"
+    },
+    {
+      "clip": "rebound",
+      "direction": "right"
+    },
+    {
+      "clip": "receive",
+      "direction": "right"
+    },
+    {
+      "clip": "shoot",
+      "direction": "right"
+    },
+    {
+      "clip": "steal",
+      "direction": "right"
+    }
+  ],
+  "blobs": {
+    "public/assets/animation/gb-design-alley-oop-power-left.webp": "0a8fdf16ac9fa2ef58a09239f3c1c43b63443ac2",
+    "public/assets/animation/gb-design-alley-oop-power-right.webp": "29b49ad891cd95667ae087e02d7dc9616a7be57f",
+    "public/assets/animation/gb-design-alley-oop-reverse-left.webp": "eab0281d1f4ba0d72965c072823fa406e8f5d9e9",
+    "public/assets/animation/gb-design-alley-oop-reverse-right.webp": "eb845e83477b0252544e0d81ea1a7cc34e15eef6",
+    "public/assets/animation/gb-design-block-left.webp": "da3abf1742f4fad4518c063a0701c2967a95153d",
+    "public/assets/animation/gb-design-block-right.webp": "300dac73a665a3a4b788d2db7c5705a7f33efa60",
+    "public/assets/animation/gb-design-celebrate-left.webp": "3f74385a7d5ced81e72668ba2fd51c7ea49e55b2",
+    "public/assets/animation/gb-design-celebrate-right.webp": "cb100598298040650eacaed8d81e0dbb6f6a2410",
+    "public/assets/animation/gb-design-dunk-360-left.webp": "37801ebab5e89a1ce95b1980751dfdc74e2ecd52",
+    "public/assets/animation/gb-design-dunk-360-right.webp": "a2a974f8c2a886dd0e4b200035b124fc792ec96f",
+    "public/assets/animation/gb-design-dunk-clutch-left.webp": "c53688330ae53a1bd9b4330d3fb1a45481dfdba1",
+    "public/assets/animation/gb-design-dunk-clutch-right.webp": "0351b52a57d68030dbfed91044e447c8201c6f74",
+    "public/assets/animation/gb-design-dunk-double-left.webp": "299a21a6ed4022c07ba5f183a07f67b534a05f53",
+    "public/assets/animation/gb-design-dunk-double-right.webp": "737cbc4c766ab0d6c4c0e97a5c9dee195cb8fe29",
+    "public/assets/animation/gb-design-dunk-power-left.webp": "925864a8334f72d0b2af22295c6b8bb81c4517df",
+    "public/assets/animation/gb-design-dunk-power-right.webp": "5e8b9f4e148cfc14ee35a4c9fbe02033833c5b82",
+    "public/assets/animation/gb-design-dunk-reverse-left.webp": "94c515fe0040babf0a3525781af0685e83f96b53",
+    "public/assets/animation/gb-design-dunk-reverse-right.webp": "2d5e8f8d478cb30036afffded37c7885edaf592a",
+    "public/assets/animation/gb-design-dunk-scythe-left.webp": "fdca90aa4a21e1321c3738634363029570b76e9e",
+    "public/assets/animation/gb-design-dunk-scythe-right.webp": "e25c02656e87f92a5ebe763f7b90cfb1b94b52f9",
+    "public/assets/animation/gb-design-dunk-tomahawk-left.webp": "20db236974ebaeae69fc7ec4ea8a3800e477d3da",
+    "public/assets/animation/gb-design-dunk-tomahawk-right.webp": "621cd0de440016909c0b76f37e9dc25587b28eec",
+    "public/assets/animation/gb-design-dunk-windmill-left.webp": "915f7b948ce52f3a93cf7d7f3bbceb7fe6ec2272",
+    "public/assets/animation/gb-design-dunk-windmill-right.webp": "35772231be53dbf446cdfacacc5f08ffc66e858f",
+    "public/assets/animation/gb-design-fall-left.webp": "5b67f8fff086bc8c6c9a0de956d1f00cd2454984",
+    "public/assets/animation/gb-design-fall-right.webp": "c0ed0c2e1b97b33e7e76e33e5a5da59072300bf7",
+    "public/assets/animation/gb-design-layup-left.webp": "5feb5d26d300c097612993c20f532bc13fe46cd5",
+    "public/assets/animation/gb-design-layup-reverse-left.webp": "ae4007a5e8b69e87788c790c32505ff2c6a168ae",
+    "public/assets/animation/gb-design-layup-reverse-right.webp": "ac098a94156e499bd7bfac298415f114033ac3c9",
+    "public/assets/animation/gb-design-layup-right.webp": "8ac518d8336cbbab0d24a125617ecd1a3714c2df",
+    "public/assets/animation/gb-design-pass-behind-left.webp": "d5455272e07375d7f1dc37aafea1b760ebbb6b13",
+    "public/assets/animation/gb-design-pass-behind-right.webp": "497e8a53fcd011cf42c5bab68552baf6bbdf1b67",
+    "public/assets/animation/gb-design-pass-left.webp": "b3a0fe2c861cdd5b2325124ff33d203d54fa44be",
+    "public/assets/animation/gb-design-pass-overhead-left.webp": "3f7882ced414634f0976b747b3e6ecde55bbff0c",
+    "public/assets/animation/gb-design-pass-overhead-right.webp": "722daffe76287aa0dba2394d277afb47e3ac6db3",
+    "public/assets/animation/gb-design-pass-right.webp": "daf741439367907c9c0911db3edc51f24bff826c",
+    "public/assets/animation/gb-design-pickup-left.webp": "5bb541e02a6ac7402eec94f4fe7df2d42df0d94e",
+    "public/assets/animation/gb-design-pickup-right.webp": "592bafc91f7d3b0a975ab1d73ae98f4521a8a102",
+    "public/assets/animation/gb-design-push-left.webp": "eefc0e9f38be93880ce9a4d3abc5fdf588148171",
+    "public/assets/animation/gb-design-push-right.webp": "e7e84c360202e8c7bddfe6a06afc0e50f0846957",
+    "public/assets/animation/gb-design-rebound-left.webp": "66c0b52fe160be9bfdf1750c5c1e30c3c33b6e59",
+    "public/assets/animation/gb-design-rebound-right.webp": "f7835a0cb1d87d17267bd04706043c81875aabdc",
+    "public/assets/animation/gb-design-receive-left.webp": "8900a6510a0b2d26d22f67924b3484c01419629d",
+    "public/assets/animation/gb-design-receive-right.webp": "56107bc04140a3612365a65e2a9be9e399c21e7d",
+    "public/assets/animation/gb-design-shoot-left.webp": "ec96a6de45d2046abf976b1edb8b6433dfbe4e00",
+    "public/assets/animation/gb-design-shoot-right.webp": "51ac92c05c885c4bf68427527f2abadb0feb4e9d",
+    "public/assets/animation/gb-design-steal-left.webp": "5d57461cb514a24d763272c622d1d817bc6145f9",
+    "public/assets/animation/gb-design-steal-right.webp": "a99453498ff7c19cf47f86483019784e032a06eb",
+    "public/assets/animation/manifest.json": "455ddfe59ac414f8bcb8c3baa0185c9029b737c3",
+    "src/content/animation-assets.js": "e4e49b06d201124c019545164ee79c4e2f41562e",
+    "src/main.js": "995e6af56d9d1622d4626d78b97adad2b0a216bc",
+    "src/render/animation-sprites.js": "04ca92292558e534b01eccc67f59187e746d8e8f",
+    "src/render/gb-defense-presentation.mjs": "ad0bd72eb8645c857463bf76d973b87f636e8f14",
+    "src/render/gb-dunk-presentation.mjs": "945ec3eb94c859cdfa825a8dde4e2f1b514db228",
+    "src/render/gb-jump-presentation.mjs": "f72e9fb442af317ae64bc576222498d7b3c7371d",
+    "src/render/gb-skill-presentation.mjs": "3ee733deb91084da02a69f8a04193b1ce3097597",
+    "tools/build.mjs": "0095073993469ee9b7d57310a125e6e8a00fda41",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-360-left-finish-left-source-01.png": "2c3f18fa9c63c8e827b63a539db4858ce99fdf05",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-360-left-finish-left-source-01.prompt.txt": "e4ec24ef99c08c689aae8e2df012e5752d5d93b5",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-360-midturn-left-source-01.png": "d3c6f7562faf7d90e7f130c8d7cdea467b61a555",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-360-midturn-left-source-01.prompt.txt": "44d4ba5ab1c87bd88a64456cad022f76698064eb",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-power-left-source-01.png": "16ce92af202d8b0bd95777708162452fdb91aa22",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-power-left-source-01.prompt.txt": "f75a7bfa750d82246d0571111296b9f19816fcb8",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-power-right-source-01.png": "f79d9974afb216ddf8739ba94802f371345a3733",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-power-right-source-01.prompt.txt": "cdb1660f5544b26ff5e5b21eb536a93fb42298c8",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-reverse-left-source-01.png": "d5d4285847b30e9782d2cc743d4a923945f7dee8",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-reverse-left-source-01.prompt.txt": "2c7561e3c297afa8357f3fe97e7fb59f19cac088",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-reverse-right-source-01.png": "cfdd99a46c25433f05292286439343e6c3aff42e",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-alley-oop-reverse-right-source-01.prompt.txt": "958e8c0449bc7d608a39019bf30e4d50cbb47522",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-behind-left-source-03.png": "a177427fb338eb2968c91bcbcac866b0e023b728",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-behind-left-source-03.prompt.txt": "6667f94b916cfd633d40d781a131daa69a10f164",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-behind-right-source-03.png": "343d5f0bb01fe54a73b9c9a51099e58a5c48ee63",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-behind-right-source-03.prompt.txt": "6667f94b916cfd633d40d781a131daa69a10f164",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-celebrate-left-source-01.png": "de29b7ac552e54f2c4bd34de373c3e02b50fadb0",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-celebrate-left-source-01.prompt.txt": "a046fce802aacefa0cdb4c92c23250efdf5059b1",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-celebrate-right-source-01.png": "9df8d05cbb34178b37a0b3ac9713be1cb3045f20",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-celebrate-right-source-01.prompt.txt": "09000b73d7ed5b2aef5b2cd90020a09475598cb7",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-defense-left-source-02.png": "9a90208464ef6bf4fcc82047386ef0b4105930ce",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-defense-left-source-02.prompt.txt": "809d53188549eb107abe7fcb406d702346a0159f",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-defense-right-source-02.png": "64b3b15ecf90c3b9a604d3aa2a577f9f4595d907",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-defense-right-source-02.prompt.txt": "809d53188549eb107abe7fcb406d702346a0159f",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-360-left-source-02.png": "74dd30819dd4d0e502a7b0fe4ad3ad80f487eef4",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-360-left-source-02.prompt.txt": "576aef636d1f0a9611e6cafee2365fd0743bc576",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-360-right-source-02.png": "1747c5ba55dd114f26cbbc5e8447399f30fb81f6",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-360-right-source-02.prompt.txt": "f2a1512c99e2dcedb084de10202ad53d31ab2d05",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-clutch-left-source-01.png": "6a98eab3e674ac62c5b228dc9fe7b15f1c9c1da7",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-clutch-left-source-01.prompt.txt": "bf9e3fec490584ecb1c38f2da80dcd2910e286ae",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-clutch-right-source-01.png": "9fb49443ada1a2054bb480b71a6a463749172836",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-clutch-right-source-01.prompt.txt": "be0ec18aa0ce1b21017062e311c755ad4327a39b",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-double-left-source-01.png": "8aac495316a3bbf53435fcbb3b24efb41ff86649",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-double-left-source-01.prompt.txt": "7d8f44f5cc5a4b56c78cd70146103ccbe3740e9e",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-double-right-source-01.png": "cc23ce5d85090f1137174cd3038a551773a4da35",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-double-right-source-01.prompt.txt": "22cdd4f00a094bb9d0abd430c01aa7b046baf1a6",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-power-left-source-02.png": "416b17be33e14b20b2eaf2c044235ecc62b246dd",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-power-left-source-02.prompt.txt": "aa603c9c61031267892df6dca20dc6ebab039b32",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-power-right-source-02.png": "d1f8079b11ee74bd9573cfac04a9718f4e6349ae",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-power-right-source-02.prompt.txt": "aa603c9c61031267892df6dca20dc6ebab039b32",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-left-source-02.png": "06521b86c8ac4d107878104284b8dba8cc740742",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-left-source-02.prompt.txt": "e755c043ddf5a1bb1e57a2958ea42d67f479a2e5",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-left-source-03.png": "408794ace4b3df9a6363f71980e5cc1d501d996c",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-left-source-03.prompt.txt": "2da190b304c7c4ebd077d54522d01b94ea77632f",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-right-source-03.png": "089fcaf3163614ff5e23a275fae3484dcf045791",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-reverse-right-source-03.prompt.txt": "f57b7ed68c22cbbdc5f34a83f487752cc8375777",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-scythe-left-source-01.png": "7dc938beb4724094ab2abfbcb01db0c0a66a0517",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-scythe-left-source-01.prompt.txt": "d49de5382002dfc119f5a0a1e0a245353f41a6dc",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-scythe-right-source-01.png": "c6453915769dcf2101e7f5668156289804c36e09",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-scythe-right-source-01.prompt.txt": "ed811bffe881b63cf655762ee5970275691bf0f5",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-tomahawk-left-source-01.png": "5b7aaff37804275cfd3955dcee405ec64b63a196",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-tomahawk-left-source-01.prompt.txt": "218ff55edba4c69287a212c75c6ec31d04462478",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-tomahawk-right-source-02.png": "fbc93d10d4056707de5804202a9fcdaed6f293cd",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-tomahawk-right-source-02.prompt.txt": "1d784105d2bb0c0abf652fccd0a6fe4d214da644",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-windmill-left-source-01.png": "7556b1def30f7788c00529c16f1677d36fb9a08c",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-windmill-left-source-01.prompt.txt": "5c32cdf0620694f2a9299da923d833bca1480b2c",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-windmill-right-source-01.png": "e9ec6c6e36cfbdd75196aa19c17f29d2d4eb5bd0",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-dunk-windmill-right-source-01.prompt.txt": "99e0dea1b19cc2ea470022bc42852b3dc2aba896",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-fall-left-source-01.png": "bf8f8970f97ba7b1450922294d991503dcf30d2e",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-fall-left-source-01.prompt.txt": "e8da771aae4e85e42c5412ce0b65361f5c1c91a7",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-fall-right-source-01.png": "0e081e5209e289dd251f95d0f9289f777cff19f2",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-fall-right-source-01.prompt.txt": "bd2a8f128d35e275fa4d8262435a9e2da7b44ef7",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-gather-left-source-02.png": "f1d13a53e0fd8cb577026febcb7be4b8fc2087e5",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-gather-left-source-02.prompt.txt": "0ab3dc6109456dd5e3e08dc4569c4adaaf96bb60",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-gather-right-source-02.png": "0c1a3d8fd53617db047513e397b76ca78c4a78df",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-gather-right-source-02.prompt.txt": "0ab3dc6109456dd5e3e08dc4569c4adaaf96bb60",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-layup-left-source-02.png": "d56a9eae76b57ea862d51cb22350ead5b4d57e67",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-layup-left-source-02.prompt.txt": "425ef391f12835407294d4faae16650128e6816d",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-layup-right-source-02.png": "8c95f40baac43320bcb6016531b349c831b75379",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-layup-right-source-02.prompt.txt": "425ef391f12835407294d4faae16650128e6816d",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-oop-reverse-release-right-source-01.png": "ef55b81b2ff740caf18120b9c75f5807aed8dbc6",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-oop-reverse-release-right-source-01.prompt.txt": "d2a7bbc42d12184e506f7ea40803bbeef6abdb46",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-pass-left-source-02.png": "10b5e6e8df2725c9de9dc228c7f4171532ced6bf",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-pass-left-source-02.prompt.txt": "ea577b52b16c13066a44abdf68761442e6eafac0",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-pass-right-source-02.png": "19d979fec7be8b9da9c83a5a4f2f802ec1fb2a02",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-pass-right-source-02.prompt.txt": "ea577b52b16c13066a44abdf68761442e6eafac0",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-push-left-source-02.png": "9a68732cf3b93815460c7258bbc59bd3537b8bf6",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-push-left-source-02.prompt.txt": "6e30562dc5bb6965f3f97c6759b50ac65e7e25b9",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-push-right-source-02.png": "2ad64db08d360716b3bb74040bf856f5478b1834",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-push-right-source-02.prompt.txt": "6e30562dc5bb6965f3f97c6759b50ac65e7e25b9",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-rebound-low-left-source-01.png": "b282b907a6d625f70bd945eef4f7ca87b2439455",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-rebound-low-left-source-01.prompt.txt": "64921ddd38bce91ccac6e1e5f602bde57c0ed85f",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-rebound-low-right-source-01.png": "7cacf3af75723fefd3b010fa1499c4244f13ac50",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-rebound-low-right-source-01.prompt.txt": "c923419b9b8f1b248640c8ad0c3dfa8100190f6b",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-reverse-layup-left-repair-02.png": "0a45a881d9e2ad747001f28a1264f0c0f86c6e33",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-reverse-layup-left-repair-02.prompt.txt": "c31e98e8f173c9eded3d8a0bcf788d99fa4932ec",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-reverse-layup-right-repair-02.png": "6393ed63ed433e18e12420b409dca7a2e43f4d7d",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-reverse-layup-right-repair-02.prompt.txt": "c31e98e8f173c9eded3d8a0bcf788d99fa4932ec",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-scythe-load-cut-left-source-02.png": "b9bc0509f20fc39f8fbd1235c1b7b43f3b6c6d99",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-scythe-load-cut-left-source-02.prompt.txt": "07c7b69b5fab07bda7829a640bbbf7a8c6ff2082",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-scythe-load-cut-right-source-01.png": "4fbdd86282231c3681bf5cf984ec6695ba50e7db",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-scythe-load-cut-right-source-01.prompt.txt": "b8541f17f57af84b4c02a49aedec851c9bbc0807",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-shoot-left-source-02.png": "3c4b1341bcd92a61dc348aad261a1714f7de86f0",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-shoot-left-source-02.prompt.txt": "4ccc6433409a0f727bc748da42d686addb573acf",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-shoot-right-source-02.png": "f7329a8fba3203ac0a49842b0eb07faf43dcfac1",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-shoot-right-source-02.prompt.txt": "4ccc6433409a0f727bc748da42d686addb573acf",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-tomahawk-reach-right-source-01.png": "d894ef567c50876b535ace1165e8fbde01740101",
+    "tools/generate-art/studio/gb-design/production/raw/gb-design-tomahawk-reach-right-source-01.prompt.txt": "2722a51720cb79878a82d3b53875aed9b7492e2e",
+    "tools/generate-art/studio/gb-design/production/receipt.json": "e5b4cd7f2ce2c0867aeb6131b7bb7dfa2bd96c93"
+  }
+}
