@@ -14,12 +14,16 @@ export const V36_POLICY_FILES=Object.freeze([
 ]);
 const pins=JSON.parse(readFileSync(new URL('../../'+path,import.meta.url),'utf8'));
 const reviewed=[
+  "public/assets/animation/jragena-pickup-right.webp",
+  "public/assets/animation/jragena-rebound-right.webp",
+  "public/assets/animation/jragena-receive-right.webp",
   "public/assets/animation/krios-alley-oop-power-right.png",
   "public/assets/animation/krios-alley-oop-reverse-right.png",
   "public/assets/animation/krios-dunk-clutch-right.png",
   "public/assets/animation/manifest.json",
   "src/content/animation-assets.js",
-  "src/render/animation-sprites.js"
+  "src/render/animation-sprites.js",
+  "tools/generate-art/studio/jragena/production/receipt.json"
 ];
 const sha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/.test(s);
 const same=(a,b)=>a.length===b.length&&[...a].sort().every((v,i)=>v===[...b].sort()[i]);
