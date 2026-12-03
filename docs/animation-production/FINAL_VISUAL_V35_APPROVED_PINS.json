@@ -1,0 +1,45 @@
+{
+  "base": "1c06d30c1783854e3a09232df2bbcf84cbabbd9e",
+  "blobs": {
+    "public/assets/animation/e-indigo-dunk-scythe-left.webp": {
+      "before": "7cfa8498db2a10cb31f744112d562c1a382595cc",
+      "after": "a05ef023b08b23d4c5a2217c438a23486326cc39",
+      "cumulative": true
+    },
+    "public/assets/animation/jragena-block-right.webp": {
+      "before": "de71f530960009e70893e99b7b6079c6e92adf84",
+      "after": "8b53fd57459b8695b88f74cfbfeb4aa89ac32800",
+      "cumulative": true
+    },
+    "public/assets/animation/jragena-push-right.webp": {
+      "before": "149044eefa78a7cb61e1c2e1471ebbf414aa0f7f",
+      "after": "a1f542fadad646672cae4458d3b7911577a11b39",
+      "cumulative": true
+    },
+    "public/assets/animation/jragena-steal-right.webp": {
+      "before": "33e26755bae73813b360acc0d08f4ea609f0892f",
+      "after": "975fcc75b9499cc5aa84a18bb0aacb87b3c88677",
+      "cumulative": true
+    },
+    "public/assets/animation/manifest.json": {
+      "before": "9e3b0306f0a6b5f85e81c6e946dae8e0bd64268d",
+      "after": "d186254ba508c4da0f0823bdc6102428343fecb4",
+      "cumulative": true
+    },
+    "src/content/animation-assets.js": {
+      "before": "847a8f52e70ba7f9d7d2f3959f5177b9961d6de2",
+      "after": "752cb1af3376d9fcc6a0f6e1590f17ca8cd78b95",
+      "cumulative": true
+    },
+    "src/render/e-indigo-dunk-variants-presentation.mjs": {
+      "before": "f8bd3067c8a72eb2b94365e3c712ac92e3f0ed6d",
+      "after": "4eb4b46c745e00848ad8be77ef28444929df2552",
+      "cumulative": true
+    },
+    "tools/generate-art/studio/jragena/production/receipt.json": {
+      "before": "be86cb035d10deacef04d04f1c71684e22241397",
+      "after": "7e8b9ee3216c2e7174c6add9f704fae417c8f2f4",
+      "cumulative": true
+    }
+  }
+}
