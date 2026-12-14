@@ -142,6 +142,7 @@ const modules={
   './render/myth-dunk-scene.mjs':await wrapModule('render/myth-dunk-scene.mjs'),
   './render/debug-diagnostics.js':await wrapModule('render/debug-diagnostics.js'),
   './render/court-geometry.js':await wrapModule('render/court-geometry.js'),
+  './render/possession.js':await wrapModule('render/possession.js'),
   './ui/box-score.js':await wrapModule('ui/box-score.js'),
   './core/ai.js':await wrapModule('core/ai.js'),
   './core/simulation.js':await wrapModule('core/simulation.js'),

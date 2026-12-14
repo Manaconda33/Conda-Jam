@@ -4,15 +4,64 @@
 .cabinet{zoom:var(--ui-zoom,1);max-height:calc(94vh / var(--ui-zoom,1));overflow-y:auto;overflow-x:hidden}#settings-dialog,#campaign-dialog,.team-dialog{zoom:var(--ui-zoom,1)}
 #settings-dialog{max-height:90vh;overflow-y:auto}
 .key-settings,.pad-settings{margin:13px 0 0;border-top:1px solid #4a3a51;padding-top:10px}.key-settings summary,.pad-settings summary{cursor:pointer;color:#8be6e5;font-weight:800;letter-spacing:.08em}.key-bindings,.gamepad-bindings{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}.key-bindings button{padding:7px 5px;background:#15101d;border:1px solid #5b4a64;color:#f3e5c8;font-size:12px;text-align:left}.key-bindings button:hover,.key-bindings button:focus-visible{outline:none;border-color:#f3d16f}.key-settings .setting-note,.pad-settings .setting-note{font-size:12px}.gamepad-option{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;text-align:left;font-size:12px;font-weight:800}.gamepad-option select{max-width:180px;padding:6px;background:#100d18;color:#fff2d2;border:1px solid #765b78}.pad-reset{padding:6px 9px;background:#15101d;border:1px solid #5b4a64;color:#d8c6df;font-size:10px;font-weight:800;letter-spacing:.08em}
-.touch-controls{display:none;touch-action:none;user-select:none}.touch-controls button{min-width:52px;min-height:48px;background:#271c30;border:2px solid #9e7e5a;border-radius:9px;color:#fff1cc;font-weight:900;font-size:15px;box-shadow:0 3px 0 #09070c}.touch-controls button:active,.touch-controls button.is-held{transform:translateY(2px);box-shadow:0 1px 0 #09070c;background:#764039}.touch-pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,48px);gap:5px}.touch-pad button:first-child{grid-column:2}.touch-pad button:nth-child(2){grid-column:1;grid-row:2}.touch-pad button:nth-child(3){grid-column:2;grid-row:2}.touch-pad button:nth-child(4){grid-column:3;grid-row:2}.touch-actions{display:flex;gap:7px}.touch-actions button{min-width:61px;font-size:11px}@media(max-width:600px){.touch-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px}.game-footer{padding-top:5px}.game-footer span{font-size:0}.game-footer span:after{content:'TOUCH CONTROLS ACTIVE';font-size:9px}.game-footer button{min-height:42px;padding:8px}.arcade-frame{padding:7px}}
-@media(max-width:420px){.touch-controls{gap:4px}.touch-pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:4px}.touch-controls .touch-pad button{min-width:44px;min-height:40px}.touch-controls .touch-actions{gap:4px}.touch-controls .touch-actions button{min-width:46px;min-height:40px;padding:3px;font-size:9px}}
+.touch-controls{display:none;touch-action:none;user-select:none}
+.touch-pad{display:grid}
+.touch-pad button:first-child{grid-column:2}
+.touch-pad button:nth-child(2){grid-column:1;grid-row:2}
+.touch-pad button:nth-child(3){grid-column:2;grid-row:2}
+.touch-pad button:nth-child(4){grid-column:3;grid-row:2}
+
 .standings-list{list-style:none;padding:0;color:#d6c4dc;line-height:1.65;max-height:58vh;overflow:auto;font:12px/1.65 ui-monospace,monospace}.standings-list li{white-space:pre;border-bottom:1px solid #4a3a51;padding:3px 0}#standings-dialog{max-width:620px}
 .team-choice{min-height:112px}.team-choice canvas{width:50px;height:38px;image-rendering:pixelated}.team-choice i{font-size:9px;font-style:normal;color:#e7c67b}.team-choice .roster-summary{white-space:pre-line;font-size:8px;line-height:1.2;color:#b7a9bd}@media(max-width:600px){.team-choice{min-height:108px}.team-choice canvas{width:44px;height:34px}.team-choice .roster-summary{font-size:7px}}
 .practice-reset{display:none}.touch-controls.practice-mode .practice-reset{display:block}
-.touch-controls.practice-mode .touch-actions{max-width:104px;flex-wrap:wrap;justify-content:flex-end}
+
 .touch-stick{display:none;width:clamp(82px,22vw,112px);aspect-ratio:1;border-radius:50%;border:2px solid #bfa171;background:radial-gradient(circle at 50% 50%,#493551,#17111fcf);box-shadow:inset 0 0 0 5px #100c1788,0 2px 5px #0008;touch-action:none;position:relative;align-items:center;justify-content:center}.touch-stick span{display:block;width:38%;height:38%;border-radius:50%;background:linear-gradient(#ffe8ae,#c58142);border:2px solid #fff0ca;box-shadow:0 2px 4px #0009;pointer-events:none}.touch-controls[data-move-mode="joystick"] .touch-pad{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.touch-controls[data-move-mode="joystick"] .touch-pad:focus-within{position:relative;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal}.touch-controls[data-move-mode="joystick"] .touch-stick{display:flex}
-@media(max-width:600px){#app{height:100dvh;min-height:0;padding:4px}.screen#game-screen{width:100%;height:100dvh;max-width:none}.arcade-frame{width:min(100%,540px);height:calc(100dvh - 8px);padding:5px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:2px}.arcade-frame canvas{width:100%;height:100%;min-height:0;aspect-ratio:4/3;object-fit:contain;object-position:center center}.touch-controls{gap:6px;padding:4px 2px}.touch-controls button{min-width:45px;min-height:42px}.touch-pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:3px}.touch-controls .touch-actions{gap:4px}.touch-actions button{min-width:52px;min-height:40px;font-size:10px}.game-footer{padding:2px 2px 0;font-size:9px}.game-footer button{min-height:32px;padding:5px 8px}}
-@media(max-width:420px){.touch-controls{gap:4px}.touch-pad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,34px);gap:2px}.touch-controls button{min-width:36px;min-height:36px}.touch-controls .touch-actions{gap:3px}.touch-actions button{min-width:42px;min-height:36px;padding:3px;font-size:9px}.touch-stick{width:78px}}
+@media(min-width:601px){
+  .screen#game-screen{height:calc(100dvh - 32px)}
+  .arcade-frame{width:min(100%,960px,calc((100dvh - 98px)*4/3 + 26px))}
+  .game-footer{gap:12px;font-size:clamp(10px,1.5vh,12px)}
+  .game-footer button{white-space:nowrap}
+}
+@media(max-width:600px){
+  #app{height:100dvh;min-height:0;padding:4px}
+  .screen#game-screen{width:100%;height:calc(100dvh - 8px);max-width:none}
+  .arcade-frame{width:min(100%,540px);max-height:100%;padding:5px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:2px}
+  .arcade-frame canvas{width:100%;height:100%;min-height:0;aspect-ratio:4/3;object-fit:contain}
+  .touch-controls{
+    --key:clamp(44px,12.5vw,58px);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:clamp(10px,2.5vh,24px) 3px;gap:4px;
+    background:linear-gradient(#221831,#181224);
+    border-top:2px solid #564060;border-bottom:1px solid #3b2d47;
+  }
+  .touch-controls button{
+    padding:0;min-height:var(--key);min-width:var(--key);border-radius:14px;
+    border:2px solid #776684;color:#fff5db;background:#332943;
+    font-size:clamp(11px,3vw,15px);font-weight:900;
+    box-shadow:inset 0 -4px 0 #0003,0 4px 0 #0b0815;
+    touch-action:none;-webkit-tap-highlight-color:transparent;
+  }
+  .touch-pad{grid-template-columns:repeat(3,var(--key));grid-auto-rows:var(--key);gap:5px}
+  .touch-pad button{color:#85fff3;font-size:0}
+  .touch-pad button::before{content:'';display:inline-block;width:15px;height:15px;background:currentColor;clip-path:polygon(50% 0,100% 90%,0 90%)}
+  .touch-pad [data-touch=left]::before{transform:rotate(-90deg)}
+  .touch-pad [data-touch=down]::before{transform:rotate(180deg)}
+  .touch-pad [data-touch=right]::before{transform:rotate(90deg)}
+  .touch-actions{display:grid;gap:7px;grid-template-columns:repeat(2,calc(var(--key)*1.38))}
+  .touch-actions button{border-radius:32px}
+  .touch-actions [data-touch=shoot]{grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:1;border-radius:50%;color:#251227;background:#ffb250;border-color:#ffe295}
+  .practice-mode [data-touch=shoot]{grid-row:1;aspect-ratio:auto;border-radius:32px}
+  .touch-actions [data-touch=pass]{background:#543a74;border-color:#aa89db}
+  .touch-actions [data-touch=turbo]{color:#081923;background:#53dece;border-color:#a6fff4}
+  .touch-controls button:is(:active,.is-held){background:#fff6c8;color:#171022;transform:translateY(3px);box-shadow:0 1px 0 #08050e}
+  .touch-stick{width:calc(2*var(--key) + 5px);margin-left:calc(var(--key)*.4)}
+  .game-footer{padding:0 3px;font-size:10px;letter-spacing:.04em}
+  .game-footer span{font-size:0}
+  .game-footer span::after{content:'TURBO + PASS  ·  ALLEY-OOP';font-size:10px;color:#d5c9dc}
+  .touch-controls[data-role=defense]+.game-footer span::after{content:'TURBO + STEAL  ·  CHECK'}
+  .game-footer button{min-height:40px;padding:6px}
+}
+
 .danger-button{margin-top:10px;background:#57262f;border-color:#c86b58;color:#ffd7c4}
 .danger-button:hover{background:#74313a}
 .quit-actions{display:grid;gap:10px}
