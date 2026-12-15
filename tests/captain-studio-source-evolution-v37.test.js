@@ -1,0 +1,165 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {
+  V37_MODULE, V37_POLICY_FILES, V37_REVIEW_BASE as origin,
+  assertPullRequestEvolutionScope as scope, parseGitChanges, validateRelease,
+  assertCurrentPinnedSource
+} from '../tools/captain-studio/source-evolution-contract-v37.mjs';
+
+const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+const pins=JSON.parse(read('docs/animation-production/POSSESSION_V37_APPROVED_PINS.json'));
+const main='a'.repeat(40), policyHead='b'.repeat(40), other='c'.repeat(40);
+const old={
+  '.github/workflows/captain-studio-baseline-verify.yml':'710ebe23a7e9baa3b9870a7b078f7180153667b7',
+  'tools/captain-studio/verify-baseline.mjs':'b76d96a474d9032a4da4d9d464a638679fabc10c'
+};
+function row(path,before,after){
+  return {path,before,after,oldMode:before?'100644':'000000',mode:'100644',status:before?'M':'A'};
+}
+const policy=V37_POLICY_FILES.map(path=>{
+  const bytes=read(path);
+  const id=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  return row(path,old[path]??null,id);
+});
+const game=Object.entries(pins.blobs).map(([path,p])=>row(path,p.before,p.after));
+const copy=rows=>rows.map(entry=>({...entry}));
+
+// Model both the original PR and the independent GitHub merge result.
+// Mutating one of the arrays must never silently change the others.
+function fixture(install=false){
+  const source=copy(game), delta=copy(install?policy:game), installed=copy(policy);
+  const cumulative=copy(install?policy:[...policy,...game]);
+  const parents={HEAD:install?[origin,policyHead]:[main,pins.head],[main]:[origin],[pins.head]:[origin]};
+  const trees={[origin]:pins.baseTree,[pins.head]:pins.headTree,[policyHead]:other,HEAD:other,[main]:other};
+  const repo={
+    tree:ref=>trees[ref],
+    parents:ref=>parents[ref],
+    ancestor:()=>true,
+    changes(from,to){
+      if(from===origin&&to===main)return installed;
+      if(from===origin&&to===pins.head)return source;
+      if(from===origin&&to==='HEAD')return install?delta:cumulative;
+      if(from===main&&to==='HEAD')return delta;
+      throw Error('unexpected Git comparison');
+    }
+  };
+  const run=()=>install?scope(origin,policyHead,98,repo):scope(main,pins.head,'97',repo);
+  return {source,delta,installed,cumulative,parents,trees,repo,run};
+}
+const rejects=fn=>assert.throws(fn,/v37 possession review/);
+
+test('v37 accepts only the separate policy and the exact reviewed release',()=>{
+  assert.equal(pins.base,origin);
+  assert.equal(pins.head,'176bc52db6e6797d06ec2ea28a190b987800f8fc');
+  assert.equal(policy.length,6);
+  assert.equal(game.length,5);
+  const install=fixture(true), release=fixture();
+  assert.equal(install.run().verifierMigration,true);
+  assert.equal(validateRelease(install.repo),false);
+  assert.equal(release.run().possession,true);
+  assert.equal(validateRelease(release.repo),true);
+  release.parents[main].push(policyHead);
+  assert.equal(release.run().possession,true);
+  release.trees[policyHead]='d'.repeat(40);
+  rejects(release.run);
+});
+
+test('v37 rejects wrong PR identity, parent order, history, trees and stale checkouts',()=>{
+  const {repo}=fixture();
+  rejects(()=>scope(main,pins.head,96,repo));
+  rejects(()=>scope(main,pins.head,undefined,repo));
+  rejects(()=>scope(origin,policyHead,97,fixture(true).repo));
+  rejects(()=>scope(main,other,97,repo));
+  rejects(()=>scope(other,pins.head,97,repo));
+  for(const change of [
+    f=>{f.parents.HEAD.reverse()},
+    f=>{f.parents.HEAD.pop()},
+    f=>{f.parents[main]=[other]},
+    f=>{f.parents[pins.head].push(other)},
+    f=>{f.trees[origin]=other},
+    f=>{f.trees[pins.head]=other},
+    f=>{f.repo.ancestor=()=>false}
+  ]){
+    const f=fixture();
+    change(f);
+    rejects(f.run);
+  }
+  const wrongHead=fixture();
+  wrongHead.parents.HEAD[1]=other;
+  rejects(()=>scope(main,other,97,wrongHead.repo));
+  const stale=fixture(true);
+  stale.trees.HEAD=main;
+  rejects(stale.run);
+});
+
+test('v37 validates every prior and replacement object on the source and merged trees',()=>{
+  for(const set of ['delta','source','installed','cumulative']){
+    const rows=fixture()[set];
+    for(const [i,entry] of rows.entries()){
+      for(const change of [
+        list=>{list[i].before=other},list=>{list[i].after=other},
+        list=>{list[i].oldMode='120000'},list=>{list[i].mode='100755'},
+        list=>{list[i].status='D'},list=>{list.splice(i,1)},
+        list=>{list.push(entry)}
+      ]){
+        const f=fixture();
+        change(f[set]);
+        rejects(set==='cumulative'?()=>validateRelease(f.repo):f.run);
+      }
+    }
+  }
+});
+
+test('v37 cannot mix installation and gameplay or amend approved policy files',()=>{
+  for(const [i] of policy.entries()){
+    const f=fixture(true);
+    f.delta[i].after=other;
+    rejects(f.run);
+    f.delta.splice(i,1);
+    rejects(f.run);
+  }
+  const f=fixture(true);
+  f.delta.push(...game);
+  rejects(f.run);
+  const early=fixture(true);
+  early.delta.splice(0,policy.length,...game);
+  rejects(early.run);
+});
+
+test('v37 excludes art, animation timing, saves, roster, simulation and unrelated changes',()=>{
+  for(const path of [
+    'public/assets/animation/manifest.json','public/assets/animation/krios-dunk-clutch-right.png',
+    'src/content/animation-ball-tracks.js','src/render/animation-sprites.js','src/core/animation.js',
+    'src/core/simulation.js','src/core/save.js',
+    'src/core/preferences.js','src/content/teams.js','README.md','__proto__',V37_MODULE,
+    '.github/workflows/captain-studio-baseline-verify.yml'
+  ]){
+    const extra=row(path,other,main);
+    for(const install of [false,true]){
+      const f=fixture(install);
+      f.delta.push(extra);
+      rejects(f.run);
+    }
+    const manual=fixture();
+    manual.cumulative.push(extra);
+    rejects(()=>validateRelease(manual.repo));
+  }
+  for(const {path,before,after} of game){
+    if(before===null){
+      assertCurrentPinnedSource(path,null,after,{possession:true});
+      rejects(()=>assertCurrentPinnedSource(path,other,after,{possession:true}));
+    }
+    rejects(()=>assertCurrentPinnedSource(path,before,other,{possession:true}));
+  }
+});
+
+test('v37 parses full raw Git records, with explicit absence and NUL-safe paths',()=>{
+  const zero='0'.repeat(40);
+  const raw=':000000 100644 '+zero+' '+other+' A\0a\nb\0:100644 100644 '+other+' '+main+' M\0c\0';
+  assert.deepEqual(parseGitChanges(raw),[row('a\nb',null,other),row('c',other,main)]);
+  for(const malformed of [raw.slice(0,-1),raw.replace(other,'1234'),raw+'extra\0',raw.replace(' M',' R100')]){
+    rejects(()=>parseGitChanges(malformed));
+  }
+});
