@@ -10,6 +10,8 @@ import {
 
 export const V37_MODULE='tools/captain-studio/source-evolution-contract-v37.mjs';
 export const V37_REVIEW_BASE='798be139e528e20ef80c995c4b6cbf7384bda6b5';
+export const V37_GATE='.github/workflows/possession-source-review.yml';
+const policyDraft='f3d8f9aab240143a3e9166fc8999c135b2ee78a0';
 const manifest='docs/animation-production/POSSESSION_V37_APPROVED_PINS.json';
 const shared=['.github/workflows/captain-studio-baseline-verify.yml','tools/captain-studio/verify-baseline.mjs'];
 export const V37_SHARED_FILES=Object.freeze(shared);
@@ -17,17 +19,17 @@ const fail=(ok,why)=>{if(!ok)throw Error('v37 possession review: '+why)};
 const sha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/.test(s);
 const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 
-// The module itself is reviewed on the policy-only PR. Once installed its
-// identity comes from the trusted base. A release PR cannot edit this set.
+// The independently reviewed #98 head supplies the two verifier objects.
+// The base-owned workflow checks the entire policy payload except itself.
+// The reviewer records the final head and tree outside that payload.
 const policy={
-  [V37_MODULE]:{before:null,after:blob(readFileSync(new URL(import.meta.url)))},
   "docs/animation-production/POSSESSION_V37_APPROVED_PINS.json":{"before":null,"after":"eb687d38419d89d41fb160ee091195862fa3feac"},
-  "docs/animation-production/CAPTAIN_STUDIO_SOURCE_EVOLUTION_V37.md":{"before":null,"after":"819dfcf9d550620e62795ff70362444f0d8c7d57"},
-  "tests/captain-studio-source-evolution-v37.test.js":{"before":null,"after":"cafd240a93578064aebe5d336848b406d6d0a788"},
+  "docs/animation-production/CAPTAIN_STUDIO_SOURCE_EVOLUTION_V37.md":{"before":null,"after":"652b85afd154e0f3305cec23cf2439d818b80402"},
+  "tests/captain-studio-source-evolution-v37.test.js":{"before":null,"after":"fac8b641d4e0df09721b650e3db5cbc31f989854"},
   ".github/workflows/captain-studio-baseline-verify.yml":{"before":"710ebe23a7e9baa3b9870a7b078f7180153667b7","after":"ef66d42755af1b7b795b2719c5a57feee8138e4d"},
   "tools/captain-studio/verify-baseline.mjs":{"before":"b76d96a474d9032a4da4d9d464a638679fabc10c","after":"d3d14454ba84c277258bc53aa87f17f758981d75"},
 };
-export const V37_POLICY_FILES=Object.freeze(Object.keys(policy));
+export const V37_POLICY_FILES=Object.freeze([...Object.keys(policy),V37_MODULE,V37_GATE]);
 const bytes=readFileSync(new URL('../../'+manifest,import.meta.url));
 fail(blob(bytes)===policy[manifest].after,'pin manifest changed');
 const pins=JSON.parse(bytes);
@@ -68,10 +70,11 @@ export function parseGitChanges(raw){
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024});
 const repository={
+  blob:(ref,path)=>git('rev-parse','--verify',ref+':'+path).trim(),
   tree:ref=>git('rev-parse','--verify',ref+'^{tree}').trim(),
   parents:ref=>git('rev-list','--parents','-1',ref).trim().split(' ').slice(1),
   ancestor:(base,ref)=>{git('merge-base','--is-ancestor',base,ref);return true},
-  changes:(from,to)=>parseGitChanges(git('diff','--raw','--no-abbrev','--no-renames',
+  changes:(from,to)=>parseGitChanges(git('diff','--raw','--no-abbrev','--no-renames','--no-ext-diff','--no-textconv',
     '--ignore-submodules=none','-z',from,to,'--'))
 };
 
@@ -79,43 +82,61 @@ function checkOrigin(repo){
   fail(repo.tree(pins.base)===pins.baseTree&&repo.ancestor(pins.base,'HEAD'),'reviewed release is not an ancestor');
 }
 
-function checkInstallation(repo,base){
-  // Accept a squash commit or a normal merge of the reviewed policy directly
-  // onto the approved base. Content must match in both cases.
+function checkInstallation(repo,base,expectedHead){
   const parents=repo.parents(base);
-  fail(parents[0]===pins.base&&(parents.length===1||parents.length===2&&
-    repo.ancestor(pins.base,parents[1])&&repo.tree(base)===repo.tree(parents[1])),'unexpected policy ancestry');
-  exactChanges(repo.changes(pins.base,base),policy);
+  const head=parents?.[1];
+  fail(parents?.length===2&&parents[0]===pins.base&&sha(head)&&
+    (!expectedHead||head===expectedHead),'unexpected policy merge parents');
+  const previous=repo.parents(head);
+  fail(previous?.length===1&&previous[0]===policyDraft&&
+    repo.tree(base)===repo.tree(head),'wrong #98 history or merge tree');
+  const installed={...policy};
+  for(const path of [V37_MODULE,V37_GATE]){
+    const after=repo.blob(head,path);
+    fail(sha(after),'missing reviewed verifier '+path);
+    installed[path]={before:null,after};
+  }
+  exactChanges(repo.changes(pins.base,base),installed);
+  return installed;
+}
+
+function checkGame(repo,base){
+  const parents=repo.parents('HEAD');
+  fail(parents?.length===2&&parents[0]===base&&parents[1]===pins.head,
+    'wrong #97 merge parents');
+  const installed=checkInstallation(repo,base);
+  const source=repo.parents(pins.head);
+  fail(source?.length===1&&source[0]===pins.base&&repo.tree(pins.head)===pins.headTree,
+    'candidate ancestry or tree changed');
+  exactChanges(repo.changes(pins.base,pins.head),game);
+  exactChanges(repo.changes(base,'HEAD'),game);
+  return installed;
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
-  fail(sha(base)&&sha(head)&&/^[1-9]\d*$/.test(String(number)),'missing trusted PR identity');
+  fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
-  const parents=repo.parents('HEAD');
-  fail(parents.length===2&&parents[0]===base&&parents[1]===head,'checkout differs from PR merge parents');
   if(base===pins.base){
-    fail(Number(number)!==pins.pr&&repo.ancestor(base,head)&&repo.tree(head)===repo.tree('HEAD'),'wrong policy base or merge tree');
-    exactChanges(repo.changes(base,'HEAD'),policy);
+    fail(String(number)==='98','only policy PR #98 is eligible');
+    checkInstallation(repo,'HEAD',head);
     return {policyVersion:37,verifierMigration:true,possession:false};
   }
   fail(String(number)===String(pins.pr)&&head===pins.head,'only the reviewed PR head is eligible');
-  checkInstallation(repo,base);
-  const sourceParents=repo.parents(head);
-  fail(sourceParents.length===1&&sourceParents[0]===pins.base&&repo.tree(head)===pins.headTree,'candidate ancestry or tree changed');
-  exactChanges(repo.changes(pins.base,head),game);
-  exactChanges(repo.changes(base,'HEAD'),game);
+  checkGame(repo,base);
   return {policyVersion:37,verifierMigration:false,possession:true};
 }
 
-// The old chain is evaluated on its exact last approved tree. The complete
-// delta from that tree to HEAD is checked separately, including manual audits.
+// A manual audit requires the same normal merges as the PR check.
 export function validateRelease(repo=repository){
   checkOrigin(repo);
-  const changes=repo.changes(pins.base,'HEAD');
-  const applied=changes.some(row=>Object.hasOwn(game,row.path));
-  exactChanges(changes,applied?{...policy,...game}:policy);
-  if(applied)checkInstallation(repo,repo.parents('HEAD')[0]);
-  return applied;
+  const base=repo.parents('HEAD')[0];
+  if(base===pins.base){
+    checkInstallation(repo,'HEAD');
+    return false;
+  }
+  const installed=checkGame(repo,base);
+  exactChanges(repo.changes(pins.base,'HEAD'),{...installed,...game});
+  return true;
 }
 
 export function assertVersionedSourceEvolution(snapshot,repo=repository){

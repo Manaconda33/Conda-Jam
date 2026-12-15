@@ -3,7 +3,7 @@ import test from 'node:test';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {
-  V37_MODULE, V37_POLICY_FILES, V37_REVIEW_BASE as origin,
+  V37_MODULE, V37_GATE, V37_POLICY_FILES, V37_REVIEW_BASE as origin,
   assertPullRequestEvolutionScope as scope, parseGitChanges, validateRelease,
   assertCurrentPinnedSource
 } from '../tools/captain-studio/source-evolution-contract-v37.mjs';
@@ -11,6 +11,7 @@ import {
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const pins=JSON.parse(read('docs/animation-production/POSSESSION_V37_APPROVED_PINS.json'));
 const main='a'.repeat(40), policyHead='b'.repeat(40), other='c'.repeat(40);
+const draft='f3d8f9aab240143a3e9166fc8999c135b2ee78a0';
 const old={
   '.github/workflows/captain-studio-baseline-verify.yml':'710ebe23a7e9baa3b9870a7b078f7180153667b7',
   'tools/captain-studio/verify-baseline.mjs':'b76d96a474d9032a4da4d9d464a638679fabc10c'
@@ -31,10 +32,11 @@ const copy=rows=>rows.map(entry=>({...entry}));
 function fixture(install=false){
   const source=copy(game), delta=copy(install?policy:game), installed=copy(policy);
   const cumulative=copy(install?policy:[...policy,...game]);
-  const parents={HEAD:install?[origin,policyHead]:[main,pins.head],[main]:[origin],[pins.head]:[origin]};
+  const parents={HEAD:install?[origin,policyHead]:[main,pins.head],[main]:[origin,policyHead],[policyHead]:[draft],[pins.head]:[origin]};
   const trees={[origin]:pins.baseTree,[pins.head]:pins.headTree,[policyHead]:other,HEAD:other,[main]:other};
   const repo={
     tree:ref=>trees[ref],
+    blob:(ref,path)=>ref===policyHead?policy.find(p=>p.path===path)?.after:null,
     parents:ref=>parents[ref],
     ancestor:()=>true,
     changes(from,to){
@@ -53,15 +55,13 @@ const rejects=fn=>assert.throws(fn,/v37 possession review/);
 test('v37 accepts only the separate policy and the exact reviewed release',()=>{
   assert.equal(pins.base,origin);
   assert.equal(pins.head,'176bc52db6e6797d06ec2ea28a190b987800f8fc');
-  assert.equal(policy.length,6);
+  assert.equal(policy.length,7);
   assert.equal(game.length,5);
   const install=fixture(true), release=fixture();
   assert.equal(install.run().verifierMigration,true);
   assert.equal(validateRelease(install.repo),false);
   assert.equal(release.run().possession,true);
   assert.equal(validateRelease(release.repo),true);
-  release.parents[main].push(policyHead);
-  assert.equal(release.run().possession,true);
   release.trees[policyHead]='d'.repeat(40);
   rejects(release.run);
 });
@@ -77,6 +77,12 @@ test('v37 rejects wrong PR identity, parent order, history, trees and stale chec
     f=>{f.parents.HEAD.reverse()},
     f=>{f.parents.HEAD.pop()},
     f=>{f.parents[main]=[other]},
+    f=>{f.parents[main]=[origin]},
+    f=>{f.parents[main].reverse()},
+    f=>{f.parents[policyHead]=[origin]},
+    f=>{f.parents[policyHead].push(other)},
+    f=>{f.parents.HEAD=[main,other]},
+    f=>{f.parents.HEAD.push(other)},
     f=>{f.parents[pins.head].push(other)},
     f=>{f.trees[origin]=other},
     f=>{f.trees[pins.head]=other},
@@ -85,6 +91,7 @@ test('v37 rejects wrong PR identity, parent order, history, trees and stale chec
     const f=fixture();
     change(f);
     rejects(f.run);
+    rejects(()=>validateRelease(f.repo));
   }
   const wrongHead=fixture();
   wrongHead.parents.HEAD[1]=other;
@@ -92,6 +99,25 @@ test('v37 rejects wrong PR identity, parent order, history, trees and stale chec
   const stale=fixture(true);
   stale.trees.HEAD=main;
   rejects(stale.run);
+});
+
+test('v37 binds the installation to #98 and rejects divergent or squashed histories',()=>{
+  for(const number of [97,99,undefined,'098']){
+    rejects(()=>scope(origin,policyHead,number,fixture(true).repo));
+  }
+  for(const parents of [[origin],[draft,other],[],[other]]){
+    const f=fixture(true);
+    f.parents[policyHead]=parents;
+    rejects(f.run);
+    rejects(()=>validateRelease(f.repo));
+  }
+  for(const path of [V37_MODULE,V37_GATE]){
+    const f=fixture();
+    const original=f.repo.blob;
+    f.repo.blob=(ref,p)=>p===path?other:original(ref,p);
+    rejects(f.run);
+    rejects(()=>validateRelease(f.repo));
+  }
 });
 
 test('v37 validates every prior and replacement object on the source and merged trees',()=>{
@@ -133,7 +159,7 @@ test('v37 excludes art, animation timing, saves, roster, simulation and unrelate
     'public/assets/animation/manifest.json','public/assets/animation/krios-dunk-clutch-right.png',
     'src/content/animation-ball-tracks.js','src/render/animation-sprites.js','src/core/animation.js',
     'src/core/simulation.js','src/core/save.js',
-    'src/core/preferences.js','src/content/teams.js','README.md','__proto__',V37_MODULE,
+    'src/core/preferences.js','src/content/teams.js','README.md','__proto__',V37_MODULE,V37_GATE,
     '.github/workflows/captain-studio-baseline-verify.yml'
   ]){
     const extra=row(path,other,main);
