@@ -11,6 +11,9 @@ import {
 export const V37_MODULE='tools/captain-studio/source-evolution-contract-v37.mjs';
 export const V37_REVIEW_BASE='798be139e528e20ef80c995c4b6cbf7384bda6b5';
 export const V37_GATE='.github/workflows/possession-source-review.yml';
+const installed98='14b5ed4bdfa3ccc3322fb2bf09549679c4a79db6';
+const reviewed98='3d0bca5b6187e78bfb40305982c12b0cf32567a8';
+const tree98='1183ba90d04fd9603f000f8cf678322ccd1be278';
 const policyDraft='f3d8f9aab240143a3e9166fc8999c135b2ee78a0';
 const manifest='docs/animation-production/POSSESSION_V37_APPROVED_PINS.json';
 const shared=['.github/workflows/captain-studio-baseline-verify.yml','tools/captain-studio/verify-baseline.mjs'];
@@ -19,13 +22,13 @@ const fail=(ok,why)=>{if(!ok)throw Error('v37 possession review: '+why)};
 const sha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/.test(s);
 const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 
-// The independently reviewed #98 head supplies the two verifier objects.
+// The independently reviewed correction head supplies the two verifier objects.
 // The base-owned workflow checks the entire policy payload except itself.
 // The reviewer records the final head and tree outside that payload.
 const policy={
   "docs/animation-production/POSSESSION_V37_APPROVED_PINS.json":{"before":null,"after":"eb687d38419d89d41fb160ee091195862fa3feac"},
-  "docs/animation-production/CAPTAIN_STUDIO_SOURCE_EVOLUTION_V37.md":{"before":null,"after":"652b85afd154e0f3305cec23cf2439d818b80402"},
-  "tests/captain-studio-source-evolution-v37.test.js":{"before":null,"after":"fac8b641d4e0df09721b650e3db5cbc31f989854"},
+  "docs/animation-production/CAPTAIN_STUDIO_SOURCE_EVOLUTION_V37.md":{"before":null,"after":"87d9c010b8c5df2749d56bcabc85393690536e3e"},
+  "tests/captain-studio-source-evolution-v37.test.js":{"before":null,"after":"d80c5b89d31cf72597458044cc07b4dc89aebb81"},
   ".github/workflows/captain-studio-baseline-verify.yml":{"before":"710ebe23a7e9baa3b9870a7b078f7180153667b7","after":"ef66d42755af1b7b795b2719c5a57feee8138e4d"},
   "tools/captain-studio/verify-baseline.mjs":{"before":"b76d96a474d9032a4da4d9d464a638679fabc10c","after":"d3d14454ba84c277258bc53aa87f17f758981d75"},
 };
@@ -82,20 +85,34 @@ function checkOrigin(repo){
   fail(repo.tree(pins.base)===pins.baseTree&&repo.ancestor(pins.base,'HEAD'),'reviewed release is not an ancestor');
 }
 
+const before99={
+  [V37_MODULE]:'e0e2c6876396a69a158ca87a7c873c9471318735',
+  [V37_GATE]:'56548ac3272856c54e07bcb255fc5d7b34e034b0',
+  'tests/captain-studio-source-evolution-v37.test.js':'fac8b641d4e0df09721b650e3db5cbc31f989854',
+  'docs/animation-production/CAPTAIN_STUDIO_SOURCE_EVOLUTION_V37.md':'652b85afd154e0f3305cec23cf2439d818b80402'
+};
+
 function checkInstallation(repo,base,expectedHead){
+  const original=repo.parents(installed98),review=repo.parents(reviewed98);
+  fail(original?.length===2&&original[0]===pins.base&&original[1]===reviewed98&&
+    review?.length===1&&review[0]===policyDraft&&repo.tree(installed98)===tree98&&
+    repo.tree(reviewed98)===tree98,'wrong #98 history or merge tree');
   const parents=repo.parents(base);
   const head=parents?.[1];
-  fail(parents?.length===2&&parents[0]===pins.base&&sha(head)&&
+  fail(parents?.length===2&&parents[0]===installed98&&sha(head)&&
     (!expectedHead||head===expectedHead),'unexpected policy merge parents');
   const previous=repo.parents(head);
-  fail(previous?.length===1&&previous[0]===policyDraft&&
-    repo.tree(base)===repo.tree(head),'wrong #98 history or merge tree');
+  fail(previous?.length===1&&previous[0]===installed98&&
+    repo.tree(base)===repo.tree(head),'wrong #99 history or merge tree');
   const installed={...policy};
   for(const path of [V37_MODULE,V37_GATE]){
     const after=repo.blob(head,path);
     fail(sha(after),'missing reviewed verifier '+path);
     installed[path]={before:null,after};
   }
+  const correction=Object.fromEntries(Object.entries(before99).map(([path,before])=>
+    [path,{before,after:installed[path].after}]));
+  exactChanges(repo.changes(installed98,base),correction);
   exactChanges(repo.changes(pins.base,base),installed);
   return installed;
 }
@@ -116,8 +133,8 @@ function checkGame(repo,base){
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
-  if(base===pins.base){
-    fail(String(number)==='98','only policy PR #98 is eligible');
+  if(base===installed98){
+    fail(String(number)==='99','only correction PR #99 is eligible');
     checkInstallation(repo,'HEAD',head);
     return {policyVersion:37,verifierMigration:true,possession:false};
   }
@@ -130,7 +147,7 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const base=repo.parents('HEAD')[0];
-  if(base===pins.base){
+  if(base===installed98){
     checkInstallation(repo,'HEAD');
     return false;
   }

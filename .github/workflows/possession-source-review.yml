@@ -3,16 +3,26 @@ name: Verify reviewed possession source
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      reviewed_head:
+        description: Independently reviewed correction commit
+        required: true
+        type: string
+      test_merge:
+        description: Current GitHub test merge for PR 97
+        required: true
+        type: string
+      release_tree:
+        description: Independently reconstructed combined tree
+        required: true
+        type: string
 
 permissions:
   pull-requests: read
 
 jobs:
   source:
-    if: github.event.number == 97
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,42 +31,57 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          import json, os, subprocess, tempfile
+          import json, os, re, subprocess, tempfile
 
           repo = 'Manaconda33/Conda-Jam'
           initial = '798be139e528e20ef80c995c4b6cbf7384bda6b5'
           draft = 'f3d8f9aab240143a3e9166fc8999c135b2ee78a0'
+          policy_head = '3d0bca5b6187e78bfb40305982c12b0cf32567a8'
+          installed = '14b5ed4bdfa3ccc3322fb2bf09549679c4a79db6'
           game = '176bc52db6e6797d06ec2ea28a190b987800f8fc'
           gate = '.github/workflows/possession-source-review.yml'
-          # All of #98 except this workflow. Review its final SHA separately.
-          payload = 'eb7faca7e3e65235c8ebd031678f5eb54dac53d6'
+          # The corrected tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = '3bcb795b4824bd94851444fb0cf365d6a19b88b7'
 
           def require(ok, message):
               if not ok:
                   raise SystemExit(message)
 
           def identity(pr, number, database_id, branch):
-              require((pr['number'], pr['id'], pr['base']['ref'], pr['head']['ref']) ==
-                      (number, database_id, 'main', 'codex/conda-jam-possession' + branch)
+              require((pr['number'], pr['base']['ref'], pr['head']['ref']) ==
+                      (number, 'main', 'codex/conda-jam-possession' + branch)
+                      and (database_id is None or pr['id'] == database_id)
                       and all(pr[side]['repo']['id'] == 1426372787 for side in ['head', 'base']),
                       'Unexpected PR or repository')
 
           def pull(number):
               return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/pulls/{number}']))
 
-          require(os.environ['GITHUB_REPOSITORY'] == repo, 'Wrong repository')
-          with open(os.environ['GITHUB_EVENT_PATH']) as event:
-              requested = json.load(event)['pull_request']
-          policy, current = pull(98), pull(97)
-          del os.environ['GH_TOKEN']
           main = os.environ['GITHUB_SHA']
+          require(os.environ['GITHUB_REPOSITORY'] == repo and
+                  os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch' and
+                  os.environ['GITHUB_REF'] == 'refs/heads/main' and
+                  os.environ['GITHUB_WORKFLOW_REF'] == f'{repo}/{gate}@refs/heads/main' and
+                  os.environ['GITHUB_WORKFLOW_SHA'] == main, 'Run the installed workflow on main')
+          with open(os.environ['GITHUB_EVENT_PATH']) as event:
+              inputs = json.load(event)['inputs']
+          reviewed, expected_merge, expected_tree = (
+              inputs[key] for key in ['reviewed_head', 'test_merge', 'release_tree'])
+          require(all(re.fullmatch('[0-9a-f]{40}', value)
+                      for value in [reviewed, expected_merge, expected_tree]), 'Full SHA required')
+          policy, correction, current = pull(98), pull(99), pull(97)
+          del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, '-policy-v37')
-          require(policy['merged'] and policy['merge_commit_sha'] == main and
-                  policy['base']['sha'] == initial, 'Main must be the reviewed #98 merge')
-          for pr in (requested, current):
-              identity(pr, 97, 5832532921, '')
-              require(pr['state'] == 'open' and pr['head']['sha'] == game and
-                      pr['base']['sha'] == main, 'Stale #97 base or head')
+          require(policy['merged'] and policy['merge_commit_sha'] == installed and
+                  policy['head']['sha'] == policy_head and policy['base']['sha'] == initial,
+                  'Unexpected #98 installation')
+          identity(correction, 99, None, '-dispatch')
+          require(correction['merged'] and correction['merge_commit_sha'] == main and
+                  correction['base']['sha'] == installed and correction['head']['sha'] == reviewed,
+                  'Main must be the reviewed #99 merge')
+          identity(current, 97, 5832532921, '')
+          require(current['state'] == 'open' and current['head']['sha'] == game and
+                  current['base']['sha'] == main, 'Stale #97 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -70,15 +95,17 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=5', '--filter=blob:none', 'origin',
+          git('fetch', '--quiet', '--no-tags', '--depth=6', '--filter=blob:none', 'origin',
               'refs/heads/main:refs/check/base', 'refs/pull/97/head:refs/check/head',
               'refs/pull/97/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
-                  merge == current['merge_commit_sha'], 'Refs changed during verification')
-          reviewed = policy['head']['sha']
-          require(parents(main) == [initial, reviewed] and parents(reviewed) == [draft] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #98 ancestry or tree')
+                  merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
+          require(parents(installed) == [initial, policy_head] and parents(policy_head) == [draft] and
+                  rev(installed+'^{tree}') == rev(policy_head+'^{tree}') ==
+                  '1183ba90d04fd9603f000f8cf678322ccd1be278', 'Wrong #98 ancestry or tree')
+          require(parents(main) == [installed, reviewed] and parents(reviewed) == [installed] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #99 ancestry or tree')
           require(parents(merge) == [main, game] and parents(game) == [initial] and
                   rev(game+'^{tree}') == '53e007871668e8937a8bfff29df1e703860729b8',
                   'Wrong #97 ancestry or tree')
@@ -98,6 +125,6 @@ jobs:
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
           result = git('write-tree', '--missing-ok').decode().strip()
-          require(result == rev(merge+'^{tree}'), 'Unexpected merge content')
+          require(result == rev(merge+'^{tree}') == expected_tree, 'Unexpected merge content')
           print(json.dumps(dict(reviewed=reviewed, installed=main, policyTree=rev(main+'^{tree}'),
                                 head=game, testMerge=merge, releaseTree=result), sort_keys=True))
