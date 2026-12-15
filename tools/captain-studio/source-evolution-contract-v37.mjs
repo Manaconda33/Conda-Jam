@@ -117,22 +117,70 @@ function checkInstallation(repo,base,expectedHead){
   return installed;
 }
 
-function checkGame(repo,base){
-  const parents=repo.parents('HEAD');
+function checkGame(repo,base,tip='HEAD',reviewed){
+  const parents=repo.parents(tip);
   fail(parents?.length===2&&parents[0]===base&&parents[1]===pins.head,
     'wrong #97 merge parents');
-  const installed=checkInstallation(repo,base);
+  const installed=checkInstallation(repo,base,reviewed);
   const source=repo.parents(pins.head);
   fail(source?.length===1&&source[0]===pins.base&&repo.tree(pins.head)===pins.headTree,
     'candidate ancestry or tree changed');
   exactChanges(repo.changes(pins.base,pins.head),game);
-  exactChanges(repo.changes(base,'HEAD'),game);
+  exactChanges(repo.changes(base,tip),game);
   return installed;
+}
+
+// #101 installs this verifier on the exact #97 release. Only #100 can follow.
+const release97='b046e5b284374cedbd3860ecbacd924b558371e8';
+const cameraHead='f7728a4c4ea3a7d28b7e0512fd037122a3df6075';
+const cameraFiles={
+  'src/render/camera-tracking.js':{before:'f90a691265881c09c2c41b105b021461195094e5',after:'8f3dd9d91275a0cbf6d84f303a87d8866db36e31'},
+  'tests/camera-tracking.test.js':{before:'d4d4e43357013d3082f84f81494cc210fc0ad039',after:'b039bf171dc4856ceee8f20e91d32610d7ddc1b9'}
+};
+
+function checkCamera(repo,base,expectedHead){
+  const installed=checkGame(repo,'803daabb90f0fd3b803634a71f2c738072cbd55c',release97,
+    '14fd89159c5ed64e7179f62ecbd993ad2c5dd7cd');
+  fail(repo.tree(release97)==='bf4dc985ac17ca86466f100548ef8e6e645face3','wrong #97 release tree');
+  exactChanges(repo.changes(pins.base,release97),{...installed,...game});
+
+  // The independent review and installed dispatch bind the full #101 head.
+  const parents=repo.parents(base),review=parents?.[1];
+  fail(parents?.length===2&&parents[0]===release97&&sha(review)&&
+    (!expectedHead||review===expectedHead),'wrong #101 merge parents');
+  const prior=repo.parents(review);
+  fail(prior?.length===1&&prior[0]===release97&&repo.tree(base)===repo.tree(review),
+    'wrong #101 ancestry or tree');
+  const update={};
+  for(const path of [V37_MODULE,V37_GATE]){
+    const before=installed[path].after,after=repo.blob(review,path);
+    fail(sha(after)&&before!==after,'missing camera verifier '+path);
+    update[path]={before,after};
+  }
+  exactChanges(repo.changes(release97,base),update);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents('HEAD'),source=repo.parents(cameraHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===cameraHead&&
+    source?.length===1&&source[0]===release97&&
+    repo.tree(cameraHead)==='3c2a07a149bab02fcda2ef21e362c6b385cf9f2c','wrong #100 ancestry or tree');
+  exactChanges(repo.changes(release97,cameraHead),cameraFiles);
+  exactChanges(repo.changes(base,'HEAD'),cameraFiles);
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release97){
+    fail(String(number)==='101','only camera policy PR #101 is eligible');
+    checkCamera(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:false};
+  }
+  if(head===cameraHead){
+    fail(String(number)==='100','only camera PR #100 is eligible');
+    checkCamera(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true};
+  }
   if(base===installed98){
     fail(String(number)==='99','only correction PR #99 is eligible');
     checkInstallation(repo,'HEAD',head);
@@ -146,7 +194,11 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 // A manual audit requires the same normal merges as the PR check.
 export function validateRelease(repo=repository){
   checkOrigin(repo);
-  const base=repo.parents('HEAD')[0];
+  const [base,head]=repo.parents('HEAD');
+  if(base===release97||head===cameraHead){
+    checkCamera(repo,base===release97?'HEAD':base);
+    return true;
+  }
   if(base===installed98){
     checkInstallation(repo,'HEAD');
     return false;
@@ -163,11 +215,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const objects=Object.fromEntries(history.map(row=>[row.path,row.after]));
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
-  return {...era,policyVersion:37,possession};
+  return {...era,policyVersion:37,possession,camera:repo.parents('HEAD')[1]===cameraHead};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
-  if(era.possession&&Object.hasOwn(game,path)){
+  if(era.camera&&Object.hasOwn(cameraFiles,path)){
+    fail(head===cameraFiles[path].after,'unreviewed camera object '+path);
+    previousPin(path,original,cameraFiles[path].before,era);
+  }else if(era.possession&&Object.hasOwn(game,path)){
     fail(head===game[path].after,'unreviewed live object '+path);
     if(game[path].before===null)fail(original==null,'unexpected predecessor '+path);
     else previousPin(path,original,game[path].before,era);
