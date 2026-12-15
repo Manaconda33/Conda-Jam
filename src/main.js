@@ -112,7 +112,7 @@ import { animationAssetManifest } from './content/animation-assets.js';
 import { supportingAnimationLibraries } from './content/supporting-animation-libraries.js';
 import { selectProductionSprite, productionBaseSilhouetteHeightRatio, productionSpriteBaselineOffsetY, legacySpritePose, athleteVisualScale, ballDrawDepth } from './render/animation-sprites.js';
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
-import { dunkClearance, fitRise, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
+import { dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
 import { updateCameraX } from './render/camera-tracking.js';
 import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
@@ -424,8 +424,8 @@ function stageCameraBall(ball){
   const focusX=isStageDunkAttack(owner?.animation?.clip)?owner.x:ball.x;
   return {...ball,cameraFocusX:stageCameraFocusX(focusX,basketX,direction),viewDirection:direction};
 }
-function framePossession(deltaSeconds){
-  const ball=match.ball,cameraBall=stagePreview?stageCameraBall(ball):ball;
+function framePossession(deltaSeconds,ball){
+  const cameraBall=stagePreview?stageCameraBall(ball):ball;
   const dunkSequence=stagePreview&&match.players.some(p=>isStageDunkAttack(p.animation?.clip));
   camX=updateCameraX(camX,cameraBall,deltaSeconds*(dunkSequence?1.7:1),cameraZoom);
   updateTouchActions();
@@ -449,7 +449,7 @@ function framePossession(deltaSeconds){
   if(!dunkSequence)ctx.translate(0,stagePan);
 }
 
-function finishPossession(){
+function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
   for(const mark of controlMarks)paintControl(ctx,...mark);
@@ -458,13 +458,14 @@ function finishPossession(){
     const rim=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});
     paintFinish(ctx,rim,beat,reducedFlash);
   }
-  drawBall(match.ball);
+  drawBall(ball);
 }
 
 function render(deltaSeconds=1/60){const w=480,h=360;ctx.clearRect(0,0,w,h);if(stagePreview){const backdrop=ctx.createLinearGradient(0,0,0,h);backdrop.addColorStop(0,'#080e27');backdrop.addColorStop(.55,'#101630');backdrop.addColorStop(1,'#080e27');ctx.fillStyle=backdrop;ctx.fillRect(0,0,w,h)}if(!match){drawArena();drawCourt();drawDiagnostics();return}dunkScene=scopedDunkScene({stage:stagePreview,players:match.players,ball:match.ball},dunkSceneMemory.get(match));
 if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(match);
   ctx.save();
-  framePossession(deltaSeconds);
+  const frameBall=stagePreview?inboundBall(match):match.ball;
+  framePossession(deltaSeconds,frameBall);
   const dunker=stagePreview?match.players.find(p=>isStageDunkAttack(p.animation?.clip)&&p.z>0)??match.players.find(p=>p.id===dunkScene?.cameraId):null;
   if(dunker){
     const focus=project(dunker.x,dunker.y,dunker.z);
@@ -522,7 +523,7 @@ if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(ma
   }
   if(stagePreview)for(const end of courtMarkings(court).ends){const geometry=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,width:w,height:h,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});entities.push({type:'hoop-support-back',end,sort:geometry.rimDepth-.2},{type:'hoop-board',end,sort:geometry.rimDepth-.1},{type:'hoop-rim',end,sort:geometry.rimDepth+.1},{type:'hoop-support-front',end,sort:geometry.supportDepth});}
   entities.sort((a,b)=>a.sort-b.sort);for(const e of entities){if(e.type==='player')drawAthlete(e.p);else if(e.type==='hoop-support-back')drawStageHoop(e.end,'support-back');else if(e.type==='hoop-board')drawStageHoop(e.end,'board');else if(e.type==='hoop-rim')drawStageHoop(e.end,'rim');else if(e.type==='hoop-support-front')drawStageHoop(e.end,'support-front');else drawBall(match.ball)}
-  finishPossession();
+  finishPossession(frameBall);
   ctx.restore();drawHUD();if(match.phase==='break')drawOverlay(`${match.period===3?'HALFTIME':'QUARTER BREAK'}`,`${match.teamNames[0]}  ${match.score[0]}  —  ${match.score[1]}`,'P/O SUB  ·  PASS ON GAMEPAD');if(match.phase==='overtime'&&match.periodBreak>0)drawOverlay('OVERTIME','NEXT PERIOD','SAME TEAMS. BIGGER MOMENT');if(match.pause)drawOverlay('PAUSED','GAME FROZEN','ENTER TO RESUME');if(match.phase==='final')drawFinal();drawDiagnostics();}
 function project(x,y,z=0){if(stagePreview)return projectJamStagePoint({x,y,z,cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection});const zoom=cameraZoom/100,scale=2.2*zoom,px=240+(x-camX)*scale,py=345-(100-y)*scale-z*7*zoom;return [px,py]}
 function stageShadowPosition(p,x,y){
