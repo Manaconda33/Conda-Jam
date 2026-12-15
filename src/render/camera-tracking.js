@@ -24,6 +24,10 @@ export function updateCameraX(cameraX, ball, deltaSeconds, zoom = 100) {
  const elapsed = clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, .1);
  const magnification = clamp(Number.isFinite(zoom) ? zoom / 100 : 1, .5, 2);
  const eased = (target - current) * (1 - Math.exp(-FOLLOW_RATE * elapsed));
- const maxStep = MAX_CAMERA_SPEED * elapsed / magnification;
+ // A long shot can outrun the pan, especially at high zoom. Let the stage
+ // keep pace in world units until contact, with the same ease into the rim.
+ const flightSpeed = hasFocus && ball.mode === 'shot' && !ball.rim && !ball.backboard && Number.isFinite(ball.vx)
+   ? Math.abs(ball.vx) * SIMULATION_TICKS_PER_SECOND : 0;
+ const maxStep = Math.max(MAX_CAMERA_SPEED / magnification, flightSpeed) * elapsed;
  return clamp(current + clamp(eased, -maxStep, maxStep), COURT_MIN_X, COURT_MAX_X);
 }
