@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createMatch,commitScore,stepMatch,court} from '../src/core/simulation.js';
 import {courtMarkings} from '../src/render/court-geometry.js';
 import {JAM_STAGE,projectJamStagePoint,stageHoopGeometry} from '../src/render/jam-stage.js';
-import {dunkClearance,fitRise,flightPhase,manacondaPalm,possessionPan,projectShot,scoreBeat} from '../src/render/possession.js';
+import {dunkClearance,fitRise,flightPhase,inboundBall,manacondaPalm,possessionPan,projectShot,scoreBeat} from '../src/render/possession.js';
 
 test('a long jumper rises and falls within the available space without revealing its result',()=>{
   for(const zoom of [85,100,120]){
@@ -85,4 +85,28 @@ test('maximum zoom leaves room for a raised palm, a high carom and a blocked sho
   assert.equal(fitRise(floorY,12,pan),floorY-12);
   assert.ok(fitRise(175,200,0)>=66);
   assert.ok(fitRise(175,150,0)>fitRise(175,200,0));
+});
+
+test('inbound paint bridges long carry offsets in either direction without moving the live ball',()=>{
+  for(const direction of [-1,1]){
+    const owner=Object.freeze({id:'carrier',x:80,z:0,animation:Object.freeze({clip:'idle-ball'})});
+    const ball=Object.freeze({mode:'carried',ownerId:owner.id,x:80+23*direction,z:1.35});
+    const match={ball,players:[owner],possessionAge:5,lastEvent:'Inbound!'};
+    let offset=1.5;
+    for(let possessionAge=1;possessionAge<10;possessionAge++){
+      const frame=inboundBall({...match,possessionAge});
+      const next=direction*(frame.x-owner.x);
+      assert.ok(next>offset&&next-offset<3.5);
+      assert.ok(frame.z>1.1&&frame.z<ball.z);
+      offset=next;
+    }
+    assert.ok(23-offset<1);
+    for(const change of [{possessionAge:10},{lastEvent:'Tip-off!'},{lastEvent:'Caught!'},
+      {players:[]},{players:[{...owner,animation:{clip:'shoot'}}]}]){
+      assert.equal(inboundBall({...match,...change}),ball);
+    }
+    for(const other of [{...ball,mode:'pass'},{...ball,x:80+1.5*direction}]){
+      assert.equal(inboundBall({...match,ball:other}),other);
+    }
+  }
 });

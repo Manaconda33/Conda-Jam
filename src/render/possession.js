@@ -17,6 +17,18 @@ export function flightPhase(ball){
   return speed?clamp((1-v/speed)/2,0,1):.5;
 }
 
+// On an inbound the receiver is still in the off-ball pose for one tick.
+// Ease the stage and the painted ball onto the new carry track together.
+export function inboundBall({ball,players,lastEvent,possessionAge}){
+  if(ball.mode!=='carried'||lastEvent!=='Inbound!'||possessionAge>=10)return ball;
+  const owner=players.find(p=>p.id===ball.ownerId);
+  if(!owner||!['idle-ball','dribble','dribble-run'].includes(owner.animation?.clip)||
+     Math.abs(ball.x-owner.x)<=1.5)return ball;
+  // Start in motion, then match the track's speed at the end of the handoff.
+  const u=possessionAge/10,t=u+u*u*(1-u);
+  return {...ball,x:mix(owner.x,ball.x,t),z:mix(owner.z+1.1,ball.z,t)};
+}
+
 // Raise the view with the gather, then return to the basket during descent.
 // Moving the whole scene preserves the player's hand anchor.
 export function possessionPan(ball,carrier,groundY,zoom){
