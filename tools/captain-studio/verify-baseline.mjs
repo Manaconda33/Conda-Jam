@@ -230,6 +230,12 @@ import {
   assertCurrentPinnedSource as assertV36PinnedSource,
   V36_MODULE, V36_POLICY_FILES, V36_REVIEW_BASE,
 } from './source-evolution-contract-v36.mjs';
+import {
+  assertVersionedSourceEvolution as assertV37VersionedSourceEvolution,
+  assertPullRequestEvolutionScope as assertV37PullRequestEvolutionScope,
+  assertCurrentPinnedSource as assertV37PinnedSource,
+  V37_MODULE, V37_REVIEW_BASE, V37_SHARED_FILES,
+} from './source-evolution-contract-v37.mjs';
 // Historical compatibility tokens (DOCUMENTATION ONLY, not executed). The
 // frozen v4 test asserts these v4 call sites; v5 supersedes them below, as the
 // v3 workflow kept v1/v2 path tokens as comments:
@@ -420,6 +426,12 @@ for (const path of V33_POLICY_FILES.filter(path=>!V34_POLICY_FILES.includes(path
   fail(gitBlob('HEAD',path)===gitBlob(V34_REVIEW_BASE,path),'accepted v33 record mutated: '+path);
 }
 const v34Extra=new Set(V34_POLICY_FILES.filter(path=>!V33_POLICY_FILES.includes(path)));
+if(changedPaths.includes(V37_MODULE)){
+  execFileSync('git',['merge-base','--is-ancestor',V37_REVIEW_BASE,'HEAD']);
+  for(const p of V36_POLICY_FILES.filter(p=>!V37_SHARED_FILES.includes(p))){
+    fail(gitBlob('HEAD',p)===gitBlob(V37_REVIEW_BASE,p),'accepted v36 record mutated: '+p);
+  }
+}
 if(changedPaths.includes(V36_MODULE)){
   execFileSync('git',['merge-base','--is-ancestor',V36_REVIEW_BASE,'HEAD']);
   for(const p of V35_POLICY_FILES.filter(p=>!V36_POLICY_FILES.includes(p))){
@@ -473,7 +485,9 @@ const hasNewAvek=changedPaths.some(p=>/^public\/assets\/animation\/avek-[a-z0-9-
 const hasNewAlex=changedPaths.some(p=>/^public\/assets\/animation\/alex-[a-z0-9-]+-right\.webp$/.test(p));
 const isAlex=changedPaths.some(p=>/^public\/assets\/animation\/alexithymia-[a-z0-9-]+-right\.webp$/.test(p));
 let evolution;
-if (hasNewLula) {
+if (changedPaths.includes(V37_MODULE)) {
+  evolution=assertV37VersionedSourceEvolution(ACCEPTED_SNAPSHOT_MERGE);
+} else if (hasNewLula) {
   evolution = changedPaths.includes(V36_MODULE) ? assertV36VersionedSourceEvolution(changedPaths,changedBlobIds) : changedPaths.includes(V35_MODULE) ? assertV35VersionedSourceEvolution(changedPaths,changedBlobIds) : assertV34VersionedSourceEvolution(changedPaths,changedBlobIds);
 } else if (hasNewQuirky) {
   const paths=changedPaths.filter(p=>!v34Extra.has(p));
@@ -571,14 +585,18 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const prChanges = execFileSync('git', ['diff', '--name-only', '--no-renames', prBase, 'HEAD'], { encoding: 'utf8' })
     .trim().split('\n').filter(Boolean);
   const prBlobs = Object.fromEntries(prChanges.map(path => [path, gitBlob('HEAD', path)]));
+  const v37Installed=execFileSync('git',['ls-tree','--name-only',prBase,'--',V37_MODULE],{encoding:'utf8'}).trim()===V37_MODULE;
+  const bootstrapV37=!v37Installed&&prChanges.includes(V37_MODULE);
   const v36Installed=execFileSync('git',['ls-tree','--name-only',prBase,'--',V36_MODULE],{encoding:'utf8'}).trim()===V36_MODULE;
   const bootstrapV36=!v36Installed&&prChanges.includes(V36_MODULE);
   if(v36Installed)for(const path of V36_POLICY_FILES){
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v36 policy mutated: '+path);
   }
   const v35Installed=execFileSync('git',['ls-tree','--name-only',prBase,'--',V35_MODULE],{encoding:'utf8'}).trim()===V35_MODULE;
   const bootstrapV35=!v35Installed&&prChanges.includes(V35_MODULE);
   if(v35Installed)for(const path of V35_POLICY_FILES){
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v35 policy mutated: '+path);
   }
@@ -611,6 +629,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV34=!v34Installed&&prChanges.includes(V34_MODULE);
   if(v34Installed) for(const path of V34_POLICY_FILES){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v34 policy mutated: '+path);
   }
@@ -618,6 +637,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV33=!v33Installed&&prChanges.includes(V33_MODULE);
   if(v33Installed) for(const path of V33_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v33 policy mutated: '+path);
   }
@@ -625,6 +645,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV32=!v32Installed&&prChanges.includes(V32_MODULE);
   if(v32Installed) for(const path of V32_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v32 policy mutated: '+path);
   }
@@ -632,6 +653,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV31=!v31Installed&&prChanges.includes(V31_MODULE);
   if(v31Installed) for(const path of V31_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v31 policy mutated: '+path);
   }
@@ -639,6 +661,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV30=!v30Installed&&prChanges.includes(V30_MODULE);
   if(v30Installed) for(const path of V30_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v30 policy mutated: '+path);
   }
@@ -646,6 +669,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV29=!v29Installed&&prChanges.includes(V29_MODULE);
   if(v29Installed) for(const path of V29_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v29 policy mutated: '+path);
   }
@@ -653,6 +677,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV28=!v28Installed&&prChanges.includes(V28_MODULE);
   if(v28Installed) for(const path of V28_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>!bootstrapV29||!V29_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v28 policy mutated: '+path);
   }
@@ -660,6 +685,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV27=!v27Installed&&prChanges.includes(V27_MODULE);
   if(v27Installed) for(const path of V27_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&!bootstrapV28||!V28_POLICY_FILES.includes(p))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v27 policy mutated: '+path);
   }
@@ -667,6 +693,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV26=!v26Installed&&prChanges.includes(V26_MODULE);
   if(v26Installed) for(const path of V26_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v26 policy mutated: '+path);
   }
@@ -674,6 +701,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV25=!v25Installed&&prChanges.includes(V25_MODULE);
   if(v25Installed) for(const path of V25_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((!bootstrapV26||!V26_POLICY_FILES.includes(p))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v25 policy mutated: '+path);
   }
@@ -681,6 +709,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV24=!v24Installed&&prChanges.includes(V24_MODULE);
   if(v24Installed) for(const path of V24_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((!bootstrapV25||!V25_POLICY_FILES.includes(p))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v24 policy mutated: '+path);
   }
@@ -688,6 +717,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV23=!v23Installed&&prChanges.includes(V23_MODULE);
   if(v23Installed) for(const path of V23_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((!bootstrapV24||!V24_POLICY_FILES.includes(p))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v23 policy mutated: '+path);
   }
@@ -695,6 +725,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV22=!v22Installed&&prChanges.includes(V22_MODULE);
   if(v22Installed) for(const path of V22_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((!bootstrapV23||!V23_POLICY_FILES.includes(p))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v22 policy mutated: '+path);
   }
@@ -702,6 +733,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV21=!v21Installed&&prChanges.includes(V21_MODULE);
   if(v21Installed) for(const path of V21_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((!bootstrapV22||!V22_POLICY_FILES.includes(p))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v21 policy mutated: '+path);
   }
@@ -709,6 +741,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV20=!v20Installed&&prChanges.includes(V20_MODULE);
   if(v20Installed) for(const path of V20_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((!bootstrapV21||!V21_POLICY_FILES.includes(p))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v20 policy mutated: '+path);
   }
@@ -716,6 +749,7 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV19=!v19Installed&&prChanges.includes(V19_MODULE);
   if(v19Installed) for(const path of V19_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((((!bootstrapV20||!V20_POLICY_FILES.includes(p))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v19 policy mutated: '+path);
   }
@@ -723,60 +757,73 @@ if (process.env.CAPTAIN_STUDIO_PR_BASE) {
   const bootstrapV18=!v18Installed&&prChanges.includes(V18_MODULE);
   if(v18Installed) for(const path of V18_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((!bootstrapV19||!V19_POLICY_FILES.includes(p))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v18 policy mutated: '+path);
   }
   if(v17Installed&&!bootstrapV18) for(const path of V17_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((!bootstrapV19||!V19_POLICY_FILES.includes(p))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v17 policy mutated: '+path);
   }
   if(v16Installed&&!bootstrapV17) for(const path of V16_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((((((!bootstrapV18||!V18_POLICY_FILES.includes(p))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v16 policy mutated: '+path);
   }
   if(v15Installed&&!bootstrapV16) for(const path of V15_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((((!bootstrapV17||!V17_POLICY_FILES.includes(p))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v15 policy mutated: '+path);
   }
   if(v14Installed&&!bootstrapV15) for(const path of V14_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((((((((!bootstrapV16||!V16_POLICY_FILES.includes(p))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v14 policy mutated: '+path);
   }
   if(v13Installed&&!bootstrapV14) for(const path of V13_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((((((!bootstrapV15||!V15_POLICY_FILES.includes(p))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v13 policy mutated: '+path);
   }
   if(v12Installed&&!bootstrapV13) for(const path of V12_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((((((((((!bootstrapV14||!V14_POLICY_FILES.includes(p))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v12 policy mutated: '+path);
   }
   if(v11Installed&&!bootstrapV12) for(const path of V11_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((((((((!bootstrapV13||!V13_POLICY_FILES.includes(p))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v11 policy mutated: '+path);
   }
   if(v10Installed&&!bootstrapV11) for(const path of V10_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&((((((((((((((((!bootstrapV12||!V12_POLICY_FILES.includes(p))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v10 policy mutated: '+path);
   }
   if(v9Installed&&!bootstrapV10) for(const path of V9_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((((((((((!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))){
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD',path)===gitBlob(prBase,path),'installed v9 policy mutated: '+path);
   }
   if (v8Installed&&!bootstrapV9) for (const path of V8_POLICY_FILES.filter(p=>!bootstrapV34||!V34_POLICY_FILES.includes(p)).filter(p=>!bootstrapV33||!V33_POLICY_FILES.includes(p)).filter(p=>!bootstrapV32||!V32_POLICY_FILES.includes(p)).filter(p=>!bootstrapV31||!V31_POLICY_FILES.includes(p)).filter(p=>!bootstrapV30||!V30_POLICY_FILES.includes(p)).filter(p=>(!bootstrapV29||!V29_POLICY_FILES.includes(p))&&(((((((((((((((((!bootstrapV10||!V10_POLICY_FILES.includes(p))&&(!bootstrapV11||!V11_POLICY_FILES.includes(p))&&(!bootstrapV12||!V12_POLICY_FILES.includes(p)))&&(!bootstrapV13||!V13_POLICY_FILES.includes(p)))&&(!bootstrapV14||!V14_POLICY_FILES.includes(p)))&&(!bootstrapV15||!V15_POLICY_FILES.includes(p)))&&(!bootstrapV16||!V16_POLICY_FILES.includes(p)))&&(!bootstrapV17||!V17_POLICY_FILES.includes(p)))&&(!bootstrapV18||!V18_POLICY_FILES.includes(p)))&&(!bootstrapV19||!V19_POLICY_FILES.includes(p)))&&(!bootstrapV20||!V20_POLICY_FILES.includes(p)))&&(!bootstrapV21||!V21_POLICY_FILES.includes(p)))&&(!bootstrapV22||!V22_POLICY_FILES.includes(p)))&&(!bootstrapV23||!V23_POLICY_FILES.includes(p)))&&(!bootstrapV24||!V24_POLICY_FILES.includes(p)))&&(!bootstrapV25||!V25_POLICY_FILES.includes(p)))&&(!bootstrapV26||!V26_POLICY_FILES.includes(p)))&&(!bootstrapV27||!V27_POLICY_FILES.includes(p)))&&(!bootstrapV28||!V28_POLICY_FILES.includes(p)))) {
     if(bootstrapV35&&V35_POLICY_FILES.includes(path))continue;
+    if(bootstrapV37&&V37_SHARED_FILES.includes(path))continue;
     if(bootstrapV36&&V36_POLICY_FILES.includes(path))continue;
     fail(gitBlob('HEAD', path) === gitBlob(prBase, path), 'installed v8 policy mutated: ' + path);
   }
-  if(v36Installed||bootstrapV36){
+  if(v37Installed||bootstrapV37){
+    pullRequestScope=assertV37PullRequestEvolutionScope(prBase,process.env.CAPTAIN_STUDIO_PR_HEAD,process.env.CAPTAIN_STUDIO_PR_NUMBER);
+  }else if(v36Installed||bootstrapV36){
     const before=Object.fromEntries(prChanges.map(path=>{
       try{return [path,gitBlob(prBase,path)]}catch{return [path,null]}
     }));
@@ -857,7 +904,7 @@ for (const [path, expectedSha] of Object.entries(baseline.source.blobIds)) {
     'historical source pin drift at ' + path);
   // Only the corrected, byte-pinned PR22 variant may differ from the
   // original pinned source; any additional drift needs a new policy.
-  (hasNewLula&&changedPaths.includes(V36_MODULE)?assertV36PinnedSource:hasNewLula&&changedPaths.includes(V35_MODULE)?assertV35PinnedSource:hasNewLula?assertV34PinnedSource:hasNewQuirky?assertV33PinnedSource:hasNewPackMama?assertV32PinnedSource:hasNewJragena?assertV31PinnedSource:hasNewGbDesign?assertV30PinnedSource:hasNewSixFoot10?assertV29PinnedSource:hasNewSuga?assertV28PinnedSource:hasNewEow?assertV27PinnedSource:hasNewJennifer?assertV26PinnedSource:hasNewSteeb?assertV25PinnedSource:hasNewWicked?assertV24PinnedSource:hasNewLiv?assertV23PinnedSource:hasNewHeph?assertV22PinnedSource:hasNewToph?assertV21PinnedSource:hasNewMcFleurdel?assertV20PinnedSource:hasNewGummiefish?assertV19PinnedSource:hasNewRia?assertV18PinnedSource:hasNewLavi?assertV17PinnedSource:hasNewEIndigo?assertV16PinnedSource:hasNewDragonQueen?assertV15PinnedSource:hasNewDea?assertV14PinnedSource:hasNewColossus?assertV13PinnedSource:hasNewCilia?assertV12PinnedSource:hasNewAvek?assertV11PinnedSource:hasNewAlex?assertV10PinnedSource:isAlex?assertV9PinnedSource:assertV8PinnedSource)(path, expectedSha, gitBlob('HEAD', path), evolution);
+  (changedPaths.includes(V37_MODULE)?assertV37PinnedSource:hasNewLula&&changedPaths.includes(V36_MODULE)?assertV36PinnedSource:hasNewLula&&changedPaths.includes(V35_MODULE)?assertV35PinnedSource:hasNewLula?assertV34PinnedSource:hasNewQuirky?assertV33PinnedSource:hasNewPackMama?assertV32PinnedSource:hasNewJragena?assertV31PinnedSource:hasNewGbDesign?assertV30PinnedSource:hasNewSixFoot10?assertV29PinnedSource:hasNewSuga?assertV28PinnedSource:hasNewEow?assertV27PinnedSource:hasNewJennifer?assertV26PinnedSource:hasNewSteeb?assertV25PinnedSource:hasNewWicked?assertV24PinnedSource:hasNewLiv?assertV23PinnedSource:hasNewHeph?assertV22PinnedSource:hasNewToph?assertV21PinnedSource:hasNewMcFleurdel?assertV20PinnedSource:hasNewGummiefish?assertV19PinnedSource:hasNewRia?assertV18PinnedSource:hasNewLavi?assertV17PinnedSource:hasNewEIndigo?assertV16PinnedSource:hasNewDragonQueen?assertV15PinnedSource:hasNewDea?assertV14PinnedSource:hasNewColossus?assertV13PinnedSource:hasNewCilia?assertV12PinnedSource:hasNewAvek?assertV11PinnedSource:hasNewAlex?assertV10PinnedSource:isAlex?assertV9PinnedSource:assertV8PinnedSource)(path, expectedSha, gitBlob('HEAD', path), evolution);
 }
 fail(baseline.strictAudit.referenceReportBlob === baseline.source.blobIds[baseline.strictAudit.referenceReport], 'tracked audit blob pin');
 fail(signatures.version === 1 && signatures.signatures.length === 746, 'identity baseline length');
