@@ -17,16 +17,32 @@ export function flightPhase(ball){
   return speed?clamp((1-v/speed)/2,0,1):.5;
 }
 
+const carryClips=['idle-ball','dribble','dribble-run'];
+const inboundReach=1.5; // Off-ball pose's default ballForward.
+
 // On an inbound the receiver is still in the off-ball pose for one tick.
 // Ease the stage and the painted ball onto the new carry track together.
-export function inboundBall({ball,players,lastEvent,possessionAge}){
+export function inboundBall({ball,players,lastEvent,possessionAge},startReach=0){
   if(ball.mode!=='carried'||lastEvent!=='Inbound!'||possessionAge>=10)return ball;
   const owner=players.find(p=>p.id===ball.ownerId);
-  if(!owner||!['idle-ball','dribble','dribble-run'].includes(owner.animation?.clip)||
-     Math.abs(ball.x-owner.x)<=1.5)return ball;
+  if(!owner||!carryClips.includes(owner.animation?.clip)||
+     Math.abs(ball.x-owner.x)<=inboundReach)return ball;
   // Start in motion, then match the track's speed at the end of the handoff.
   const u=possessionAge/10,t=u+u*u*(1-u);
-  return {...ball,x:mix(owner.x,ball.x,t),z:mix(owner.z+1.1,ball.z,t)};
+  const startX=owner.x+Math.sign(ball.x-owner.x)*startReach;
+  return {...ball,x:mix(startX,ball.x,t),z:mix(owner.z+1.1,ball.z,t)};
+}
+
+// Fit the long carry track to Dragon Queen's foreclaws before easing in.
+// Keep the floor contact and leave the camera on the original track.
+export function dragonQueenCarry({ball,players,lastEvent,possessionAge},frameBall){
+  if(ball.mode!=='carried'||ball.ownerId!=='dragon-queen')return frameBall;
+  const owner=players.find(p=>p.id===ball.ownerId);
+  if(!carryClips.includes(owner?.animation?.clip))return frameBall;
+  // Match the high idle track to the top of a moving bounce.
+  const lift=owner.animation.clip==='idle-ball' ? .6 : .84;
+  const carry={...ball,x:mix(owner.x,ball.x,.36),z:mix(owner.z,ball.z,lift)};
+  return inboundBall({ball:carry,players,lastEvent,possessionAge},inboundReach);
 }
 
 // Raise the view with the gather, then return to the basket during descent.

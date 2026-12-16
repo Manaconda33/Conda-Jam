@@ -112,7 +112,7 @@ import { animationAssetManifest } from './content/animation-assets.js';
 import { supportingAnimationLibraries } from './content/supporting-animation-libraries.js';
 import { selectProductionSprite, productionBaseSilhouetteHeightRatio, productionSpriteBaselineOffsetY, legacySpritePose, athleteVisualScale, ballDrawDepth } from './render/animation-sprites.js';
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
-import { dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
+import { dragonQueenCarry, dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
 import { updateCameraX } from './render/camera-tracking.js';
 import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
@@ -458,7 +458,7 @@ function finishPossession(ball){
     const rim=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});
     paintFinish(ctx,rim,beat,reducedFlash);
   }
-  drawBall(ball);
+  drawBall(dragonQueenCarry(match,ball));
 }
 
 function render(deltaSeconds=1/60){const w=480,h=360;ctx.clearRect(0,0,w,h);if(stagePreview){const backdrop=ctx.createLinearGradient(0,0,0,h);backdrop.addColorStop(0,'#080e27');backdrop.addColorStop(.55,'#101630');backdrop.addColorStop(1,'#080e27');ctx.fillStyle=backdrop;ctx.fillRect(0,0,w,h)}if(!match){drawArena();drawCourt();drawDiagnostics();return}dunkScene=scopedDunkScene({stage:stagePreview,players:match.players,ball:match.ball},dunkSceneMemory.get(match));

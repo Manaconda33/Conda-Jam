@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createMatch,commitScore,stepMatch,court} from '../src/core/simulation.js';
 import {courtMarkings} from '../src/render/court-geometry.js';
 import {JAM_STAGE,projectJamStagePoint,stageHoopGeometry} from '../src/render/jam-stage.js';
-import {dunkClearance,fitRise,flightPhase,inboundBall,manacondaPalm,possessionPan,projectShot,scoreBeat} from '../src/render/possession.js';
+import {dragonQueenCarry,dunkClearance,fitRise,flightPhase,inboundBall,manacondaPalm,possessionPan,projectShot,scoreBeat} from '../src/render/possession.js';
 
 test('a long jumper rises and falls within the available space without revealing its result',()=>{
   for(const zoom of [85,100,120]){
@@ -107,6 +107,32 @@ test('inbound paint bridges long carry offsets in either direction without movin
     }
     for(const other of [{...ball,mode:'pass'},{...ball,x:80+1.5*direction}]){
       assert.equal(inboundBall({...match,ball:other}),other);
+    }
+  }
+});
+
+test('Dragon Queen gathers within reach on either side and keeps the bounce on the floor',()=>{
+  for(const side of [-1,1]){
+    const owner={id:'dragon-queen',x:80,z:0,animation:{clip:'idle-ball'}};
+    const ball=Object.freeze({mode:'carried',ownerId:owner.id,x:80+24.5*side,z:1.25});
+    const match={players:[owner],ball,lastEvent:'Inbound!',possessionAge:5};
+    const camera=Object.freeze(inboundBall(match));
+    const first={...match,possessionAge:1};
+    const midway=dragonQueenCarry(match,camera);
+    const held=dragonQueenCarry({...match,possessionAge:23},ball);
+    const reach=b=>side*(b.x-owner.x);
+    assert.ok(reach(dragonQueenCarry(first,inboundBall(first)))>1.5);
+    assert.ok(0<reach(midway)&&reach(midway)<reach(held)&&reach(held)<reach(camera));
+    assert.ok(reach(held)>7&&reach(held)<10&&held.z>.7&&held.z<.9);
+    assert.ok(held.z<midway.z&&midway.z<1.1);
+    for(const clip of ['dribble','dribble-run']){
+      const floor={...ball,z:0};
+      const moving={...match,players:[{...owner,animation:{clip}}],ball:floor,possessionAge:15};
+      assert.equal(dragonQueenCarry(moving,floor).z,0);
+    }
+    for(const change of [{players:[]},{players:[{...owner,animation:{clip:'pass'}}]},
+      {ball:{...ball,mode:'loose'}},{ball:{...ball,ownerId:'manaconda'}}]){
+      assert.equal(dragonQueenCarry({...match,...change},camera),camera);
     }
   }
 });
