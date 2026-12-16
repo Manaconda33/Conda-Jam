@@ -114,10 +114,12 @@ function polygon(ctx,color,points){
 // The orange core and light/dark contour stay distinct on both hardwood
 // and dark jerseys. Rotate only the seams, keeping the key light fixed.
 export function paintBall(ctx,x,y,r,spin){
+  // Ease each contour toward two screen pixels as the stage pulls back.
+  const edge=r+18*Math.max(0,1/ctx.getTransform().a-1);
   ctx.save();
   ctx.fillStyle='#ff8a21';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.strokeStyle=ink;ctx.lineWidth=r*.46;ctx.stroke();
-  ctx.strokeStyle='#ffe7a0';ctx.lineWidth=r*.22;ctx.stroke();ctx.fill();
+  ctx.strokeStyle=ink;ctx.lineWidth=edge*.46;ctx.stroke();
+  ctx.strokeStyle='#ffe7a0';ctx.lineWidth=edge*.22;ctx.stroke();ctx.fill();
   ctx.clip();ctx.translate(x,y);ctx.scale(r,r);
   ctx.fillStyle='#d94210';ctx.beginPath();
   ctx.moveTo(-1,.34);ctx.quadraticCurveTo(.45,1.16,.94,-.52);
