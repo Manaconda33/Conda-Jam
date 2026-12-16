@@ -113,7 +113,7 @@ import { supportingAnimationLibraries } from './content/supporting-animation-lib
 import { selectProductionSprite, productionBaseSilhouetteHeightRatio, productionSpriteBaselineOffsetY, legacySpritePose, athleteVisualScale, ballDrawDepth } from './render/animation-sprites.js';
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
 import { dragonQueenCarry, dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
-import { updateCameraX } from './render/camera-tracking.js';
+import { updateCameraX, updateReboundView } from './render/camera-tracking.js';
 import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
 import { boxScoreHeader, formatBoxScoreRow } from './ui/box-score.js';
@@ -121,7 +121,7 @@ import { gamepadButtonLabels, normalizeGamepadButtons, readGamepadActions, readG
 
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false});
 const stageBallLiftMemo=new WeakMap();
-let framedMatch=null,stagePan=0;
+let framedMatch=null,stagePan=0,reboundView=null;
 const controlMarks=[];
 const mythBallHandoff=new WeakMap();
 const stageShadowOriginMemo=new WeakMap();
@@ -418,6 +418,7 @@ function stageCameraBall(ball){
   if(framedMatch!==match){
     framedMatch=match;
     stagePan=0;
+    reboundView=null;
     camX=ball.x+direction*12;
   }
   const ends=courtMarkings(court).ends,basketX=direction>0?ends[1].hoop[0]:ends[0].hoop[0];
@@ -442,6 +443,7 @@ function framePossession(deltaSeconds,ball){
     camX=Math.max(0,Math.min(JAM_STAGE.courtLength,camX+overflow/(pixelsPerUnit*cameraZoom/100)));
   }
   canvas.dataset.stageCameraX=camX.toFixed(3);
+  reboundView=updateReboundView(reboundView,ball,match.players,project,deltaSeconds,JAM_STAGE.viewportWidth);
   const pan=possessionPan(ball,carrier,floor,cameraZoom);
   // A swat can change the mode on the same tick as release. Ease out of
   // the shooter's framing so the block and rebound form one motion.
@@ -480,6 +482,11 @@ if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(ma
   if(ui.shakeFrames>0&&screenShake&&!reducedFlash){ctx.translate(Math.sin(Date.now()/13)*ui.shakeFrames*.48,Math.cos(Date.now()/17)*ui.shakeFrames*.3)}
   alexCatchThisFrame=null;
   drawArena();
+  if(reboundView){
+    const amount=Math.abs(reboundView.pull);
+    ctx.translate(w*Math.max(0,reboundView.pull),260*amount);
+    ctx.scale(1-amount,1-amount);
+  }
   drawCourt();
   neonPickupThisFrame=null;
   annaHandThisFrame=null;
@@ -561,7 +568,14 @@ function drawProjectedEllipse(cx,cy,rx,ry,start=0,end=Math.PI*2){
 }
 function drawCourt(){
   const t=match?teamById(homeSelect.value):teams[0],colors=palette(t),corners=[[0,0],[200,0],[200,100],[0,100]].map(([x,y])=>project(x,y));
-  if(stagePreview){const apron=ctx.createLinearGradient(0,JAM_STAGE.floorTop,0,JAM_STAGE.floorTop+JAM_STAGE.floorHeight);apron.addColorStop(0,'#1f1934');apron.addColorStop(.48,'#392549');apron.addColorStop(1,'#21182e');ctx.fillStyle=apron;ctx.fillRect(0,JAM_STAGE.floorTop,480,JAM_STAGE.floorHeight)}
+  if(stagePreview){
+    const {viewportWidth,floorTop,floorHeight}=JAM_STAGE;
+    const apron=ctx.createLinearGradient(0,floorTop,0,floorTop+floorHeight);
+    apron.addColorStop(0,'#1f1934');apron.addColorStop(.48,'#392549');apron.addColorStop(1,'#21182e');
+    ctx.fillStyle=apron;
+    const bleed=reboundView?viewportWidth:0;
+    ctx.fillRect(-bleed,floorTop,viewportWidth+2*bleed,floorHeight+bleed);
+  }
   const wood=ctx.createLinearGradient(0,stagePreview?JAM_STAGE.floorTop:120,0,355);wood.addColorStop(0,'#b96845');wood.addColorStop(.42,'#e1a45a');wood.addColorStop(1,'#a9543d');poly(corners,wood);
   if(stagePreview){
     for(const [inner,outer] of [[0,-20],[200,220]]){

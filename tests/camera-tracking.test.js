@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {updateCameraX} from '../src/render/camera-tracking.js';
+import {updateCameraX,updateReboundView} from '../src/render/camera-tracking.js';
 
 test('camera holds position while action stays inside its dead zone',()=>{
  assert.equal(updateCameraX(100,{x:106,vx:0},1/60),100);
@@ -37,6 +37,28 @@ test('stage camera focus overrides velocity lead without changing the input ball
  assert.ok(focused<100,'the renderer-only focus point is followed');
  assert.equal(updateCameraX(50,{x:100,cameraFocusX:50,vx:8},1/60),50,'the focus target holds still even when the ball has velocity');
  assert.ok(updateCameraX(50,{x:100,cameraFocusX:54,vx:8},.1)>50,'an explicit focus is followed inside the normal dead zone');
+});
+
+test('a distant rebound brings a chaser back into view on either end, then settles',()=>{
+ for(const side of [-1,1]){
+  const players=[136,166,250,400].map(d=>({x:side===1?-d:480+d}));
+  const update=(current,ball,dt=1/60)=>updateReboundView(current,ball,players,x=>[x],dt);
+  const loose=Object.freeze({mode:'loose'});
+  assert.equal(update(null,{mode:'shot'}),null);
+  assert.equal(update(null,{mode:'carried',rim:true}),null);
+  const first=update(null,{mode:'shot',rim:true});
+  assert.ok(first.pull*side>0&&Math.abs(first.pull)<.01);
+  assert.ok(Math.abs(update(first,loose).pull-update(null,{mode:'shot',backboard:true},1/30).pull)<1e-12);
+  let view=first;
+  for(let i=1;i<34;i++)view=update(view,loose);
+  const screen=x=>Math.max(0,view.pull)*480+(1-Math.abs(view.pull))*x;
+  assert.ok(screen(players[0].x)>55&&screen(players[0].x)<425);
+  assert.ok(screen(36)>20&&screen(444)<460);
+  players[3].x=240;
+  assert.equal(update(null,loose),null);
+  for(let i=0;i<90;i++)view=update(view,loose);
+  assert.equal(view,null);
+ }
 });
 
 test('a deep shot can carry the stage camera at flight speed until it eases into the rim',()=>{
