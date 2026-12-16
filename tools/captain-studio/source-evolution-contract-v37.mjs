@@ -183,24 +183,59 @@ const inboundFiles={
   'tests/possession.test.js':{before:'e098bf9eb4f724195ceda9d76c6d9a88d738a916',after:'c2175abc30820ad70f32759ab7e1fe538af049d2'}
 };
 
-function checkInbound(repo,base,expectedHead){
+function checkInbound(repo,base,expectedHead,tip='HEAD'){
   const installed=checkCamera(repo,'99a11c09fdeb762237ef20db61b11c6fc6e9b50f',
     '847fd753ab35d22c34b60ee3bbd1336e0e94a478',release100);
   fail(repo.tree(release100)==='fbb6b6e74ae52d0221e2af10c93767220c8e29e4','wrong #100 release tree');
-  checkVerifier(repo,base,expectedHead,release100,installed);
+  const update=checkVerifier(repo,base,expectedHead,release100,installed);
   if(base==='HEAD')return;
 
-  const merge=repo.parents('HEAD'),source=repo.parents(inboundHead);
+  const merge=repo.parents(tip),source=repo.parents(inboundHead);
   fail(merge?.length===2&&merge[0]===base&&merge[1]===inboundHead&&
     source?.length===1&&source[0]===release100&&
     repo.tree(inboundHead)==='db32e13abc868ed83567323f3349da8734839330','wrong #102 ancestry or tree');
   exactChanges(repo.changes(release100,inboundHead),inboundFiles);
-  exactChanges(repo.changes(base,'HEAD'),inboundFiles);
+  exactChanges(repo.changes(base,tip),inboundFiles);
+  return update;
+}
+
+// #105 installs the verifier on the inbound release. Only #104 may follow.
+const release102='c41d6c6d84af68bbec659c09ac93761b82f5a0ad';
+const contactHead='28930b21b02901cce9b5dd55edd4df20fd4c6282';
+const contactFiles={
+  'src/main.js':{before:'5220ffd5baa7abbb919074808b410f9d625fa670',after:'8cb3e988e66d336cfcd9fd0965ab3838995a4a8e'},
+  'src/render/possession.js':{before:'27bda2ede0127c0441a0cce6e0931c16a985e481',after:'90c61277ecb4497e45030a7b7a067540ffbe5123'},
+  'tests/possession.test.js':{before:'c2175abc30820ad70f32759ab7e1fe538af049d2',after:'ec9eaea62a7c9243a927814761533b810e05aa0d'}
+};
+
+function checkContact(repo,base,expectedHead){
+  const installed=checkInbound(repo,'36c3a46bcd9639e8657267fcec6ad90bf97e0790',
+    '6324a0bc8ecb06753b8256c793960f66b6650c0d',release102);
+  fail(repo.tree(release102)==='b6db07b383449734be98611fe8aa4fc95ead35b6','wrong #102 release tree');
+  checkVerifier(repo,base,expectedHead,release102,installed);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents('HEAD'),source=repo.parents(contactHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===contactHead&&
+    source?.length===1&&source[0]===release102&&
+    repo.tree(contactHead)==='a6253849ea54e20a6e6ded975373990253f5af47','wrong #104 ancestry or tree');
+  exactChanges(repo.changes(release102,contactHead),contactFiles);
+  exactChanges(repo.changes(base,'HEAD'),contactFiles);
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release102){
+    fail(String(number)==='105','only contact policy PR #105 is eligible');
+    checkContact(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:false};
+  }
+  if(head===contactHead){
+    fail(String(number)==='104','only contact PR #104 is eligible');
+    checkContact(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true};
+  }
   if(base===release100){
     fail(String(number)==='103','only inbound policy PR #103 is eligible');
     checkInbound(repo,'HEAD',head);
@@ -235,6 +270,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release102||head===contactHead){
+    checkContact(repo,base===release102?'HEAD':base);
+    return true;
+  }
   if(base===release100||head===inboundHead){
     checkInbound(repo,base===release100?'HEAD':base);
     return true;
@@ -260,11 +299,16 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||head===inboundHead,
-    inbound:head===inboundHead};
+  const contact=head===contactHead,inbound=head===inboundHead||base===release102||contact;
+  return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
+    inbound,contact};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.contact&&Object.hasOwn(contactFiles,path)){
+    fail(head===contactFiles[path].after,'unreviewed contact object '+path);
+    head=contactFiles[path].before;
+  }
   if(era.inbound&&Object.hasOwn(inboundFiles,path)){
     fail(head===inboundFiles[path].after,'unreviewed inbound object '+path);
     head=inboundFiles[path].before; // Continue through the original #97 pins.
