@@ -1,4 +1,4 @@
-name: Verify reviewed Nox windmill source
+name: Verify reviewed Stage net source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed Nox windmill policy commit
+        description: Independently reviewed Stage net policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 112
+        description: Current GitHub test merge for PR 114
         required: true
         type: string
       release_tree:
@@ -66,10 +66,14 @@ jobs:
           installed111 = '0e53bb7ff6cf99a85cb111e0f0946d524c24ef45'
           windmill = '5e26e926e22902b4d2f5d1cc2062f5d8560ada7f'
           release110 = '9e3417013549b209072b4d70cee76ad358538ae3'
-          game = '48ac024ec32179b60fdb95175f4bdeda0ab384b6'
+          reviewed113 = 'd4d6b512eb2ab3d95e261c1f761cfe1ac5a72d24'
+          installed113 = '522d369ea21449d0160adc4e19efef525d34a595'
+          nox = '48ac024ec32179b60fdb95175f4bdeda0ab384b6'
+          release112 = 'bb977684ca80aa3fdc25cc8449bf922c877239b6'
+          game = '454ea1dde17523e09cebc937bbf27c2b3a9ae457'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #113 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = '64f5319a9e8425c753dafcb9c083ef81f6a6226d'
+          # The #115 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'a01576382d21c8edcc76afd1988c8686f1d4d795'
 
           def require(ok, message):
               if not ok:
@@ -104,7 +108,8 @@ jobs:
           chase_scope, chase_pr = pull(107), pull(106)
           edge_scope, edge_pr = pull(109), pull(108)
           windmill_scope, windmill_pr = pull(111), pull(110)
-          scope, current = pull(113), pull(112)
+          nox_scope, nox_pr = pull(113), pull(112)
+          scope, current = pull(115), pull(114)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -166,13 +171,21 @@ jobs:
           require(windmill_pr['merged'] and windmill_pr['merge_commit_sha'] == release110 and
                   windmill_pr['base']['sha'] == installed111 and windmill_pr['head']['sha'] == windmill,
                   'Unexpected #110 release')
-          identity(scope, 113, None, 'nox-windmill-scope')
+          identity(nox_scope, 113, 5884379800, 'nox-windmill-scope')
+          require(nox_scope['merged'] and nox_scope['merge_commit_sha'] == installed113 and
+                  nox_scope['base']['sha'] == release110 and nox_scope['head']['sha'] == reviewed113,
+                  'Unexpected #113 installation')
+          identity(nox_pr, 112, 5884342107, 'nox-windmill')
+          require(nox_pr['merged'] and nox_pr['merge_commit_sha'] == release112 and
+                  nox_pr['base']['sha'] == installed113 and nox_pr['head']['sha'] == nox,
+                  'Unexpected #112 release')
+          identity(scope, 115, None, 'made-net-scope')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release110 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #113 merge')
-          identity(current, 112, 5884342107, 'nox-windmill')
+                  scope['base']['sha'] == release112 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #115 merge')
+          identity(current, 114, 5890024149, 'made-net')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #112 base or head')
+                  current['base']['sha'] == main, 'Stale #114 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -186,9 +199,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=19', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/112/head:refs/check/head',
-              'refs/pull/112/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=21', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/114/head:refs/check/head',
+              'refs/pull/114/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -244,22 +257,29 @@ jobs:
                   rev(windmill+'^{tree}') == 'c7a7814c81a1e7219d6a5f449187bec82811c423' and
                   rev(release110+'^{tree}') == '216b939d82380e3042ae13069756b0c60a0c0821',
                   'Wrong #110 ancestry or tree')
-          require(parents(main) == [release110, reviewed] and parents(reviewed) == [release110] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #113 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release110] and
-                  rev(game+'^{tree}') == 'b537c1debe7cf05e430a737b121a72d635012a49',
+          require(parents(installed113) == [release110, reviewed113] and parents(reviewed113) == [release110] and
+                  rev(installed113+'^{tree}') == rev(reviewed113+'^{tree}') ==
+                  'b4b37575a5cf17832072e4d15013523357ff88e4', 'Wrong #113 ancestry or tree')
+          require(parents(release112) == [installed113, nox] and parents(nox) == [release110] and
+                  rev(nox+'^{tree}') == 'b537c1debe7cf05e430a737b121a72d635012a49' and
+                  rev(release112+'^{tree}') == '635a19d855246155d375b7e62a26d8a99e7c82d3',
                   'Wrong #112 ancestry or tree')
+          require(parents(main) == [release112, reviewed] and parents(reviewed) == [release112] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #115 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release112] and
+                  rev(game+'^{tree}') == '881687f0b01392e0183ce53295c702a492c5d2f4',
+                  'Wrong #114 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/main.js']
+          paths = ['src/main.js', 'src/render/possession.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release110, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release112, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
