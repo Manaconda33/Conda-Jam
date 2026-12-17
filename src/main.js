@@ -650,10 +650,26 @@ function drawStageHoop(end,part){
     ctx.strokeStyle='#f4f2dd';ctx.lineWidth=1.4*g.scale;ctx.beginPath();ctx.moveTo(...targetTop);ctx.lineTo(...targetTopFar);ctx.lineTo(...targetBottomFar);ctx.lineTo(...targetBottom);ctx.stroke();
     ctx.strokeStyle='#9cb5bf';ctx.lineWidth=1.4*g.scale;ctx.beginPath();ctx.moveTo(g.boardX-boardAxisX*.29,g.boardTop+g.boardHeight*.12);ctx.lineTo(g.boardX+boardAxisX*.29,g.boardTop+g.boardHeight*.12);ctx.moveTo(g.boardNear.x,g.boardNear.y);ctx.lineTo(g.boardFar.x,g.boardFar.y);ctx.stroke();
   }else if(part==='rim'){
-    const lower=g.rimPoints.map((p,i)=>({x:g.rimX+(p.x-g.rimX)*.62,y:p.y+g.netLength}));
+    const beat=scoreBeat(match);
+    const scoringHoop=beat&&end.direction===(beat.scorer.team===0?-1:1);
+    // The mouth stays welded to the rim. The bottom takes the load first
+    // and rebounds once as the painted ball passes through.
+    const age=scoringHoop?beat.age:0;
+    const strength=beat?.dunk?1:.75;
+    const pull=(Math.sin(Math.PI*Math.min(age/9,1))-.27*Math.sin(Math.PI*Math.min(Math.max(age-9,0)/10,1)))*strength;
+    const netPoint=(point,depth)=>({
+      x:g.rimX+(point.x-g.rimX)*(.62+.25*pull*depth),
+      y:point.y+g.netLength-g.netLength*(1-depth)+g.netLength*.68*pull*depth*depth,
+    });
+    const lower=g.rimPoints.map(p=>netPoint(p,1));
     ctx.strokeStyle='#fff1d8';ctx.lineWidth=1.1*g.scale;ctx.beginPath();
     for(let i=0;i<g.rimPoints.length;i+=2){const a=g.rimPoints[i],b=lower[i];ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
-    for(const fraction of [.36,.68]){ctx.moveTo(lower[0].x,lower[0].y-g.netLength*(1-fraction));for(let i=1;i<lower.length;i++)ctx.lineTo(lower[i].x,lower[i].y-g.netLength*(1-fraction));}
+    for(const depth of [.36,.68]){
+      g.rimPoints.forEach((point,i)=>{
+        const p=netPoint(point,depth);
+        if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);
+      });
+    }
     ctx.stroke();
     ctx.strokeStyle='#8e342f';ctx.lineWidth=6*g.scale;ctx.beginPath();g.rimPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();
     ctx.strokeStyle='#ed4944';ctx.lineWidth=3.6*g.scale;ctx.beginPath();g.rimPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();
