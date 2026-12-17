@@ -279,24 +279,57 @@ const windmillFiles={
   'src/main.js':{before:'f300afecdff89f1e173c7f7a445082120c0ffd47',after:'9bf38e70c9dd256282c1638c0193f77c7ba715db'}
 };
 
-function checkWindmill(repo,base,expectedHead){
+function checkWindmill(repo,base,expectedHead,tip='HEAD'){
   const installed=checkEdge(repo,'7e62d481e318d94e0f25f15e1e9d23880ca60907',
     'c958ce70a2183d6862464ceb29649a434e6ad569',release108);
   fail(repo.tree(release108)==='5ca50b6e7af8b431e89f7714ff1cc0b70e1573a2','wrong #108 release tree');
-  checkVerifier(repo,base,expectedHead,release108,installed);
+  const update=checkVerifier(repo,base,expectedHead,release108,installed);
   if(base==='HEAD')return;
 
-  const merge=repo.parents('HEAD'),source=repo.parents(windmillHead);
+  const merge=repo.parents(tip),source=repo.parents(windmillHead);
   fail(merge?.length===2&&merge[0]===base&&merge[1]===windmillHead&&
     source?.length===1&&source[0]===release108&&
     repo.tree(windmillHead)==='c7a7814c81a1e7219d6a5f449187bec82811c423','wrong #110 ancestry or tree');
   exactChanges(repo.changes(release108,windmillHead),windmillFiles);
-  exactChanges(repo.changes(base,'HEAD'),windmillFiles);
+  exactChanges(repo.changes(base,tip),windmillFiles);
+  return update;
+}
+
+// #113 installs the verifier on Reed's windmill release. Only #112 may follow.
+const release110='9e3417013549b209072b4d70cee76ad358538ae3';
+const noxHead='48ac024ec32179b60fdb95175f4bdeda0ab384b6';
+const noxFiles={
+  'src/main.js':{before:'9bf38e70c9dd256282c1638c0193f77c7ba715db',after:'4f358821a9d4ff5c821f86012bfdd7358e5d9d22'}
+};
+
+function checkNox(repo,base,expectedHead){
+  const installed=checkWindmill(repo,'0e53bb7ff6cf99a85cb111e0f0946d524c24ef45',
+    '0e8a0d709c7cc43c299eae4199a85f0a79eec8ee',release110);
+  fail(repo.tree(release110)==='216b939d82380e3042ae13069756b0c60a0c0821','wrong #110 release tree');
+  checkVerifier(repo,base,expectedHead,release110,installed);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents('HEAD'),source=repo.parents(noxHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===noxHead&&
+    source?.length===1&&source[0]===release110&&
+    repo.tree(noxHead)==='b537c1debe7cf05e430a737b121a72d635012a49','wrong #112 ancestry or tree');
+  exactChanges(repo.changes(release110,noxHead),noxFiles);
+  exactChanges(repo.changes(base,'HEAD'),noxFiles);
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release110){
+    fail(String(number)==='113','only Nox policy PR #113 is eligible');
+    checkNox(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:false};
+  }
+  if(head===noxHead){
+    fail(String(number)==='112','only Nox PR #112 is eligible');
+    checkNox(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true};
+  }
   if(base===release108){
     fail(String(number)==='111','only windmill policy PR #111 is eligible');
     checkWindmill(repo,'HEAD',head);
@@ -371,6 +404,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release110||head===noxHead){
+    checkNox(repo,base===release110?'HEAD':base);
+    return true;
+  }
   if(base===release108||head===windmillHead){
     checkWindmill(repo,base===release108?'HEAD':base);
     return true;
@@ -412,15 +449,20 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const windmill=head===windmillHead,edge=head===edgeHead||base===release108||windmill;
+  const nox=head===noxHead,windmill=head===windmillHead||base===release110||nox;
+  const edge=head===edgeHead||base===release108||windmill;
   const chase=head===chaseHead||base===release106||edge;
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill};
+    inbound,contact,chase,edge,windmill,nox};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.nox&&Object.hasOwn(noxFiles,path)){
+    fail(head===noxFiles[path].after,'unreviewed Nox object '+path);
+    head=noxFiles[path].before;
+  }
   if(era.windmill&&Object.hasOwn(windmillFiles,path)){
     fail(head===windmillFiles[path].after,'unreviewed windmill object '+path);
     head=windmillFiles[path].before;
