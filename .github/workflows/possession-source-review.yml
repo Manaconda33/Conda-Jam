@@ -1,4 +1,4 @@
-name: Verify reviewed ball outline source
+name: Verify reviewed windmill source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed ball outline policy commit
+        description: Independently reviewed windmill policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 108
+        description: Current GitHub test merge for PR 110
         required: true
         type: string
       release_tree:
@@ -58,10 +58,14 @@ jobs:
           installed107 = '5fb686e32b301bc35c8c1114a0d5e4991f87e294'
           chase = '3cc0a876ced27331f8cbe2639ed23bae63801f5b'
           release106 = 'c64c9952925f79cf5645aa2ff009db87c55cb012'
-          game = '5d11b29a2ca2d3e41b7a020b3b5e13f9d48bf77f'
+          reviewed109 = 'c958ce70a2183d6862464ceb29649a434e6ad569'
+          installed109 = '7e62d481e318d94e0f25f15e1e9d23880ca60907'
+          edge = '5d11b29a2ca2d3e41b7a020b3b5e13f9d48bf77f'
+          release108 = 'd298328bde58ebac69a7c81d3541dbc5441899a3'
+          game = '5e26e926e22902b4d2f5d1cc2062f5d8560ada7f'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #109 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'c5222b9bb7cbed8b22891579726546f7d87fe3f9'
+          # The #111 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = '91a46c7f874fcb1a3590095d7b672746f3412f70'
 
           def require(ok, message):
               if not ok:
@@ -94,7 +98,8 @@ jobs:
           inbound_scope, inbound_pr = pull(103), pull(102)
           contact_scope, contact_pr = pull(105), pull(104)
           chase_scope, chase_pr = pull(107), pull(106)
-          scope, current = pull(109), pull(108)
+          edge_scope, edge_pr = pull(109), pull(108)
+          scope, current = pull(111), pull(110)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -140,13 +145,21 @@ jobs:
           require(chase_pr['merged'] and chase_pr['merge_commit_sha'] == release106 and
                   chase_pr['base']['sha'] == installed107 and chase_pr['head']['sha'] == chase,
                   'Unexpected #106 release')
-          identity(scope, 109, None, 'ball-edge-scope')
+          identity(edge_scope, 109, 5866644621, 'ball-edge-scope')
+          require(edge_scope['merged'] and edge_scope['merge_commit_sha'] == installed109 and
+                  edge_scope['base']['sha'] == release106 and edge_scope['head']['sha'] == reviewed109,
+                  'Unexpected #109 installation')
+          identity(edge_pr, 108, 5866600287, 'ball-edge')
+          require(edge_pr['merged'] and edge_pr['merge_commit_sha'] == release108 and
+                  edge_pr['base']['sha'] == installed109 and edge_pr['head']['sha'] == edge,
+                  'Unexpected #108 release')
+          identity(scope, 111, None, 'dunk-contact-scope')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release106 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #109 merge')
-          identity(current, 108, 5866600287, 'ball-edge')
+                  scope['base']['sha'] == release108 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #111 merge')
+          identity(current, 110, 5876794199, 'dunk-contact')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #108 base or head')
+                  current['base']['sha'] == main, 'Stale #110 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -160,9 +173,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=15', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/108/head:refs/check/head',
-              'refs/pull/108/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=17', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/110/head:refs/check/head',
+              'refs/pull/110/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -204,22 +217,29 @@ jobs:
                   rev(chase+'^{tree}') == '6c229c9c0ea3167ac4a7bb077a212e6dd552d29f' and
                   rev(release106+'^{tree}') == '679d2d0e4a5eb59fd122beb9f4dc6ed0e27f92ea',
                   'Wrong #106 ancestry or tree')
-          require(parents(main) == [release106, reviewed] and parents(reviewed) == [release106] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #109 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release106] and
-                  rev(game+'^{tree}') == 'ca39ecad4888d383c8aad8344baf9e3b342ecadc',
+          require(parents(installed109) == [release106, reviewed109] and parents(reviewed109) == [release106] and
+                  rev(installed109+'^{tree}') == rev(reviewed109+'^{tree}') ==
+                  'd5da48c5e9cff525b3664efb6ea2a58a7214787f', 'Wrong #109 ancestry or tree')
+          require(parents(release108) == [installed109, edge] and parents(edge) == [release106] and
+                  rev(edge+'^{tree}') == 'ca39ecad4888d383c8aad8344baf9e3b342ecadc' and
+                  rev(release108+'^{tree}') == '5ca50b6e7af8b431e89f7714ff1cc0b70e1573a2',
                   'Wrong #108 ancestry or tree')
+          require(parents(main) == [release108, reviewed] and parents(reviewed) == [release108] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #111 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release108] and
+                  rev(game+'^{tree}') == 'c7a7814c81a1e7219d6a5f449187bec82811c423',
+                  'Wrong #110 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/render/possession.js']
+          paths = ['src/main.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release106, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release108, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
