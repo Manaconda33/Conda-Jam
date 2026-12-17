@@ -134,20 +134,59 @@ export function paintBall(ctx,x,y,r,spin){
   ctx.stroke();ctx.restore();
 }
 
-export function paintControl(ctx,p,number,x,y){
-  const color=[aqua,'#ff8b92',gold,'#c99aff'][number-1]??cream;
-  const view=ctx.getTransform();
+function controlAnchor(view,p,x,y){
   const pad=p.charge?29:18;
   const left=(pad-view.e)/view.a,right=(480-pad-view.e)/view.a;
-  const cx=Math.round(clamp(x,left,right));
-  const cy=Math.round(clamp(y+6,(hudHeight+3-view.f)/view.d,(358-view.f)/view.d-pad));
+  const top=(hudHeight+3-view.f)/view.d,bottom=(358-view.f)/view.d-pad;
+  return {
+    left,right,top,bottom,
+    cx:Math.round(clamp(x,left,right)),
+    cy:Math.round(clamp(y+6,top,bottom)),
+    halfWidth:p.charge?28:17,
+    height:p.charge?28:20
+  };
+}
+
+export function paintControls(ctx,marks){
+  const view=ctx.getTransform();
+  const anchors=marks.map(([p,,x,y])=>controlAnchor(view,p,x,y));
+  if(marks.length===2){
+    // Order by controller so crossing feet do not swap stacked labels.
+    const first=marks[0][1]<marks[1][1]?0:1;
+    const upper=anchors[first],lower=anchors[1-first];
+    const dx=Math.abs(upper.cx-lower.cx),dy=lower.cy-upper.cy;
+    const width=upper.halfWidth+lower.halfWidth;
+    const gap=upper.height+3;
+    // Blend the offset in just before the labels would overlap.
+    const closeness=smooth((width+8-dx)/8)*
+      smooth((lower.height+8+dy)/8);
+    if(closeness>0&&dy<gap){
+      const shift=(gap-dy)*closeness/2;
+      let top=upper.cy-shift,bottom=lower.cy+shift;
+      const correction=Math.max(0,upper.top-top)-Math.max(0,bottom-lower.bottom);
+      top+=correction;bottom+=correction;
+      upper.offsetY=Math.round(top)-upper.cy;
+      lower.offsetY=Math.round(bottom)-lower.cy;
+    }
+  }
+  marks.forEach((mark,i)=>paintControl(ctx,...mark,anchors[i]));
+}
+
+export function paintControl(ctx,p,number,x,y,anchor=controlAnchor(ctx.getTransform(),p,x,y)){
+  const color=[aqua,'#ff8b92',gold,'#c99aff'][number-1]??cream;
+  const {left,right,cx,cy,offsetY=0}=anchor;
   ctx.save();
   if(x>=left&&x<=right){
     ctx.beginPath();ctx.ellipse(x,y+4,23,6,0,0,Math.PI*2);
     ctx.lineWidth=5;ctx.strokeStyle=ink;ctx.stroke();
     ctx.lineWidth=2.5;ctx.strokeStyle=color;ctx.stroke();
   }
-  ctx.translate(cx,cy);
+  if(offsetY){
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,cy+offsetY);
+    ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.stroke();
+    ctx.lineWidth=1.5;ctx.strokeStyle=color;ctx.stroke();
+  }
+  ctx.translate(cx,cy+offsetY);
   polygon(ctx,ink,[[-17,3],[-5,3],[0,-1],[5,3],[17,3],[14,19],[-14,19]]);
   polygon(ctx,color,[[-15,5],[-5,5],[0,1],[5,5],[15,5],[12,17],[-12,17]]);
   ctx.font='900 11px sans-serif';ctx.textAlign='center';ctx.fillStyle=ink;
