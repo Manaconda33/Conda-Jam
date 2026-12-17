@@ -178,15 +178,6 @@ export function paintFinish(ctx,rim,beat,reduced){
     ctx.save();
     ctx.globalAlpha=1-smooth((age-11)/8);
     paintBall(ctx,rim.rimX,rim.rimY+drop,9.4*rim.scale,age*.17);
-    if(drop<rim.netLength+10){
-      ctx.strokeStyle='#fff6dd';ctx.lineWidth=1.2*rim.scale;ctx.beginPath();
-      for(const i of [2,5,8,11,14]){
-        const p=rim.rimPoints[i];
-        ctx.moveTo(p.x,p.y);
-        ctx.lineTo(rim.rimX+(p.x-rim.rimX)*.65,p.y+rim.netLength);
-      }
-      ctx.stroke();
-    }
     ctx.restore();
   }
   if(!reduced&&age<18){
