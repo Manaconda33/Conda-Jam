@@ -313,6 +313,78 @@ function refreshGamepadBindings(){for(const [action] of Object.entries(gamepadAc
 $('reset-gamepad-bindings').addEventListener('click',()=>{gamepadButtons=normalizeGamepadButtons(null);refreshGamepadBindings();save()});
 function ensureAudio(){audio??=new AudioContext();if(audio.state==='suspended'&&!ui.audioPaused)audio.resume().catch(()=>{});return audio}
 function tone(freq=440,duration=.08,type='square',gain=.07){try{const ac=ensureAudio(),osc=ac.createOscillator(),amp=ac.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,ac.currentTime);osc.frequency.exponentialRampToValueAtTime(Math.max(50,freq*.66),ac.currentTime+duration);amp.gain.setValueAtTime(Math.max(.001,gain*effectsVolume),ac.currentTime);amp.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);osc.connect(amp);amp.connect(ac.destination);osc.start();osc.stop(ac.currentTime+duration)}catch{}}
+let hoopNoise;
+function playHoopSound(kind){
+  if(!effectsVolume)return;
+  try{
+    const ac=ensureAudio(),now=ac.currentTime;
+    function voice(source,time,duration,level,filter){
+      const amp=ac.createGain();
+      amp.gain.setValueAtTime(.0001,time);
+      amp.gain.linearRampToValueAtTime(level*effectsVolume,time+.004);
+      amp.gain.exponentialRampToValueAtTime(.0001,time+duration);
+      if(filter){source.connect(filter);filter.connect(amp)}
+      else source.connect(amp);
+      amp.connect(ac.destination);
+      source.start(time);
+      source.stop(time+duration);
+    }
+    function resonant(type,from,to,delay,duration,level){
+      const osc=ac.createOscillator(),time=now+delay;
+      osc.type=type;
+      osc.frequency.setValueAtTime(from,time);
+      osc.frequency.exponentialRampToValueAtTime(to,time+duration);
+      voice(osc,time,duration,level);
+    }
+    function texture(from,to,delay,duration,level){
+      if(!hoopNoise){
+        hoopNoise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.24),ac.sampleRate);
+        const samples=hoopNoise.getChannelData(0);
+        let bits=185677;
+        for(let i=0;i<samples.length;i++){
+          bits^=bits<<13;bits^=bits>>>17;bits^=bits<<5;
+          samples[i]=(bits>>>0)/2147483648-1;
+        }
+      }
+      const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),time=now+delay;
+      source.buffer=hoopNoise;
+      filter.type='bandpass';
+      filter.frequency.setValueAtTime(from,time);
+      filter.frequency.exponentialRampToValueAtTime(to,time+duration);
+      voice(source,time,duration,level,filter);
+    }
+    switch(kind){
+      case 'net':
+        texture(2250,790,0,.16,.36);
+        resonant('triangle',620,570,.025,.10,.067);
+        resonant('sine',930,870,.078,.14,.053);
+        break;
+      case 'dunk':
+        resonant('sine',148,54,0,.19,.48);
+        resonant('triangle',238,105,0,.097,.17);
+        texture(1750,380,.009,.19,.44);
+        break;
+      case 'rim':
+        resonant('triangle',935,715,0,.105,.24);
+        resonant('sine',1480,1200,.018,.105,.12);
+        texture(2600,1320,0,.055,.29);
+        break;
+      case 'glass':
+        resonant('triangle',350,188,0,.083,.20);
+        texture(1230,440,0,.075,.25);
+        break;
+    }
+  }catch{}
+}
+function playHoopContact(previousMode,previousEvent){
+  const ball=match.ball,event=match.events.at(-1);
+  if(ball.mode==='dunk'&&previousMode!=='dunk')playHoopSound('dunk');
+  else if(event&&event!==previousEvent){
+    if(previousMode==='shot'&&ball.scored&&!event.text.includes('goaltends'))playHoopSound('net');
+    else if(event.text==='The shot rattles off the rim!')playHoopSound('rim');
+    else if(event.text==='Bank shot off the glass!')playHoopSound('glass');
+  }
+}
 function musicVoice(freq,time,duration,type,gain){const osc=audio.createOscillator(),amp=audio.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,time);if(type==='sine')osc.frequency.exponentialRampToValueAtTime(42,time+duration);amp.gain.setValueAtTime(Math.max(.0001,gain*musicVolume),time);amp.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(amp);amp.connect(audio.destination);osc.start(time);osc.stop(time+duration)}
 function scheduleArcadeMusic(){if(!audio||audio.state!=='running')return;const horizon=audio.currentTime+.16,stepSeconds=60/112/4;while(ui.musicNext<horizon){const note=musicStep(ui.musicStep++%16),at=ui.musicNext;musicVoice(note.bassHz,at,.13,'triangle',.055);if(note.leadHz)musicVoice(note.leadHz,at,.105,'square',.026);if(note.kick)musicVoice(112,at,.16,'sine',.12);if(note.snare)musicVoice(186,at,.095,'square',.055);ui.musicNext+=stepSeconds}}
 function startArcadeMusic(){try{ensureAudio();if(ui.musicTimer)return;ui.musicStep=0;ui.musicNext=audio.currentTime+.04;scheduleArcadeMusic();ui.musicTimer=setInterval(scheduleArcadeMusic,25)}catch{}}
@@ -407,13 +479,22 @@ function frame(now){
   else{
     accumulator+=dt;const tick=1/60;const frames=inputs(),heldFrames=frames.map(input=>({...input,shootPressed:false,passPressed:false,stealPressed:false,shovePressed:false,blockPressed:false,pausePressed:false}));let firstTick=true;
     if(match.phase==='break'){const substituted=new Set();for(const input of frames){if(!input.passPressed)continue;const athlete=match.players.find(p=>p.id===input.playerId);if(athlete&&!substituted.has(athlete.team)){substitutePlayer(match,athlete.team);substituted.add(athlete.team);}}}
-    while(accumulator>=tick&&!match.pause){const tickStart=diagnostics.enabled?performance.now():0;stepMatch(match,firstTick?frames:heldFrames);if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);if(firstTick)consumeInputEdges(frames);firstTick=false;accumulator-=tick;if(match.phase==='final')break;}
+    while(accumulator>=tick&&!match.pause){
+      const previousMode=match.ball.mode,previousEvent=match.events.at(-1);
+      const tickStart=diagnostics.enabled?performance.now():0;
+      stepMatch(match,firstTick?frames:heldFrames);
+      if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);
+      playHoopContact(previousMode,previousEvent);
+      if(firstTick)consumeInputEdges(frames);
+      firstTick=false;accumulator-=tick;
+      if(match.phase==='final')break;
+    }
     if(match.phase==='final'&&!match.recordsRecorded){if(!practice){saved.leagueRecords=recordLeagueResult(saved.leagueRecords,homeSelect.value,awaySelect.value,match.score);saved.careerRecords=recordCareerMatch(saved.careerRecords,match);refreshTeamRecords();}if(campaign){saved.season=recordSeasonResult(saved.season,match.winner===0);match.campaignResult=match.winner===0?'WIN — ADVANCED':'LOSS — RUN ENDED';}if(tournamentMode){saved.tournament=recordTournamentResult(saved.tournament,match.winner===0);match.tournamentResult=saved.tournament.champion?'CUP CHAMPIONS!':match.winner===0?`ADVANCED TO ROUND ${saved.tournament.round+1}`:'ELIMINATED FROM THE JAM CUP';}match.recordsRecorded=true;save();}
     playGameCue();
   }
   render(dt);raf=requestAnimationFrame(frame);
 }
-function playGameCue(){const e=match.events.at(-1);if(!e||e===ui.lastSfxEvent)return;ui.lastSfxEvent=e;if(audioCaptions)eventText(e.text);const message=e.text.toLowerCase();if(screenShake&&!reducedFlash&&(message.includes('scores')||message.includes('jam!')))ui.shakeFrames=5;if(message.includes('scores')){tone(740,.18,'square',.12);setTimeout(()=>tone(988,.2,'triangle',.1),90)}else if(message.includes('jam!')){tone(190,.25,'sawtooth',.12);setTimeout(()=>tone(660,.22,'square',.1),100)}else if(message.includes('fire'))tone(990,.28,'triangle',.1);else if(message.includes('pass')||message.includes('catches'))tone(430,.07,'square',.05);else if(message.includes('pokes')||message.includes('rebound'))tone(210,.09,'triangle',.05);}
+function playGameCue(){const e=match.events.at(-1);if(!e||e===ui.lastSfxEvent)return;ui.lastSfxEvent=e;if(audioCaptions)eventText(e.text);const message=e.text.toLowerCase();if(screenShake&&!reducedFlash&&(message.includes('scores')||message.includes('jam!')))ui.shakeFrames=5;if(message.includes('jam!')){tone(190,.25,'sawtooth',.12);setTimeout(()=>tone(660,.22,'square',.1),100)}else if(message.includes('fire'))tone(990,.28,'triangle',.1);else if(message.includes('pass')||message.includes('catches'))tone(430,.07,'square',.05);else if(message.includes('pokes')||message.includes('rebound'))tone(210,.09,'triangle',.05);}
 const palette=t=>t.colors;
 function hexRgb(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
 function rgbHex(c){return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
