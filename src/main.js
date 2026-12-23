@@ -119,7 +119,7 @@ import { animationAssetManifest } from './content/animation-assets.js';
 import { supportingAnimationLibraries } from './content/supporting-animation-libraries.js';
 import { selectProductionSprite, productionBaseSilhouetteHeightRatio, productionSpriteBaselineOffsetY, legacySpritePose, athleteVisualScale, ballDrawDepth } from './render/animation-sprites.js';
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
-import { dragonQueenCarry, dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControl, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
+import { dragonQueenCarry, dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControls, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
 import { updateCameraX, updateReboundView } from './render/camera-tracking.js';
 import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
@@ -461,7 +461,7 @@ function framePossession(deltaSeconds,ball){
 function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
-  for(const mark of controlMarks)paintControl(ctx,...mark);
+  paintControls(ctx,controlMarks);
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
     const rim=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});
