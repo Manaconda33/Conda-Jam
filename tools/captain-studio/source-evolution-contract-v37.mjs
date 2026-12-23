@@ -326,24 +326,58 @@ const netFiles={
   'src/render/possession.js':{before:'f2ae69bdb497763648f04d70e2da05339f9f0025',after:'a968a5c47fc4135a41e7513ab04785b53cf88079'}
 };
 
-function checkNet(repo,base,expectedHead){
+function checkNet(repo,base,expectedHead,tip='HEAD'){
   const installed=checkNox(repo,'522d369ea21449d0160adc4e19efef525d34a595',
     'd4d6b512eb2ab3d95e261c1f761cfe1ac5a72d24',release112);
   fail(repo.tree(release112)==='635a19d855246155d375b7e62a26d8a99e7c82d3','wrong #112 release tree');
-  checkVerifier(repo,base,expectedHead,release112,installed);
+  const update=checkVerifier(repo,base,expectedHead,release112,installed);
   if(base==='HEAD')return;
 
-  const merge=repo.parents('HEAD'),source=repo.parents(netHead);
+  const merge=repo.parents(tip),source=repo.parents(netHead);
   fail(merge?.length===2&&merge[0]===base&&merge[1]===netHead&&
     source?.length===1&&source[0]===release112&&
     repo.tree(netHead)==='881687f0b01392e0183ce53295c702a492c5d2f4','wrong #114 ancestry or tree');
   exactChanges(repo.changes(release112,netHead),netFiles);
-  exactChanges(repo.changes(base,'HEAD'),netFiles);
+  exactChanges(repo.changes(base,tip),netFiles);
+  return update;
+}
+
+// #117 installs the verifier on the shipped net release. Only #116 may follow.
+const release114='3fc32f34eef83b3b6c7ebcc80ebf05d4ccb1be79';
+const markerHead='822f0cdc6ed19b2308915cde2a3a8b6a18962c3b';
+const markerFiles={
+  'src/main.js':{before:'0750767db672cfe468f1f7baae3b2b49d2bd8f7d',after:'523a54330ab5a0ea7d06edbb162b0c6e0fcdf40d'},
+  'src/render/possession.js':{before:'a968a5c47fc4135a41e7513ab04785b53cf88079',after:'ab97ec1823ff8572dede5214d6a0ed2c9e855788'}
+};
+
+function checkMarkers(repo,base,expectedHead){
+  const installed=checkNet(repo,'107c794dddfe61d7c089d34234343848b1e5dceb',
+    '867b9060736127dafb29f9f3acdd0e75f60768b6',release114);
+  fail(repo.tree(release114)==='e4d470c4c95b139af82643548b449a47a63d99d5','wrong #114 release tree');
+  checkVerifier(repo,base,expectedHead,release114,installed);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents('HEAD'),source=repo.parents(markerHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===markerHead&&
+    source?.length===1&&source[0]===release114&&
+    repo.tree(markerHead)==='3d59f1fde69653bd0ce38994962924cac43df2a5','wrong #116 ancestry or tree');
+  exactChanges(repo.changes(release114,markerHead),markerFiles);
+  exactChanges(repo.changes(base,'HEAD'),markerFiles);
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release114){
+    fail(String(number)==='117','only marker policy PR #117 is eligible');
+    checkMarkers(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:false};
+  }
+  if(head===markerHead){
+    fail(String(number)==='116','only marker PR #116 is eligible');
+    checkMarkers(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true};
+  }
   if(base===release112){
     fail(String(number)==='115','only net policy PR #115 is eligible');
     checkNet(repo,'HEAD',head);
@@ -438,6 +472,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release114||head===markerHead){
+    checkMarkers(repo,base===release114?'HEAD':base);
+    return true;
+  }
   if(base===release112||head===netHead){
     checkNet(repo,base===release112?'HEAD':base);
     return true;
@@ -487,17 +525,22 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const net=head===netHead,nox=head===noxHead||base===release112||net;
+  const markers=head===markerHead,net=head===netHead||base===release114||markers;
+  const nox=head===noxHead||base===release112||net;
   const windmill=head===windmillHead||base===release110||nox;
   const edge=head===edgeHead||base===release108||windmill;
   const chase=head===chaseHead||base===release106||edge;
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net};
+    inbound,contact,chase,edge,windmill,nox,net,markers};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.markers&&Object.hasOwn(markerFiles,path)){
+    fail(head===markerFiles[path].after,'unreviewed marker object '+path);
+    head=markerFiles[path].before;
+  }
   if(era.net&&Object.hasOwn(netFiles,path)){
     fail(head===netFiles[path].after,'unreviewed net object '+path);
     head=netFiles[path].before;
