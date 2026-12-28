@@ -350,24 +350,57 @@ const markerFiles={
   'src/render/possession.js':{before:'a968a5c47fc4135a41e7513ab04785b53cf88079',after:'ab97ec1823ff8572dede5214d6a0ed2c9e855788'}
 };
 
-function checkMarkers(repo,base,expectedHead){
+function checkMarkers(repo,base,expectedHead,tip='HEAD'){
   const installed=checkNet(repo,'107c794dddfe61d7c089d34234343848b1e5dceb',
     '867b9060736127dafb29f9f3acdd0e75f60768b6',release114);
   fail(repo.tree(release114)==='e4d470c4c95b139af82643548b449a47a63d99d5','wrong #114 release tree');
-  checkVerifier(repo,base,expectedHead,release114,installed);
+  const update=checkVerifier(repo,base,expectedHead,release114,installed);
   if(base==='HEAD')return;
 
-  const merge=repo.parents('HEAD'),source=repo.parents(markerHead);
+  const merge=repo.parents(tip),source=repo.parents(markerHead);
   fail(merge?.length===2&&merge[0]===base&&merge[1]===markerHead&&
     source?.length===1&&source[0]===release114&&
     repo.tree(markerHead)==='3d59f1fde69653bd0ce38994962924cac43df2a5','wrong #116 ancestry or tree');
   exactChanges(repo.changes(release114,markerHead),markerFiles);
-  exactChanges(repo.changes(base,'HEAD'),markerFiles);
+  exactChanges(repo.changes(base,tip),markerFiles);
+  return update;
+}
+
+// #119 installs the verifier on the shipped player-marker release. Only #118 may follow.
+const release116='16a49f52da5a4152c67a665fd962babbce069913';
+const audioHead='35794370d03a2a6128e54bde6c3c690c6a494e40';
+const audioFiles={
+  'src/main.js':{before:'523a54330ab5a0ea7d06edbb162b0c6e0fcdf40d',after:'07ef1a05a4e9f54ba2752651c3abdd39b29f0a99'}
+};
+
+function checkAudio(repo,base,expectedHead){
+  const installed=checkMarkers(repo,'2edbc3e167d3795a1a7bec1d7a1ac8ccbfa988f4',
+    'f0cad501f45aeaf51dd0632ee48c26ca98bb6338',release116);
+  fail(repo.tree(release116)==='962a2309740ceaef6fa49896f6b8b1934cc17889','wrong #116 release tree');
+  checkVerifier(repo,base,expectedHead,release116,installed);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents('HEAD'),source=repo.parents(audioHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===audioHead&&
+    source?.length===1&&source[0]===release116&&
+    repo.tree(audioHead)==='2209cfde6c192176f96f88503a94bdfa18866f38','wrong #118 ancestry or tree');
+  exactChanges(repo.changes(release116,audioHead),audioFiles);
+  exactChanges(repo.changes(base,'HEAD'),audioFiles);
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release116){
+    fail(String(number)==='119','only finish audio policy PR #119 is eligible');
+    checkAudio(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:false};
+  }
+  if(head===audioHead){
+    fail(String(number)==='118','only finish audio PR #118 is eligible');
+    checkAudio(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true};
+  }
   if(base===release114){
     fail(String(number)==='117','only marker policy PR #117 is eligible');
     checkMarkers(repo,'HEAD',head);
@@ -472,6 +505,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release116||head===audioHead){
+    checkAudio(repo,base===release116?'HEAD':base);
+    return true;
+  }
   if(base===release114||head===markerHead){
     checkMarkers(repo,base===release114?'HEAD':base);
     return true;
@@ -525,7 +562,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const markers=head===markerHead,net=head===netHead||base===release114||markers;
+  const audio=head===audioHead,markers=head===markerHead||base===release116||audio;
+  const net=head===netHead||base===release114||markers;
   const nox=head===noxHead||base===release112||net;
   const windmill=head===windmillHead||base===release110||nox;
   const edge=head===edgeHead||base===release108||windmill;
@@ -533,10 +571,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.audio&&Object.hasOwn(audioFiles,path)){
+    fail(head===audioFiles[path].after,'unreviewed finish audio object '+path);
+    head=audioFiles[path].before;
+  }
   if(era.markers&&Object.hasOwn(markerFiles,path)){
     fail(head===markerFiles[path].after,'unreviewed marker object '+path);
     head=markerFiles[path].before;
