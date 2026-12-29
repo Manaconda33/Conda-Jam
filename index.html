@@ -49,7 +49,7 @@
           <div class="touch-stick" aria-label="Movement joystick" role="application"><span></span></div>
           <div class="touch-actions"><button data-touch="shoot">SHOOT</button><button data-touch="pass">PASS</button><button data-touch="turbo">TURBO</button><button data-touch="reset" class="practice-reset" aria-label="Reset practice ball">RESET</button></div>
         </div>
-        <div class="game-footer"><span id="game-controls-hint">WASD MOVE · J SHOOT/BLOCK · K PASS/STEAL · L TURBO · L+K CHECK · ENTER PAUSE</span><button id="back-menu">QUIT TO MENU</button></div>
+        <div id="final-summary" class="final-summary hidden" role="status" aria-live="polite"><div id="final-winner"></div><div id="final-score"></div><div id="final-leader"></div></div><div class="game-footer"><span id="game-controls-hint">WASD MOVE · J SHOOT/BLOCK · K PASS/STEAL · L TURBO · L+K CHECK · ENTER PAUSE</span><button type="button" id="final-action" class="hidden">PLAY AGAIN</button><button id="back-menu">QUIT TO MENU</button></div>
       </div>
     </section>
     <dialog id="settings-dialog" aria-labelledby="settings-title">
