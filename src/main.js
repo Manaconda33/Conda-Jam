@@ -121,7 +121,7 @@ import { selectProductionSprite, productionBaseSilhouetteHeightRatio, production
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
 import { dragonQueenCarry, dunkClearance, fitRise, inboundBall, manacondaPalm, paintBall, paintControls, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
 import { updateCameraX, updateReboundView } from './render/camera-tracking.js';
-import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
+import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageContestFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
 import { boxScoreHeader, formatBoxScoreRow } from './ui/box-score.js';
 import { gamepadButtonLabels, normalizeGamepadButtons, readGamepadActions, readGamepadMovement } from './input/gamepad-controls.js';
@@ -541,7 +541,9 @@ function stageCameraBall(ball){
   }
   const ends=courtMarkings(court).ends,basketX=direction>0?ends[1].hoop[0]:ends[0].hoop[0];
   const focusX=isStageDunkAttack(owner?.animation?.clip)?owner.x:ball.x;
-  return {...ball,cameraFocusX:stageCameraFocusX(focusX,basketX,direction),viewDirection:direction};
+  const focus=stageCameraFocusX(focusX,basketX,direction);
+  const cameraFocusX=stageContestFocusX(focus,ball,match.players,ends,cameraZoom,direction);
+  return {...ball,cameraFocusX,viewDirection:direction};
 }
 function framePossession(deltaSeconds,ball){
   const cameraBall=stagePreview?stageCameraBall(ball):ball;

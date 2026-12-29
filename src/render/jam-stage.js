@@ -108,6 +108,46 @@ export function stageCameraFocusX(ballX,basketX,direction){
   return ballX+(attackFocus-ballX)*approach;
 }
 
+/**
+ * During a carried-ball possession, preserve sight of the nearest defender
+ * when possible. Only pan the existing stage camera: the ball and any
+ * already-visible attacking rim retain their safe horizontal space.
+ */
+export function stageContestFocusX(focusX,ball,players,ends,zoom=100,viewDirection=1){
+  if(ball?.mode!=='carried')return focusX;
+  const owner=players.find(p=>p.id===ball.ownerId);
+  if(!owner||isStageDunkAttack(owner.animation?.clip))return focusX;
+  let opponent=null,distance=Infinity;
+  for(const p of players){
+    if(p.team===owner.team)continue;
+    const d=Math.hypot(p.x-owner.x,p.y-owner.y);
+    if(d<distance){distance=d;opponent=p;}
+  }
+  if(!opponent||distance>=90)return focusX;
+  const width=JAM_STAGE.viewportWidth;
+  const magnification=clamp(Number.isFinite(zoom)?zoom/100:1,.5,2);
+  const pixelsPerUnit=width/(JAM_STAGE.courtLength*JAM_STAGE.standardSlicePercent/100)*magnification;
+  const view={cameraX:focusX,zoom,viewDirection};
+  const screenX=p=>projectJamStagePoint({x:p.x,y:p.y,...view})[0];
+  const pressure=clamp((90-distance)/30,0,1);
+  const sx=screenX(opponent);
+  const requested=clamp(sx-clamp(sx,56,width-56),-18*pixelsPerUnit,18*pixelsPerUnit)*pressure;
+  if(!requested)return focusX;
+  let minShift=-Infinity,maxShift=Infinity;
+  const keep=(x,margin)=>{
+    minShift=Math.max(minShift,x-Math.max(x,width-margin));
+    maxShift=Math.min(maxShift,x-Math.min(x,margin));
+  };
+  keep(screenX(owner),72);
+  keep(screenX(ball),72);
+  for(const end of ends){
+    if(end!==(viewDirection>0?ends[1]:ends[0]))continue;
+    const rim=stageHoopGeometry(end,view).rimX;
+    if(rim>=0&&rim<=width)keep(rim,28);
+  }
+  return clamp(focusX+clamp(requested,minShift,maxShift)/pixelsPerUnit,0,JAM_STAGE.courtLength);
+}
+
 /** Modest preview-only push-in that follows the authored dunker's apex. */
 export function stageAttackZoom(jumpZ){
   return 1+.08*clamp((Number(jumpZ)||0)/5,0,1);
