@@ -1,4 +1,4 @@
-name: Verify reviewed touch steering source
+name: Verify reviewed contest framing source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed touch steering policy commit
+        description: Independently reviewed contest framing policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 120
+        description: Current GitHub test merge for PR 122
         required: true
         type: string
       release_tree:
@@ -82,18 +82,22 @@ jobs:
           installed119 = '268579e5dbebc8a1645e53a35321c97bd0afcff4'
           audio = '35794370d03a2a6128e54bde6c3c690c6a494e40'
           release118 = '142ed2d80536f87a6697ec88b1dbee25f4fe76f9'
-          game = '1a8ac3c9635369c99c0e62de33d52129dd7bc3fe'
+          reviewed121 = '66aba63913a49f44dd8c3696a728fab9076ccc05'
+          installed121 = 'c0357a1410ad460634a1a182247f0d3ec00c6bc6'
+          touch = '1a8ac3c9635369c99c0e62de33d52129dd7bc3fe'
+          release120 = '4090b46823842d8eac2a7d847839067e7dbdc682'
+          game = '6558a45c5dac34859485ba361640aa50cdc82363'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #121 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = '0201352fdb34ee251a846f42312ea01738c3af78'
+          # The #123 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'a9e1aa6fa3f419f7a8d2648033989f8dd201572e'
 
           def require(ok, message):
               if not ok:
                   raise SystemExit(message)
 
-          def identity(pr, number, database_id, branch):
+          def identity(pr, number, database_id, branch, prefix='codex/conda-jam-'):
               require((pr['number'], pr['base']['ref'], pr['head']['ref']) ==
-                      (number, 'main', 'codex/conda-jam-' + branch)
+                      (number, 'main', prefix + branch)
                       and (database_id is None or pr['id'] == database_id)
                       and all(pr[side]['repo']['id'] == 1426372787 for side in ['head', 'base']),
                       'Unexpected PR or repository')
@@ -124,7 +128,8 @@ jobs:
           net_scope, net_pr = pull(115), pull(114)
           marker_scope, marker_pr = pull(117), pull(116)
           audio_scope, audio_pr = pull(119), pull(118)
-          scope, current = pull(121), pull(120)
+          touch_scope, touch_pr = pull(121), pull(120)
+          scope, current = pull(123), pull(122)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -218,13 +223,21 @@ jobs:
           require(audio_pr['merged'] and audio_pr['merge_commit_sha'] == release118 and
                   audio_pr['base']['sha'] == installed119 and audio_pr['head']['sha'] == audio,
                   'Unexpected #118 release')
-          identity(scope, 121, None, 'touch-steering-scope')
+          identity(touch_scope, 121, 6129205424, 'touch-steering-scope')
+          require(touch_scope['merged'] and touch_scope['merge_commit_sha'] == installed121 and
+                  touch_scope['base']['sha'] == release118 and touch_scope['head']['sha'] == reviewed121,
+                  'Unexpected #121 installation')
+          identity(touch_pr, 120, 6129186417, 'touch-steering')
+          require(touch_pr['merged'] and touch_pr['merge_commit_sha'] == release120 and
+                  touch_pr['base']['sha'] == installed121 and touch_pr['head']['sha'] == touch,
+                  'Unexpected #120 release')
+          identity(scope, 123, None, 'contest-framing-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release118 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #121 merge')
-          identity(current, 120, 6129186417, 'touch-steering')
+                  scope['base']['sha'] == release120 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #123 merge')
+          identity(current, 122, 6130285070, 'contest-framing', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #120 base or head')
+                  current['base']['sha'] == main, 'Stale #122 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -238,9 +251,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=27', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/120/head:refs/check/head',
-              'refs/pull/120/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=29', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/122/head:refs/check/head',
+              'refs/pull/122/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -323,21 +336,27 @@ jobs:
           require(parents(release118) == [installed119, audio] and parents(audio) == [release116] and
                   rev(audio+'^{tree}') == '2209cfde6c192176f96f88503a94bdfa18866f38' and
                   rev(release118+'^{tree}') == '41e8824547beea3988f6c2873383203aa4ee18bd', 'Wrong #118 ancestry or tree')
-          require(parents(main) == [release118, reviewed] and parents(reviewed) == [release118] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #121 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release118] and
-                  rev(game+'^{tree}') == '789c92bef1236462c7fdee13373a1e5f10bff700', 'Wrong #120 ancestry or tree')
+          require(parents(installed121) == [release118, reviewed121] and parents(reviewed121) == [release118] and
+                  rev(installed121+'^{tree}') == rev(reviewed121+'^{tree}') ==
+                  'f525968db1fa9bed0ca39e3c7d4f0403013ff6fe', 'Wrong #121 ancestry or tree')
+          require(parents(release120) == [installed121, touch] and parents(touch) == [release118] and
+                  rev(touch+'^{tree}') == '789c92bef1236462c7fdee13373a1e5f10bff700' and
+                  rev(release120+'^{tree}') == '19c4eedfef9067d4df1c38414930396612465f0b', 'Wrong #120 ancestry or tree')
+          require(parents(main) == [release120, reviewed] and parents(reviewed) == [release120] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #123 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release120] and
+                  rev(game+'^{tree}') == '61d613cfc6084cbffc6662d7383208f6c3b561fb', 'Wrong #122 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/main.js']
+          paths = ['src/main.js', 'src/render/jam-stage.js', 'tests/jam-stage-projection.test.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release118, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release120, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)

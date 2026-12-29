@@ -396,24 +396,60 @@ const touchFiles={
   'src/main.js':{before:'07ef1a05a4e9f54ba2752651c3abdd39b29f0a99',after:'de4a8fc3de362cd90b85f841b5bdb48eda686b03'}
 };
 
-function checkTouch(repo,base,expectedHead){
+function checkTouch(repo,base,expectedHead,tip='HEAD'){
   const installed=checkAudio(repo,'268579e5dbebc8a1645e53a35321c97bd0afcff4',
     '20e53520914ca013046346aff86cbe6e960e0306',release118);
   fail(repo.tree(release118)==='41e8824547beea3988f6c2873383203aa4ee18bd','wrong #118 release tree');
-  checkVerifier(repo,base,expectedHead,release118,installed);
+  const update=checkVerifier(repo,base,expectedHead,release118,installed);
   if(base==='HEAD')return;
 
-  const merge=repo.parents('HEAD'),source=repo.parents(touchHead);
+  const merge=repo.parents(tip),source=repo.parents(touchHead);
   fail(merge?.length===2&&merge[0]===base&&merge[1]===touchHead&&
     source?.length===1&&source[0]===release118&&
     repo.tree(touchHead)==='789c92bef1236462c7fdee13373a1e5f10bff700','wrong #120 ancestry or tree');
   exactChanges(repo.changes(release118,touchHead),touchFiles);
-  exactChanges(repo.changes(base,'HEAD'),touchFiles);
+  exactChanges(repo.changes(base,tip),touchFiles);
+  return update;
+}
+
+// #123 installs the verifier on the shipped touch steering release. Only #122 may follow.
+const release120='4090b46823842d8eac2a7d847839067e7dbdc682';
+const contestHead='6558a45c5dac34859485ba361640aa50cdc82363';
+const contestFiles={
+  'src/main.js':{before:'de4a8fc3de362cd90b85f841b5bdb48eda686b03',after:'7361f10d3846cf243d12cbad11f35eee67d5fb6a'},
+  'src/render/jam-stage.js':{before:'4fd0e7a35965aa2d9f30e98884b2a21735f9a66f',after:'1bf7527996d433db7d8807718904301270ad7627'},
+  'tests/jam-stage-projection.test.js':{before:'76b82f0899a19b15eaf58638eccc6d09782c10c1',after:'e5996d58396e46e67e9ace8f3db70d26d6398657'}
+};
+
+function checkContest(repo,base,expectedHead,tip='HEAD'){
+  const installed=checkTouch(repo,'c0357a1410ad460634a1a182247f0d3ec00c6bc6',
+    '66aba63913a49f44dd8c3696a728fab9076ccc05',release120);
+  fail(repo.tree(release120)==='19c4eedfef9067d4df1c38414930396612465f0b','wrong #120 release tree');
+  const update=checkVerifier(repo,base,expectedHead,release120,installed);
+  if(base==='HEAD')return;
+
+  const merge=repo.parents(tip),source=repo.parents(contestHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===contestHead&&
+    source?.length===1&&source[0]===release120&&
+    repo.tree(contestHead)==='61d613cfc6084cbffc6662d7383208f6c3b561fb','wrong #122 ancestry or tree');
+  exactChanges(repo.changes(release120,contestHead),contestFiles);
+  exactChanges(repo.changes(base,tip),contestFiles);
+  return update;
 }
 
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release120){
+    fail(String(number)==='123','only contest framing policy PR #123 is eligible');
+    checkContest(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:false};
+  }
+  if(head===contestHead){
+    fail(String(number)==='122','only contest framing PR #122 is eligible');
+    checkContest(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true};
+  }
   if(base===release118){
     fail(String(number)==='121','only touch steering policy PR #121 is eligible');
     checkTouch(repo,'HEAD',head);
@@ -538,6 +574,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release120||head===contestHead){
+    checkContest(repo,base===release120?'HEAD':base);
+    return true;
+  }
   if(base===release118||head===touchHead){
     checkTouch(repo,base===release118?'HEAD':base);
     return true;
@@ -599,7 +639,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const touch=head===touchHead,audio=head===audioHead||base===release118||touch;
+  const contest=head===contestHead,touch=head===touchHead||base===release120||contest;
+  const audio=head===audioHead||base===release118||touch;
   const markers=head===markerHead||base===release116||audio;
   const net=head===netHead||base===release114||markers;
   const nox=head===noxHead||base===release112||net;
@@ -609,10 +650,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.contest&&Object.hasOwn(contestFiles,path)){
+    fail(head===contestFiles[path].after,'unreviewed contest framing object '+path);
+    head=contestFiles[path].before;
+  }
   if(era.touch&&Object.hasOwn(touchFiles,path)){
     fail(head===touchFiles[path].after,'unreviewed touch steering object '+path);
     head=touchFiles[path].before;
