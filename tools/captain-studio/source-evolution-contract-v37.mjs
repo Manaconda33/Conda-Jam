@@ -437,9 +437,43 @@ function checkContest(repo,base,expectedHead,tip='HEAD'){
   return update;
 }
 
+// #125 installs the exact final-screen verifier on the shipped contest release.
+const release122='0a1df2a778ad60b7603406e221960b93ba0ef346';
+const finalHead='a418409eb445d2b022599a8ae33bdf882cf708e2';
+const finalFiles={
+  'index.html':{before:'de27c4e7b1b835e4da38e8dd23d128a8481bc6e1',after:'b3eabac91d36f871650db1bb02b19f1bb25d2930'},
+  'src/main.js':{before:'7361f10d3846cf243d12cbad11f35eee67d5fb6a',after:'5a50d112292124979aa8ff161149c15aa5c0bd27'},
+  'src/style.css':{before:'eebe32c23f64b97f9d32aa0d1ac3ccf424108ddf',after:'e29adb149864b3afe59a6b4e36a1ba9c70a3117d'}
+};
+
+function checkFinal(repo,base,expectedHead,tip='HEAD'){
+  const installed=checkContest(repo,'f4e4d50335c31ce3024a7b6a8bd7e3f97b853af3',
+    '65d045222ba63fa517941a657b973c7ef147c626',release122);
+  fail(repo.tree(release122)==='640a5c2466b66bc1b586ee5c33d766186745fab0','wrong #122 release tree');
+  const update=checkVerifier(repo,base,expectedHead,release122,installed);
+  if(base==='HEAD')return;
+  const merge=repo.parents(tip),source=repo.parents(finalHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===finalHead&&
+    source?.length===1&&source[0]===release122&&
+    repo.tree(finalHead)==='cc94cda6f0e45d3c216c452656b59b4c2c87e7a2','wrong #124 ancestry or tree');
+  exactChanges(repo.changes(release122,finalHead),finalFiles);
+  exactChanges(repo.changes(base,tip),finalFiles);
+  return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release122){
+    fail(String(number)==='125','only final-screen policy PR #125 is eligible');
+    checkFinal(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:false};
+  }
+  if(head===finalHead){
+    fail(String(number)==='124','only final-screen PR #124 is eligible');
+    checkFinal(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true};
+  }
   if(base===release120){
     fail(String(number)==='123','only contest framing policy PR #123 is eligible');
     checkContest(repo,'HEAD',head);
@@ -574,6 +608,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release122||head===finalHead){
+    checkFinal(repo,base===release122?'HEAD':base);
+    return true;
+  }
   if(base===release120||head===contestHead){
     checkContest(repo,base===release120?'HEAD':base);
     return true;
@@ -639,7 +677,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const contest=head===contestHead,touch=head===touchHead||base===release120||contest;
+  const final=head===finalHead,contest=head===contestHead||base===release122||final;
+  const touch=head===touchHead||base===release120||contest;
   const audio=head===audioHead||base===release118||touch;
   const markers=head===markerHead||base===release116||audio;
   const net=head===netHead||base===release114||markers;
@@ -650,10 +689,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.final&&Object.hasOwn(finalFiles,path)){
+    fail(head===finalFiles[path].after,'unreviewed final-screen object '+path);
+    head=finalFiles[path].before;
+  }
   if(era.contest&&Object.hasOwn(contestFiles,path)){
     fail(head===contestFiles[path].after,'unreviewed contest framing object '+path);
     head=contestFiles[path].before;
