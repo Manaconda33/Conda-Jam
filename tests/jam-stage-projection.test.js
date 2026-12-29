@@ -14,6 +14,7 @@ import {
   stageAttackZoom,
   stageDunkContactOffsetPixels,
   stageCameraFocusX,
+  stageContestFocusX,
   isStageDunkAttack,
   stageViewShearDirection,
   stageHoopGeometry,
@@ -202,4 +203,52 @@ test('stage hoops use court anchors, reference-sized rims, and distinct support 
     assert.ok(assemblyHeightPercent>=55&&assemblyHeightPercent<=66,`assembly is ${assemblyHeightPercent.toFixed(1)}% H`);
     assert.ok(boardWidthPercent>=12&&boardWidthPercent<=16,`board is ${boardWidthPercent.toFixed(1)}% W`);
   }
+});
+
+
+test('live dribble camera reveals an approaching offscreen defender, while keeping carrier and attack rim readable',()=>{
+  // Reproduced on the touch-steering build during a right-to-left reversal.
+  const ends=courtMarkings().ends;
+  const carrier={id:'p1',team:0,x:29.55,y:41.42};
+  const nearest={id:'d1',team:1,x:87.62,y:36.02,vx:-.392,vy:.042};
+  const other={id:'d2',team:1,x:114.91,y:64.24};
+  const ball={mode:'carried',ownerId:'p1',x:28.05,y:41.42};
+  const focus=stageCameraFocusX(ball.x,ends[1].hoop[0],1);
+  const original={cameraX:focus,viewDirection:1,zoom:100};
+  const shifted=stageContestFocusX(focus,ball,[carrier,nearest,other],ends,100,1);
+  const next={...original,cameraX:shifted};
+  assert.ok(shifted>focus && shifted-focus<=18);
+  const before=projectJamStagePoint({...nearest,...original})[0];
+  const after=projectJamStagePoint({...nearest,...next})[0];
+  assert.ok(before>480 && after<460, `defender ${before} -> ${after}`);
+  const ownerX=projectJamStagePoint({...carrier,...next})[0];
+  assert.ok(ownerX>=72 && ownerX<=408);
+  // The non-target backcourt rim may leave the view to reveal live opposition.
+  const reflect=p=>({...p,x:200-p.x});
+  const mirror=stageContestFocusX(200-focus,reflect(ball),[carrier,nearest,other].map(reflect),ends,100,-1);
+  assert.ok(Math.abs(shifted+mirror-200)<1e-7,'left/right possession remains symmetric');
+});
+
+test('contest camera does not change shots, passes, loose balls, distant defenders, or already visible defenders',()=>{
+  const ends=courtMarkings().ends;
+  const carrier={id:'p1',team:0,x:100,y:50},ball={mode:'carried',ownerId:'p1',x:100,y:50};
+  const focus=100,defender={id:'d1',team:1,x:157,y:50};
+  for(const mode of ['shot','pass','loose','dunk','dead']){
+    assert.equal(stageContestFocusX(focus,{...ball,mode},[carrier,defender],ends,100,1),focus);
+  }
+  assert.equal(stageContestFocusX(focus,ball,[carrier,{...defender,x:115}],ends,100,1),focus);
+  assert.equal(stageContestFocusX(focus,ball,[carrier,{...defender,x:198}],ends,100,1),focus);
+  assert.equal(stageContestFocusX(focus,ball,[carrier,{...defender,team:0}],ends,100,1),focus);
+});
+
+test('contest camera does not sacrifice a visible target basket to a trailing defender',()=>{
+  const ends=courtMarkings().ends;
+  const owner={id:'p1',team:0,x:145,y:50},ball={mode:'carried',x:145,y:50,ownerId:'p1'};
+  const trailing={id:'d1',team:1,x:80,y:50};
+  const focus=stageCameraFocusX(ball.x,ends[1].hoop[0],1);
+  const shifted=stageContestFocusX(focus,ball,[owner,trailing],ends,100,1);
+  assert.ok(shifted<focus,'trailing defender gets more space');
+  const rim=stageHoopGeometry(ends[1],{cameraX:shifted,viewDirection:1}).rimX;
+  assert.ok(rim>=28&&rim<=452,`target rim stays in the viewport: ${rim}`);
+  assert.equal(stageContestFocusX(focus,ball,[{...owner,animation:{clip:'dunk-left'}},trailing],ends,100,1),focus);
 });
