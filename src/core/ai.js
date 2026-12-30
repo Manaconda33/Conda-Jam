@@ -199,6 +199,16 @@ function handlerInput(ctx, match, state, p, tuning) {
   const out = { x: 0, y: 0 };
   const settled = match.possessionAge > tuning.reaction;
 
+  // At the final buzzer, a close game is worth a last attempt even from
+  // outside the usual shot range. Leave enough ticks for the release;
+  // never steal the human's input or force a heave when already ahead.
+  const deficit = match.score[1 - p.team] - match.score[p.team];
+  const clutchClock = Math.min(match.clock, match.shotClock);
+  if (!p.animation?.action && !match.practice && match.period >= 4 && deficit >= 0 && deficit <= 3 &&
+      clutchClock >= (anchorTick('shoot', 'release') + 1) / 60 && match.clock <= 0.65) {
+    return { ...out, shootPressed: true };
+  }
+
   // Finish at the rim: dunk when moving downhill, otherwise lay it in.
   const towardRim = (hoop.x - p.x) * p.vx > 0.12;
   if (p.dunk > 70 && toHoop < 18 && towardRim) return { ...move(p, hoop, true), shootPressed: true };
