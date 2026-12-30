@@ -271,6 +271,19 @@ function paintReward(ctx,{scorer,age,dunk,points},reduced){
   ctx.restore();
 }
 
+// Round the last live seconds up to tenths, never displaying zero while
+// there is still a simulation tick left. Keep practice and elapsed clocks
+// distinct, and leave the regular scoreboard format unchanged.
+const liveTenths=seconds=>(Math.max(1,Math.ceil(seconds*10-1e-8))/10).toFixed(1);
+export function formatGameClock(seconds,practice=false){
+  if(practice)return '--:--';
+  return seconds>0&&seconds<10?liveTenths(seconds):
+    Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+}
+export function formatShotClock(seconds){
+  return seconds>0&&seconds<5?liveTenths(seconds):String(Math.ceil(seconds));
+}
+
 export function paintScoreboard(ctx,match,teams,portrait,captions,reduced){
   const beat=scoreBeat(match);
   ctx.save();
@@ -309,10 +322,10 @@ export function paintScoreboard(ctx,match,teams,portrait,captions,reduced){
   }
   ctx.font='bold 11px monospace';ctx.fillStyle='#aaaacb';
   ctx.fillText(match.period>4?'OT'+(match.period-4):'Q'+match.period,240,12);
-  const clock=match.practice?'--:--':Math.floor(match.clock/60)+':'+String(Math.floor(match.clock%60)).padStart(2,'0');
-  ctx.fillStyle='#fff';ctx.font='900 17px monospace';ctx.fillText(clock,240,30,58);
+  const clock=formatGameClock(match.clock,match.practice);
+  ctx.fillStyle=!match.practice&&match.clock>0&&match.clock<10?gold:'#fff';ctx.font='900 17px monospace';ctx.fillText(clock,240,30,58);
   ctx.fillStyle=match.shotClock<=5?'#ff745b':gold;ctx.font='bold 11px monospace';
-  ctx.fillText('SHOT '+Math.ceil(match.shotClock),240,44);
+  ctx.fillText('SHOT '+formatShotClock(match.shotClock),240,44);
   if(beat)paintReward(ctx,beat,reduced);
   const stale=['Tip-off!','Inbound!'].includes(match.lastEvent)&&match.possessionAge>80;
   if(captions&&!stale&&match.lastEvent&&(!beat||match.lastEvent.includes('goaltend'))){
