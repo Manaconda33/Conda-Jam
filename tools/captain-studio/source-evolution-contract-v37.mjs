@@ -483,9 +483,41 @@ function checkContactAudio(repo,base,expectedHead,tip='HEAD'){
   return update;
 }
 
+// #129 installs the exact landscape-touch verifier on the shipped contact-audio release.
+const release126='75c965e028d5c52f9cd0ab931d3f5f12eee68d89';
+const landscapeHead='c8da929b94b068928ec1d5a0dcdf627c82766c05';
+const landscapeFiles={
+  'src/style.css':{before:'e29adb149864b3afe59a6b4e36a1ba9c70a3117d',after:'f53b4f324bce8e217a1125d2fb3a2714aac8f84f'}
+};
+
+function checkLandscape(repo,base,expectedHead,tip='HEAD'){
+  const installed=checkContactAudio(repo,'c7bd168482bfed9e57d3e267224a41591fb79740',
+    'a205eebebae26cd0acd931bddd229e5d88836764',release126);
+  fail(repo.tree(release126)==='598dbc0e7af41cba71e2a0bf767c7d4051e83773','wrong #126 release tree');
+  const update=checkVerifier(repo,base,expectedHead,release126,installed);
+  if(base==='HEAD')return;
+  const merge=repo.parents(tip),source=repo.parents(landscapeHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===landscapeHead&&
+    source?.length===1&&source[0]===release126&&
+    repo.tree(landscapeHead)==='daf53496b4587e9bb98a1b637ad37fddd8610872','wrong #128 ancestry or tree');
+  exactChanges(repo.changes(release126,landscapeHead),landscapeFiles);
+  exactChanges(repo.changes(base,tip),landscapeFiles);
+  return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release126){
+    fail(String(number)==='129','only landscape-touch policy PR #129 is eligible');
+    checkLandscape(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:false};
+  }
+  if(head===landscapeHead){
+    fail(String(number)==='128','only landscape-touch PR #128 is eligible');
+    checkLandscape(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true};
+  }
   if(base===release124){
     fail(String(number)==='127','only contact-audio policy PR #127 is eligible');
     checkContactAudio(repo,'HEAD',head);
@@ -640,6 +672,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release126||head===landscapeHead){
+    checkLandscape(repo,base===release126?'HEAD':base);
+    return true;
+  }
   if(base===release124||head===contactAudioHead){
     checkContactAudio(repo,base===release124?'HEAD':base);
     return true;
@@ -713,7 +749,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const contactAudio=head===contactAudioHead,final=head===finalHead||base===release124||contactAudio;
+  const landscape=head===landscapeHead,contactAudio=head===contactAudioHead||base===release126||landscape;
+  const final=head===finalHead||base===release124||contactAudio;
   const contest=head===contestHead||base===release122||final;
   const touch=head===touchHead||base===release120||contest;
   const audio=head===audioHead||base===release118||touch;
@@ -726,10 +763,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.landscape&&Object.hasOwn(landscapeFiles,path)){
+    fail(head===landscapeFiles[path].after,'unreviewed landscape object '+path);
+    head=landscapeFiles[path].before;
+  }
   if(era.contactAudio&&Object.hasOwn(contactAudioFiles,path)){
     fail(head===contactAudioFiles[path].after,'unreviewed contact-audio object '+path);
     head=contactAudioFiles[path].before;
