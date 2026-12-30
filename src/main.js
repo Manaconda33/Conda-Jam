@@ -123,7 +123,7 @@ import { selectProductionSprite, productionBaseSilhouetteHeightRatio, production
 import { courtMarkings, ballHeightPixels } from './render/court-geometry.js';
 import { dragonQueenCarry, dunkClearance, fitRise, formatGameClock, formatShotClock, inboundBall, manacondaPalm, paintBall, paintControls, paintFinish, paintScoreboard, possessionPan, projectShot, scoreBeat } from './render/possession.js';
 import { updateCameraX, updateReboundView } from './render/camera-tracking.js';
-import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageContestFocusX, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
+import { JAM_STAGE, projectJamStagePoint, stageAthleteScale, stageAttackPanY, stageAttackZoom, stageBallHeightPixels, stageCameraFocusX, stageContestFocusX, stageShotFrame, stageDunkContactOffsetPixels, stageHoopGeometry, stageMidcourtScreenX, isStageDunkAttack } from './render/jam-stage.js';
 import { createDebugDiagnostics, debugLines, recordDebugFrame, recordDebugTick, setDebugEnabled } from './render/debug-diagnostics.js';
 import { boxScoreHeader, formatBoxScoreRow } from './ui/box-score.js';
 import { gamepadButtonLabels, normalizeGamepadButtons, readGamepadActions, readGamepadMovement } from './input/gamepad-controls.js';
@@ -659,13 +659,14 @@ function stageCameraBall(ball){
   const ends=courtMarkings(court).ends,basketX=direction>0?ends[1].hoop[0]:ends[0].hoop[0];
   const focusX=isStageDunkAttack(owner?.animation?.clip)?owner.x:ball.x;
   const focus=stageCameraFocusX(focusX,basketX,direction);
-  const cameraFocusX=stageContestFocusX(focus,ball,match.players,ends,cameraZoom,direction);
-  return {...ball,cameraFocusX,viewDirection:direction};
+  const contestFocus=stageContestFocusX(focus,ball,match.players,ends,cameraZoom,direction);
+  const shotFrame=stageShotFrame(contestFocus,ball,owner,direction>0?ends[1]:ends[0],camX,cameraZoom,direction,match.players.filter(p=>controlled.includes(p.id)));
+  return {...ball,cameraFocusX:shotFrame.focusX,shotFrameRate:shotFrame.rate,viewDirection:direction};
 }
 function framePossession(deltaSeconds,ball){
   const cameraBall=stagePreview?stageCameraBall(ball):ball;
   const dunkSequence=stagePreview&&match.players.some(p=>isStageDunkAttack(p.animation?.clip));
-  camX=updateCameraX(camX,cameraBall,deltaSeconds*(dunkSequence?1.7:1),cameraZoom);
+  camX=updateCameraX(camX,cameraBall,deltaSeconds*(dunkSequence?1.7:(cameraBall.shotFrameRate??1)),cameraZoom);
   updateTouchActions();
   controlMarks.length=0;
   if(!stagePreview)return;
