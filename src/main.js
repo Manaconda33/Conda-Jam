@@ -720,11 +720,48 @@ function paintContactRecoveryTag(){
   ctx.fillStyle='#fff4dc';ctx.fillText(label,left+width/2,top+height/2,width-10);
   ctx.restore();
 }
+// An edge cue reports the actual location of an offscreen passing partner,
+// not an open lane or a promise that the pass will reach them.
+function paintOffscreenTeammate(){
+  if(!stagePreview||match.phase!=='playing'||match.pause||match.scorePause>0||
+    match.ball.mode!=='carried'||controlled.length!==1)return;
+  const carrier=match.players.find(p=>p.id===controlled[0]);
+  if(!carrier||match.ball.ownerId!==carrier.id||!carrier.hasBall||carrier.stun>0||
+    carrier.charge>0||carrier.animation?.action)return;
+  const teammate=match.players.find(p=>p.team===carrier.team&&p.id!==carrier.id);
+  if(!teammate||teammate.stun>0)return;
+  const m=ctx.getTransform();
+  const screen=p=>{const [x,y]=project(p.x,p.y);return [m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]};
+  const [tx,ty]=screen(teammate),[hx,hy]=screen(carrier);
+  if(hx<54||hx>426||!(tx< -30||tx>510))return;
+  const right=tx>480,label=teammate.name.split(' ')[0].toUpperCase().slice(0,12);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  ctx.font='900 13px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  const width=Math.max(66,Math.min(132,Math.ceil(ctx.measureText(label).width)+30)),height=20;
+  const left=right?480-width-4:4,mid=left+width/2;
+  const visible=match.players.filter(p=>p!==teammate).map(screen);
+  // Keep the edge tab clear of a visible body's floor/upper silhouette and
+  // the scoreboard. Only one tab exists, and the ball remains the top layer.
+  const clampY=y=>Math.max(64,Math.min(325,y));
+  const choices=[ty,ty-28,ty+28,ty-56,ty+56].map(clampY);
+  const score=y=>Math.abs(y-clampY(ty))+
+    visible.reduce((n,[x,py])=>n+(x>left-18&&x<left+width+18&&y>py-92&&y<py+12?95:0),0);
+  const cy=Math.round(choices.reduce((a,b)=>score(b)<score(a)?b:a));
+  const top=cy-height/2,accent=carrier.team===0?'#9bf8d4':'#ffe09f';
+  ctx.fillStyle='#201426';ctx.fillRect(left,top,width,height);
+  ctx.strokeStyle=accent;ctx.lineWidth=1.5;ctx.strokeRect(left+.5,top+.5,width-1,height-1);
+  ctx.fillStyle=accent;ctx.fillText(label,mid+(right?-7:7),cy,width-28);
+  const ax=right?left+width-12:left+12,dir=right?1:-1;
+  ctx.beginPath();ctx.moveTo(ax-dir*4,cy-5);ctx.lineTo(ax+dir*4,cy);ctx.lineTo(ax-dir*4,cy+5);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+
 function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
   paintContactImpact();
   paintControls(ctx,controlMarks);
+  paintOffscreenTeammate();
   paintContactRecoveryTag();
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
