@@ -1010,9 +1010,39 @@ function checkRimCloseout(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #180 installs exact carrier turn-response scope on shipped rim closeouts.
+const release177='03d21ee3f36215a9086b4d63ed04a343994448be';
+const carrierTurnHead='c796af99bd5ea5eadde5cb44186b7c8f18fe80a1';
+const carrierTurnFiles={
+ 'src/core/simulation.js':{before:'a406a8d65ebb98a06b57d4d976764834f4a410d6',after:'bd3c4820759852de9362c63ddeb6701a4b9e49f0'}
+};
+function checkCarrierTurn(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkRimCloseout(repo,'fe1f3078190a4d463613c4b1bb56b9daec7c0fa2',
+   'cb8d1b4223983ad038783a9083ee8267ab666dff',release177);
+ fail(repo.tree(release177)==='c442724d31fbf1e88615c0480a1dc5637bfa5056','wrong #177 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release177,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(carrierTurnHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===carrierTurnHead&&source?.length===1&&source[0]===release177&&
+   repo.tree(carrierTurnHead)==='a07667185261450714de8283363ee606322b04a8','wrong #179 ancestry or tree');
+ exactChanges(repo.changes(release177,carrierTurnHead),carrierTurnFiles);
+ exactChanges(repo.changes(base,tip),carrierTurnFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release177){
+    fail(String(number)==='180','only carrier-turn policy PR #180 is eligible');
+    checkCarrierTurn(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:false};
+  }
+  if(head===carrierTurnHead){
+    fail(String(number)==='179','only carrier-turn PR #179 is eligible');
+    checkCarrierTurn(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true};
+  }
   if(base===release175){
     fail(String(number)==='178','only rim-closeout policy PR #178 is eligible');
     checkRimCloseout(repo,'HEAD',head);
@@ -1422,6 +1452,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release177||head===carrierTurnHead){
+    checkCarrierTurn(repo,base===release177?'HEAD':base);
+    return true;
+  }
   if(base===release175||head===rimCloseoutHead){
     checkRimCloseout(repo,base===release175?'HEAD':base);
     return true;
@@ -1599,7 +1633,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const rimCloseout=head===rimCloseoutHead,defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
+  const carrierTurn=head===carrierTurnHead,rimCloseout=head===rimCloseoutHead||base===release177||carrierTurn;
+  const defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
   const jumperGatherBrake=head===jumperGatherBrakeHead||base===release173||defensiveSwitches;
   const pressureOutletPass=head===pressureOutletPassHead||base===release171||jumperGatherBrake;
   const clutchContestedGather=head===clutchContestedGatherHead||base===release169||pressureOutletPass;
@@ -1637,10 +1672,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.carrierTurn&&Object.hasOwn(carrierTurnFiles,path)){
+    fail(head===carrierTurnFiles[path].after,'unreviewed carrier turn object '+path);
+    head=carrierTurnFiles[path].before;
+  }
   if(era.rimCloseout&&Object.hasOwn(rimCloseoutFiles,path)){
     fail(head===rimCloseoutFiles[path].after,'unreviewed rim closeout object '+path);
     head=rimCloseoutFiles[path].before;
