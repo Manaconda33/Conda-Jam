@@ -106,6 +106,7 @@ import {annaPickupDisplay} from './render/anna-pickup-presentation.mjs';
 const annaPickupMemory=new WeakMap();
 import {scopedDunkScene, mythHeldBallPresentation, mythContactNudge, settleMythLooseBall} from './render/myth-dunk-scene.mjs';
 const dunkSceneMemory=new WeakMap();
+const contactImpactMemory=new WeakMap();
 let dunkScene=null;
 import { teams, validateLeague } from './content/teams.js';
 import { createMatch, createInput, stepMatch, substitutePlayer, resetPracticeBall, court } from './core/simulation.js';
@@ -568,6 +569,7 @@ function frame(now){
       stepMatch(match,firstTick?frames:heldFrames);
       if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);
       playHoopContact(previousMode,previousEvent);
+      advanceContactImpact(previousEvent);
       if(firstTick)consumeInputEdges(frames);
       firstTick=false;accumulator-=tick;
       if(match.phase==='final')break;
@@ -624,9 +626,67 @@ function framePossession(deltaSeconds,ball){
   if(!dunkSequence)ctx.translate(0,stagePan);
 }
 
+// Visual-only contact cue: consume the confirmed simulation event once, then age
+// with real game ticks. Never alter player motion, ball state or the camera.
+function advanceContactImpact(previousEvent){
+  const old=contactImpactMemory.get(match);
+  if(old){old.age++;if(old.age>=20)contactImpactMemory.delete(match);}
+  const event=match.events.at(-1);
+  if(!event||event===previousEvent)return;
+  const knock=event.text.match(/^(.+) knocks (.+) down!$/);
+  const jar=event.text.match(/^(.+) jars (.+)'s ball loose!$/);
+  const block=event.text.match(/^(.+) blocks the shot!$/);
+  if(knock||jar){
+    const [,actor,name]=knock??jar;
+    const hitter=match.players.find(p=>p.name===actor),victim=match.players.find(p=>p.name===name&&p.team!==hitter?.team);
+    if(victim)contactImpactMemory.set(match,{kind:'check',id:victim.id,age:0});
+  }else if(block){
+    const blocker=match.players.find(p=>p.name===block[1]&&p.id===match.ball.lastTouch);
+    if(blocker)contactImpactMemory.set(match,{kind:'block',id:blocker.id,age:0,point:{x:match.ball.x,y:match.ball.y,z:match.ball.z}});
+  }
+}
+function paintContactImpact(){
+  if(!stagePreview||match.phase!=='playing')return;
+  const mark=contactImpactMemory.get(match);
+  if(!mark)return;
+  const athlete=match.players.find(p=>p.id===mark.id);
+  if(!athlete)return;
+  const [x,y]=project(athlete.x,athlete.y),t=mark.age/20,check=mark.kind==='check';
+  const color=reducedFlash?(check?'#ca946e':'#82b7b1'):(check?'#ffb86a':'#6ff1dd');
+  ctx.save();
+  // A thin broken floor bracket identifies the affected athlete even through
+  // overlapping sprites. Paint before controls and the ball, never over them.
+  const radius=reducedFlash?25:24+8*t,ry=reducedFlash?7:7+3*t;
+  const alpha=(1-t)*(reducedFlash?.62:.94);
+  ctx.globalAlpha=alpha;ctx.lineCap='round';
+  for(const side of [-1,1]){
+    const center=side<0?Math.PI:0;
+    ctx.beginPath();ctx.ellipse(x,y+5,radius,ry,0,center-.73,center+.73);
+    ctx.strokeStyle='#151324';ctx.lineWidth=6.2;ctx.stroke();
+    ctx.strokeStyle=color;ctx.lineWidth=reducedFlash?2.2:3.3;ctx.stroke();
+  }
+  if(!reducedFlash&&mark.age<9){
+    const u=mark.age/9;
+    let sx=x,sy=y-28;
+    if(!check){
+      const [bx,by]=project(mark.point.x,mark.point.y);
+      sx=bx;sy=fitRise(by,ballHeightPixels(mark.point)*1.62*cameraZoom/100,ctx.getTransform().f);
+    }
+    ctx.globalAlpha=(1-u)*.97;
+    for(const angle of [-2.65,-.52,.5,2.55]){
+      const r1=(check?20:13)+u*12,r2=r1+8+u*3;
+      ctx.beginPath();ctx.moveTo(sx+Math.cos(angle)*r1,sy+Math.sin(angle)*r1);
+      ctx.lineTo(sx+Math.cos(angle)*r2,sy+Math.sin(angle)*r2);
+      ctx.strokeStyle='#151324';ctx.lineWidth=5.4;ctx.stroke();
+      ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
+  paintContactImpact();
   paintControls(ctx,controlMarks);
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
