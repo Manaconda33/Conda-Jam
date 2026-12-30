@@ -394,6 +394,21 @@ export function teamAiInputs(match, controlled, ctx) {
       // away from the rim instead of drifting the shot inside the arc.
       const deficit = match.score[1 - p.team] - match.score[p.team];
       const action = p.animation?.action;
+      // A normal jumper is already committed: keep a clean set shot from
+      // turning into a drive during its gather. Preserve current momentum
+      // and ordinary friction, but do not re-accelerate toward the defense.
+      if (action?.kind === 'shot' && p.animation.clip === 'shoot' &&
+          !match.practice && match.clock > 5 && match.shotClock > 5 &&
+          anchorTick('shoot', 'release') > p.animation.tick &&
+          Math.hypot(p.vx, p.vy) < .18) {
+        const defenders = match.players.filter(d => d.team !== p.team);
+        const close = defenders.reduce((best, d) => dist(p, d) < dist(p, best) ? d : best, defenders[0]);
+        // Brake only when the next acceleration points into a nearby
+        // contest. Do not remove a useful move away from pressure.
+        const intoContest = close && dist(p, close) < 16 &&
+          input.x * (close.x - p.x) + input.y * (close.y - p.y) > 0;
+        if (intoContest) input = { ...input, x: 0, y: 0, turbo: false };
+      }
       if (action?.kind === 'shot' && p.animation.clip === 'shoot' &&
           !match.practice && match.period >= 4 && deficit === 3 && match.clock <= .65) {
         const hoop = attackHoop(ctx.court, p.team), dir = Math.sign(hoop.x - 100);
