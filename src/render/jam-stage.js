@@ -148,6 +148,40 @@ export function stageContestFocusX(focusX,ball,players,ends,zoom=100,viewDirecti
   return clamp(focusX+clamp(requested,minShift,maxShift)/pixelsPerUnit,0,JAM_STAGE.courtLength);
 }
 
+/**
+ * On a mid/deep jumper, reveal the destination earlier if the released ball,
+ * shooter and actual painted rim fit within the same fixed-zoom frame.
+ * A halfcourt heave that cannot fit, a near-rim finish or a rim/board carom
+ * retains the existing camera. No zoom or gameplay changes.
+ */
+export function stageShotFrame(focusX,ball,shooter,end,cameraX,zoom=100,viewDirection=1,tracked=[]){
+  const unchanged={focusX,rate:1};
+  if(ball?.mode!=='shot'||ball.rim||ball.backboard||!shooter||!end||
+     !Number.isFinite(ball.targetX)||Math.abs(ball.targetX-end.hoop[0])>1||
+     Math.abs(shooter.x-end.hoop[0])<=30)return unchanged;
+  const width=JAM_STAGE.viewportWidth,scale=clamp(Number.isFinite(zoom)?zoom/100:1,.5,2);
+  const ppu=width/(JAM_STAGE.courtLength*JAM_STAGE.standardSlicePercent/100)*scale;
+  const view={cameraX,zoom,viewDirection};
+  const sx=projectJamStagePoint({...shooter,...view})[0];
+  const bx=projectJamStagePoint({...ball,...view})[0];
+  const rx=stageHoopGeometry(end,view).rimX;
+  let lo=Math.max(sx-(width-56),bx-(width-28),rx-(width-34));
+  let hi=Math.min(sx-56,bx-28,rx-34);
+  // Never trade an already-readable human-controlled athlete for the rim.
+  // If those subjects cannot fit together, leave the existing camera alone.
+  for(const player of tracked){
+    if(!player||player.id===shooter.id)continue;
+    const px=projectJamStagePoint({...player,...view})[0];
+    if(px<40||px>width-40)continue;
+    lo=Math.max(lo,px-(width-40));
+    hi=Math.min(hi,px-40);
+  }
+  if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)return unchanged;
+  const shifted=clamp((focusX-cameraX)*ppu,lo,hi);
+  const reveal=(viewDirection>0?rx>width-34:rx<34)&&sx>=56&&sx<=width-56;
+  return {focusX:clamp(cameraX+shifted/ppu,0,JAM_STAGE.courtLength),rate:reveal?1.45:1};
+}
+
 /** Modest preview-only push-in that follows the authored dunker's apex. */
 export function stageAttackZoom(jumpZ){
   return 1+.08*clamp((Number(jumpZ)||0)/5,0,1);
