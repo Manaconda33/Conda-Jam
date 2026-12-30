@@ -373,6 +373,16 @@ function playHoopSound(kind){
         resonant('triangle',350,188,0,.083,.20);
         texture(1230,440,0,.075,.25);
         break;
+      case 'check':
+        resonant('sine',128,49,0,.16,.34);
+        resonant('triangle',210,90,.004,.095,.13);
+        texture(1250,340,0,.12,.30);
+        break;
+      case 'block':
+        resonant('triangle',760,360,0,.07,.25);
+        resonant('sine',190,90,0,.08,.21);
+        texture(3400,1450,0,.065,.38);
+        break;
     }
   }catch{}
 }
@@ -383,6 +393,8 @@ function playHoopContact(previousMode,previousEvent){
     if(previousMode==='shot'&&ball.scored&&!event.text.includes('goaltends'))playHoopSound('net');
     else if(event.text==='The shot rattles off the rim!')playHoopSound('rim');
     else if(event.text==='Bank shot off the glass!')playHoopSound('glass');
+    else if(/ knocks .+ down!$| jars .+'s ball loose!$/.test(event.text))playHoopSound('check');
+    else if(event.text.endsWith(' blocks the shot!'))playHoopSound('block');
   }
 }
 function musicVoice(freq,time,duration,type,gain){const osc=audio.createOscillator(),amp=audio.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,time);if(type==='sine')osc.frequency.exponentialRampToValueAtTime(42,time+duration);amp.gain.setValueAtTime(Math.max(.0001,gain*musicVolume),time);amp.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(amp);amp.connect(audio.destination);osc.start(time);osc.stop(time+duration)}
