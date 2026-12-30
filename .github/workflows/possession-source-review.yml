@@ -98,10 +98,12 @@ jobs:
           installed127 = 'c7bd168482bfed9e57d3e267224a41591fb79740'
           contact_audio = '3625cd0992bff919a3647c7c0194de6eb140f0cf'
           release126 = '75c965e028d5c52f9cd0ab931d3f5f12eee68d89'
+          installed129 = '37827cf14d3a1b09f596119085a00dca2d68f6cf'
+          reviewed129 = 'd16b0d71f990f36d9b576984fcba4a0b0f86c00b'
           game = 'c8da929b94b068928ec1d5a0dcdf627c82766c05'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #129 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'd5a7eefcc0e95f9bb07b4a574a926c4af6de7315'
+          # The #130 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = '03ba0fc624eba8050b229a5f91b4aef9323ebd97'
 
           def require(ok, message):
               if not ok:
@@ -143,8 +145,9 @@ jobs:
           touch_scope, touch_pr = pull(121), pull(120)
           contest_scope, contest_pr = pull(123), pull(122)
           final_scope, final_pr = pull(125), pull(124)
-          audio_scope, audio_pr = pull(127), pull(126)
-          scope, current = pull(129), pull(128)
+          contact_audio_scope, contact_audio_pr = pull(127), pull(126)
+          landscape_scope = pull(129)
+          scope, current = pull(130), pull(128)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -262,18 +265,22 @@ jobs:
           require(final_pr['merged'] and final_pr['merge_commit_sha'] == release124 and
                   final_pr['base']['sha'] == installed125 and final_pr['head']['sha'] == final,
                   'Unexpected #124 release')
-          identity(audio_scope, 127, 6132449760, 'contact-audio-scope', 'dot/conda-jam-')
-          require(audio_scope['merged'] and audio_scope['merge_commit_sha'] == installed127 and
-                  audio_scope['base']['sha'] == release124 and audio_scope['head']['sha'] == reviewed127,
+          identity(contact_audio_scope, 127, 6132449760, 'contact-audio-scope', 'dot/conda-jam-')
+          require(contact_audio_scope['merged'] and contact_audio_scope['merge_commit_sha'] == installed127 and
+                  contact_audio_scope['base']['sha'] == release124 and contact_audio_scope['head']['sha'] == reviewed127,
                   'Unexpected #127 installation')
-          identity(audio_pr, 126, 6132430497, 'contact-audio', 'dot/conda-jam-')
-          require(audio_pr['merged'] and audio_pr['merge_commit_sha'] == release126 and
-                  audio_pr['base']['sha'] == installed127 and audio_pr['head']['sha'] == contact_audio,
+          identity(contact_audio_pr, 126, 6132430497, 'contact-audio', 'dot/conda-jam-')
+          require(contact_audio_pr['merged'] and contact_audio_pr['merge_commit_sha'] == release126 and
+                  contact_audio_pr['base']['sha'] == installed127 and contact_audio_pr['head']['sha'] == contact_audio,
                   'Unexpected #126 release')
-          identity(scope, 129, None, 'landscape-touch-scope', 'dot/conda-jam-')
+          identity(landscape_scope, 129, 6134719408, 'landscape-touch-scope', 'dot/conda-jam-')
+          require(landscape_scope['merged'] and landscape_scope['merge_commit_sha'] == installed129 and
+                  landscape_scope['base']['sha'] == release126 and landscape_scope['head']['sha'] == reviewed129,
+                  'Unexpected #129 installation')
+          identity(scope, 130, None, 'landscape-gate-correction', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release126 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #129 merge')
+                  scope['base']['sha'] == installed129 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #130 correction merge')
           identity(current, 128, 6134709004, 'landscape-touch', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
                   current['base']['sha'] == main, 'Stale #128 base or head')
@@ -290,7 +297,7 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=35', '--filter=blob:none', 'origin',
+          git('fetch', '--quiet', '--no-tags', '--depth=37', '--filter=blob:none', 'origin',
               'refs/heads/main:refs/check/base', 'refs/pull/128/head:refs/check/head',
               'refs/pull/128/merge:refs/check/merge')
           merge = rev('refs/check/merge')
@@ -399,8 +406,11 @@ jobs:
           require(parents(release126) == [installed127, contact_audio] and parents(contact_audio) == [release124] and
                   rev(contact_audio+'^{tree}') == '1030584c92b21fae292d654e88e0d89863d8101f' and
                   rev(release126+'^{tree}') == '598dbc0e7af41cba71e2a0bf767c7d4051e83773', 'Wrong #126 ancestry or tree')
-          require(parents(main) == [release126, reviewed] and parents(reviewed) == [release126] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #129 ancestry or tree')
+          require(parents(installed129) == [release126, reviewed129] and parents(reviewed129) == [release126] and
+                  rev(installed129+'^{tree}') == rev(reviewed129+'^{tree}') ==
+                  '3cd613b23c794c01d31e06140385b4b195da77cb', 'Wrong #129 ancestry or tree')
+          require(parents(main) == [installed129, reviewed] and parents(reviewed) == [installed129] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #130 ancestry or tree')
           require(parents(merge) == [main, game] and parents(game) == [release126] and
                   rev(game+'^{tree}') == 'daf53496b4587e9bb98a1b637ad37fddd8610872', 'Wrong #128 ancestry or tree')
 

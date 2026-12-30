@@ -505,9 +505,34 @@ function checkLandscape(repo,base,expectedHead,tip='HEAD'){
   return update;
 }
 
+// #130 corrects the verifier's historical PR variable collision without changing game scope.
+const installed129='37827cf14d3a1b09f596119085a00dca2d68f6cf';
+const reviewed129='d16b0d71f990f36d9b576984fcba4a0b0f86c00b';
+function checkLandscapeCorrected(repo,base,expectedHead,tip='HEAD'){
+  const installed=checkContactAudio(repo,'c7bd168482bfed9e57d3e267224a41591fb79740',
+    'a205eebebae26cd0acd931bddd229e5d88836764',release126);
+  fail(repo.tree(release126)==='598dbc0e7af41cba71e2a0bf767c7d4051e83773','wrong #126 release tree');
+  const prior=checkVerifier(repo,installed129,reviewed129,release126,installed);
+  fail(repo.tree(installed129)==='3cd613b23c794c01d31e06140385b4b195da77cb','wrong #129 policy tree');
+  const update=checkVerifier(repo,base,expectedHead,installed129,prior);
+  if(base==='HEAD')return;
+  const merge=repo.parents(tip),source=repo.parents(landscapeHead);
+  fail(merge?.length===2&&merge[0]===base&&merge[1]===landscapeHead&&
+    source?.length===1&&source[0]===release126&&
+    repo.tree(landscapeHead)==='daf53496b4587e9bb98a1b637ad37fddd8610872','wrong #128 ancestry or tree');
+  exactChanges(repo.changes(release126,landscapeHead),landscapeFiles);
+  exactChanges(repo.changes(base,tip),landscapeFiles);
+  return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===installed129){
+    fail(String(number)==='130','only corrective landscape verifier PR #130 is eligible');
+    checkLandscapeCorrected(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:false};
+  }
   if(base===release126){
     fail(String(number)==='129','only landscape-touch policy PR #129 is eligible');
     checkLandscape(repo,'HEAD',head);
@@ -515,7 +540,7 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
   }
   if(head===landscapeHead){
     fail(String(number)==='128','only landscape-touch PR #128 is eligible');
-    checkLandscape(repo,base);
+    checkLandscapeCorrected(repo,base);
     return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true};
   }
   if(base===release124){
@@ -672,8 +697,12 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
-  if(base===release126||head===landscapeHead){
-    checkLandscape(repo,base===release126?'HEAD':base);
+  if(base===installed129||head===landscapeHead){
+    checkLandscapeCorrected(repo,base===installed129?'HEAD':base);
+    return true;
+  }
+  if(base===release126){
+    checkLandscape(repo,'HEAD');
     return true;
   }
   if(base===release124||head===contactAudioHead){
@@ -749,7 +778,7 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const landscape=head===landscapeHead,contactAudio=head===contactAudioHead||base===release126||landscape;
+  const landscape=head===landscapeHead,contactAudio=head===contactAudioHead||base===release126||base===installed129||landscape;
   const final=head===finalHead||base===release124||contactAudio;
   const contest=head===contestHead||base===release122||final;
   const touch=head===touchHead||base===release120||contest;
