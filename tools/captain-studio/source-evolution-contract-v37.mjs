@@ -788,9 +788,40 @@ function checkClutchCpu(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #158 installs exact low-clock display scope on shipped clutch CPU.
+const release155='bd41c42248d5b4e07685c01fa75ac7574fa77566';
+const decimalClockHead='86e5d1e6ce8ea5a7df93f7ccba170e03c496445f';
+const decimalClockFiles={
+ 'src/main.js':{before:'73687f65797a7f1de5e9a500eb618cb3543305d1',after:'2ce100b41a8761a615ee1219b46cc24196fd6460'},
+ 'src/render/possession.js':{before:'1627a77e2552afd596febc18257b4b6495720988',after:'5820766dc14ac711d194569d73e4d3108820d42f'}
+};
+function checkDecimalClock(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkClutchCpu(repo,'185b1ec849804d156828b82dc97af5a83c85f496',
+   'aa8ee6e7af0909c9e46c85093e4cc89f60728ac3',release155);
+ fail(repo.tree(release155)==='d1b193f9604b79fd9334f8f4c3bf770d78417dbc','wrong #155 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release155,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(decimalClockHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===decimalClockHead&&source?.length===1&&source[0]===release155&&
+   repo.tree(decimalClockHead)==='c6a4ac617aec3fcbb8ea14edfde9e9546723b328','wrong #157 ancestry or tree');
+ exactChanges(repo.changes(release155,decimalClockHead),decimalClockFiles);
+ exactChanges(repo.changes(base,tip),decimalClockFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release155){
+    fail(String(number)==='158','only decimal-clock policy PR #158 is eligible');
+    checkDecimalClock(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:false};
+  }
+  if(head===decimalClockHead){
+    fail(String(number)==='157','only decimal-clock PR #157 is eligible');
+    checkDecimalClock(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true};
+  }
   if(base===release153){
     fail(String(number)==='156','only clutch-cpu policy PR #156 is eligible');
     checkClutchCpu(repo,'HEAD',head);
@@ -1090,6 +1121,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release155||head===decimalClockHead){
+    checkDecimalClock(repo,base===release155?'HEAD':base);
+    return true;
+  }
   if(base===release153||head===clutchCpuHead){
     checkClutchCpu(repo,base===release153?'HEAD':base);
     return true;
@@ -1223,7 +1258,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const clutchCpu=head===clutchCpuHead,shotWindowAudio=head===shotWindowAudioHead||base===release153||clutchCpu;
+  const decimalClock=head===decimalClockHead,clutchCpu=head===clutchCpuHead||base===release155||decimalClock;
+  const shotWindowAudio=head===shotWindowAudioHead||base===release153||clutchCpu;
   const airborneLooseFloor=head===airborneLooseFloorHead||base===release151||shotWindowAudio;
   const possessionRegain=head===possessionRegainHead||base===release149||airborneLooseFloor;
   const offscreenTeammate=head===offscreenTeammateHead||base===release147||possessionRegain;
@@ -1250,10 +1286,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.decimalClock&&Object.hasOwn(decimalClockFiles,path)){
+    fail(head===decimalClockFiles[path].after,'unreviewed decimal clock object '+path);
+    head=decimalClockFiles[path].before;
+  }
   if(era.clutchCpu&&Object.hasOwn(clutchCpuFiles,path)){
     fail(head===clutchCpuFiles[path].after,'unreviewed clutch cpu object '+path);
     head=clutchCpuFiles[path].before;
