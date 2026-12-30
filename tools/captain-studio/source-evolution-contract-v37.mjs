@@ -748,9 +748,39 @@ function checkAirborneLooseFloor(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #154 installs exact shot-window-audio scope on shipped airborne loose floor.
+const release151='3f01fc554980cb346ff3bc983a441a79a59adc8e';
+const shotWindowAudioHead='270c05e60688138e662ead9ea7966ea449728a06';
+const shotWindowAudioFiles={
+ 'src/main.js':{before:'574f34341a79504bf899ba078923c502a09e1e37',after:'73687f65797a7f1de5e9a500eb618cb3543305d1'}
+};
+function checkShotWindowAudio(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkAirborneLooseFloor(repo,'0a33c7c40d79d32398b1fa0b2cc6d9b2eab7f2d8',
+   'ddd54cdb89c83a32a5d86605949e1bf1e7df11b3',release151);
+ fail(repo.tree(release151)==='92fbdff313e6ef29b1bcecead63adc4c604e7118','wrong #151 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release151,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(shotWindowAudioHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===shotWindowAudioHead&&source?.length===1&&source[0]===release151&&
+   repo.tree(shotWindowAudioHead)==='4f47c0c277373a3b0a22e36468e7ba5634b9421d','wrong #153 ancestry or tree');
+ exactChanges(repo.changes(release151,shotWindowAudioHead),shotWindowAudioFiles);
+ exactChanges(repo.changes(base,tip),shotWindowAudioFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release151){
+    fail(String(number)==='154','only shot-window-audio policy PR #154 is eligible');
+    checkShotWindowAudio(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:false};
+  }
+  if(head===shotWindowAudioHead){
+    fail(String(number)==='153','only shot-window-audio PR #153 is eligible');
+    checkShotWindowAudio(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true};
+  }
   if(base===release149){
     fail(String(number)==='152','only airborne-loose-floor policy PR #152 is eligible');
     checkAirborneLooseFloor(repo,'HEAD',head);
@@ -1030,6 +1060,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release151||head===shotWindowAudioHead){
+    checkShotWindowAudio(repo,base===release151?'HEAD':base);
+    return true;
+  }
   if(base===release149||head===airborneLooseFloorHead){
     checkAirborneLooseFloor(repo,base===release149?'HEAD':base);
     return true;
@@ -1155,7 +1189,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const airborneLooseFloor=head===airborneLooseFloorHead,possessionRegain=head===possessionRegainHead||base===release149||airborneLooseFloor;
+  const shotWindowAudio=head===shotWindowAudioHead,airborneLooseFloor=head===airborneLooseFloorHead||base===release151||shotWindowAudio;
+  const possessionRegain=head===possessionRegainHead||base===release149||airborneLooseFloor;
   const offscreenTeammate=head===offscreenTeammateHead||base===release147||possessionRegain;
   const teammateSpacing=head===teammateSpacingHead||base===release145||offscreenTeammate;
   const shotTiming=head===shotTimingHead||base===release143||teammateSpacing;
@@ -1180,10 +1215,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.shotWindowAudio&&Object.hasOwn(shotWindowAudioFiles,path)){
+    fail(head===shotWindowAudioFiles[path].after,'unreviewed shot window audio object '+path);
+    head=shotWindowAudioFiles[path].before;
+  }
   if(era.airborneLooseFloor&&Object.hasOwn(airborneLooseFloorFiles,path)){
     fail(head===airborneLooseFloorFiles[path].after,'unreviewed airborne loose floor object '+path);
     head=airborneLooseFloorFiles[path].before;
