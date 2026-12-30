@@ -588,9 +588,39 @@ function checkContactIdentity(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #138 installs the exact runback-series verifier on the shipped contact identity release.
+const release135='1cb711dd6bb4c1e189fdc154c83207b75a22c74b';
+const seriesHead='33feaa21a6337a2f739f40160f28c50d320718ad';
+const seriesFiles={
+ 'src/main.js':{before:'e2821390bcaa0c546747c49adb9246faf46f35d2',after:'59f120abc74ee6edc2f7dbbd6e96ca3aa4e97de6'}
+};
+function checkSeries(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkContactIdentity(repo,'3af4b1a3854ade29f4e4abbb24cb2549c7d23927',
+   'a365174530790eeb390ff6afd9c8418ae0d0f696',release135);
+ fail(repo.tree(release135)==='2655eb4d78877f38075d2d84b6560c723ec2153e','wrong #135 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release135,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(seriesHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===seriesHead&&source?.length===1&&source[0]===release135&&
+   repo.tree(seriesHead)==='61390a086cca963c3c8fbcf4bb0e1d5e82a393ce','wrong #137 ancestry or tree');
+ exactChanges(repo.changes(release135,seriesHead),seriesFiles);
+ exactChanges(repo.changes(base,tip),seriesFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release135){
+    fail(String(number)==='138','only runback-series policy PR #138 is eligible');
+    checkSeries(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:false};
+  }
+  if(head===seriesHead){
+    fail(String(number)==='137','only runback-series PR #137 is eligible');
+    checkSeries(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true};
+  }
   if(base===release133){
     fail(String(number)==='136','only contact-identity policy PR #136 is eligible');
     checkContactIdentity(repo,'HEAD',head);
@@ -790,6 +820,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release135||head===seriesHead){
+    checkSeries(repo,base===release135?'HEAD':base);
+    return true;
+  }
   if(base===release133||head===contactIdentityHead){
     checkContactIdentity(repo,base===release133?'HEAD':base);
     return true;
@@ -883,7 +917,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const contactIdentity=head===contactIdentityHead,contactVisual=head===contactVisualHead||base===release133||contactIdentity;
+  const series=head===seriesHead,contactIdentity=head===contactIdentityHead||base===release135||series;
+  const contactVisual=head===contactVisualHead||base===release133||contactIdentity;
   const runback=head===runbackHead||base===release131||contactVisual;
   const landscape=head===landscapeHead||base===release128||runback;
   const contactAudio=head===contactAudioHead||base===release126||base===installed129||landscape;
@@ -900,10 +935,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.series&&Object.hasOwn(seriesFiles,path)){
+    fail(head===seriesFiles[path].after,'unreviewed runback series object '+path);
+    head=seriesFiles[path].before;
+  }
   if(era.contactIdentity&&Object.hasOwn(contactIdentityFiles,path)){
     fail(head===contactIdentityFiles[path].after,'unreviewed contact identity object '+path);
     head=contactIdentityFiles[path].before;
