@@ -1,4 +1,4 @@
-name: Verify reviewed deep-shot-frame source
+name: Verify reviewed clutch-score-selection source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed deep-shot-frame policy commit
+        description: Independently reviewed clutch-score-selection policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 165
+        description: Current GitHub test merge for PR 167
         required: true
         type: string
       release_tree:
@@ -172,10 +172,14 @@ jobs:
           installed164 = '24fe19892e78ddc49adb356196833d78f554c8e0'
           late_possession_shot = '254a08434e8d35c61f73842114f2caa01ed3b152'
           release163 = '8fc402daa190f514943a7ca92a83fdc19a336f05'
-          game = '0cea30b7d8204e99c03858706c5eadb63d9bd816'
+          reviewed166 = '7cf64a481f95bd23801ccbe39a971af2fbe78ddd'
+          installed166 = '476c2de2b2aed57b999845204b59e6228ac170f3'
+          deep_shot_frame = '0cea30b7d8204e99c03858706c5eadb63d9bd816'
+          release165 = 'e02e4c3ec66b39f9107195a0d4df6ce13ca94150'
+          game = 'f4dc224158ca2a0c3f20283b743c209b0f511bf3'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #166 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = '8fd380797363713c77232cf9ec5ca413d020aebd'
+          # The #168 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'c0d2c862f18c4cf60dbb0c47deaf4faff1f7cccb'
 
           def require(ok, message):
               if not ok:
@@ -237,7 +241,8 @@ jobs:
           deadline_audio_scope, deadline_audio_pr = pull(160), pull(159)
           pass_clock_scope, pass_clock_pr = pull(162), pull(161)
           late_possession_shot_scope, late_possession_shot_pr = pull(164), pull(163)
-          scope, current = pull(166), pull(165)
+          deep_shot_frame_scope, deep_shot_frame_pr = pull(166), pull(165)
+          scope, current = pull(168), pull(167)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -511,13 +516,21 @@ jobs:
           require(late_possession_shot_pr['merged'] and late_possession_shot_pr['merge_commit_sha'] == release163 and
                   late_possession_shot_pr['base']['sha'] == installed164 and late_possession_shot_pr['head']['sha'] == late_possession_shot,
                   'Unexpected #163 release')
-          identity(scope, 166, None, 'deep-shot-frame-scope', 'dot/conda-jam-')
+          identity(deep_shot_frame_scope, 166, 6146065008, 'deep-shot-frame-scope', 'dot/conda-jam-')
+          require(deep_shot_frame_scope['merged'] and deep_shot_frame_scope['merge_commit_sha'] == installed166 and
+                  deep_shot_frame_scope['base']['sha'] == release163 and deep_shot_frame_scope['head']['sha'] == reviewed166,
+                  'Unexpected #166 installation')
+          identity(deep_shot_frame_pr, 165, 6146045618, 'deep-shot-frame', 'dot/conda-jam-')
+          require(deep_shot_frame_pr['merged'] and deep_shot_frame_pr['merge_commit_sha'] == release165 and
+                  deep_shot_frame_pr['base']['sha'] == installed166 and deep_shot_frame_pr['head']['sha'] == deep_shot_frame,
+                  'Unexpected #165 release')
+          identity(scope, 168, None, 'clutch-score-selection-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release163 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #166 merge')
-          identity(current, 165, 6146045618, 'deep-shot-frame', 'dot/conda-jam-')
+                  scope['base']['sha'] == release165 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #168 merge')
+          identity(current, 167, 6146712000, 'clutch-score-selection', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #165 base or head')
+                  current['base']['sha'] == main, 'Stale #167 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -531,9 +544,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=73', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/165/head:refs/check/head',
-              'refs/pull/165/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=75', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/167/head:refs/check/head',
+              'refs/pull/167/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -751,21 +764,27 @@ jobs:
           require(parents(release163) == [installed164, late_possession_shot] and parents(late_possession_shot) == [release161] and
                   rev(late_possession_shot+'^{tree}') == 'f33df08d806ce1a114c889c251c95aa609a728f5' and
                   rev(release163+'^{tree}') == '32155892c2b90a5d1fc86cebe21cde7a26d9d266', 'Wrong #163 ancestry or tree')
-          require(parents(main) == [release163, reviewed] and parents(reviewed) == [release163] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #166 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release163] and
-                  rev(game+'^{tree}') == '5aee34ad926580e26efeb7ba70906d2aa385a74b', 'Wrong #165 ancestry or tree')
+          require(parents(installed166) == [release163, reviewed166] and parents(reviewed166) == [release163] and
+                  rev(installed166+'^{tree}') == rev(reviewed166+'^{tree}') ==
+                  'ec473a722a846469e16409a18b77be5c1aab7ada', 'Wrong #166 ancestry or tree')
+          require(parents(release165) == [installed166, deep_shot_frame] and parents(deep_shot_frame) == [release163] and
+                  rev(deep_shot_frame+'^{tree}') == '5aee34ad926580e26efeb7ba70906d2aa385a74b' and
+                  rev(release165+'^{tree}') == '827262fd39e0ec93b99091ac72495a500d990ccf', 'Wrong #165 ancestry or tree')
+          require(parents(main) == [release165, reviewed] and parents(reviewed) == [release165] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #168 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release165] and
+                  rev(game+'^{tree}') == '6b2d6298ba9f510680841fd6fdca7d96a98e8370', 'Wrong #167 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/main.js', 'src/render/jam-stage.js']
+          paths = ['src/core/ai.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release163, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release165, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
