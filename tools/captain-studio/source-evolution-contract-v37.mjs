@@ -849,9 +849,39 @@ function checkPassClock(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #164 installs exact late possession shot scope on shipped pass clock.
+const release161='d834e7348b1abb6c1c7df38b30d1cf9823c085a6';
+const latePossessionShotHead='254a08434e8d35c61f73842114f2caa01ed3b152';
+const latePossessionShotFiles={
+ 'src/core/ai.js':{before:'382adb4f62e237ad12a28d366282abc0f29624ca',after:'50960fc1bc745ab21ad4d5cede03f7bca283f4cf'}
+};
+function checkLatePossessionShot(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkPassClock(repo,'e6b0791ee3dabc99e19a055f3b51bb07c3a2e3a7',
+   '392d28f44a6fccc333bc9454368ba8157a89421d',release161);
+ fail(repo.tree(release161)==='5883e8be9ef0565f98e8c48dedf37dfc948f81e8','wrong #161 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release161,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(latePossessionShotHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===latePossessionShotHead&&source?.length===1&&source[0]===release161&&
+   repo.tree(latePossessionShotHead)==='f33df08d806ce1a114c889c251c95aa609a728f5','wrong #163 ancestry or tree');
+ exactChanges(repo.changes(release161,latePossessionShotHead),latePossessionShotFiles);
+ exactChanges(repo.changes(base,tip),latePossessionShotFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release161){
+    fail(String(number)==='164','only late-possession-shot policy PR #164 is eligible');
+    checkLatePossessionShot(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:false};
+  }
+  if(head===latePossessionShotHead){
+    fail(String(number)==='163','only late-possession-shot PR #163 is eligible');
+    checkLatePossessionShot(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true};
+  }
   if(base===release159){
     fail(String(number)==='162','only pass-clock policy PR #162 is eligible');
     checkPassClock(repo,'HEAD',head);
@@ -1181,6 +1211,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release161||head===latePossessionShotHead){
+    checkLatePossessionShot(repo,base===release161?'HEAD':base);
+    return true;
+  }
   if(base===release159||head===passClockHead){
     checkPassClock(repo,base===release159?'HEAD':base);
     return true;
@@ -1326,7 +1360,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const passClock=head===passClockHead,deadlineAudio=head===deadlineAudioHead||base===release159||passClock;
+  const latePossessionShot=head===latePossessionShotHead,passClock=head===passClockHead||base===release161||latePossessionShot;
+  const deadlineAudio=head===deadlineAudioHead||base===release159||passClock;
   const decimalClock=head===decimalClockHead||base===release157||deadlineAudio;
   const clutchCpu=head===clutchCpuHead||base===release155||decimalClock;
   const shotWindowAudio=head===shotWindowAudioHead||base===release153||clutchCpu;
@@ -1356,10 +1391,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.latePossessionShot&&Object.hasOwn(latePossessionShotFiles,path)){
+    fail(head===latePossessionShotFiles[path].after,'unreviewed late possession shot object '+path);
+    head=latePossessionShotFiles[path].before;
+  }
   if(era.passClock&&Object.hasOwn(passClockFiles,path)){
     fail(head===passClockFiles[path].after,'unreviewed pass clock object '+path);
     head=passClockFiles[path].before;
