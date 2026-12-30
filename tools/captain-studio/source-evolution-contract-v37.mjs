@@ -688,9 +688,39 @@ function checkTeammateSpacing(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #148 installs exact offscreen teammate marker scope on shipped spacing.
+const release145='567fe6fa6686db98b844a7ff6fedb59545bdf301';
+const offscreenTeammateHead='9784f94e02298f76155bba44602f33f0db43cbd1';
+const offscreenTeammateFiles={
+ 'src/main.js':{before:'4ceb294f1c498715a2855db0e3acf6edbb0e5e8d',after:'da938a7f1a285751c5d26a6f0eef7f40522b6ce5'}
+};
+function checkOffscreenTeammate(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkTeammateSpacing(repo,'178af53a2cbd7b4b91626fd4b3a845c6be7c89eb',
+   '984cfc7b36eeec02c650f59ab76191e48678fd04',release145);
+ fail(repo.tree(release145)==='bd46f8d79438af0a7225a3c7b2a85eccac79fec2','wrong #145 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release145,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(offscreenTeammateHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===offscreenTeammateHead&&source?.length===1&&source[0]===release145&&
+   repo.tree(offscreenTeammateHead)==='d456e94166d70f987d19b022321c4a540fb23b0b','wrong #147 ancestry or tree');
+ exactChanges(repo.changes(release145,offscreenTeammateHead),offscreenTeammateFiles);
+ exactChanges(repo.changes(base,tip),offscreenTeammateFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release145){
+    fail(String(number)==='148','only offscreen-teammate policy PR #148 is eligible');
+    checkOffscreenTeammate(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:false};
+  }
+  if(head===offscreenTeammateHead){
+    fail(String(number)==='147','only offscreen-teammate PR #147 is eligible');
+    checkOffscreenTeammate(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true};
+  }
   if(base===release143){
     fail(String(number)==='146','only teammate-spacing policy PR #146 is eligible');
     checkTeammateSpacing(repo,'HEAD',head);
@@ -940,6 +970,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release145||head===offscreenTeammateHead){
+    checkOffscreenTeammate(repo,base===release145?'HEAD':base);
+    return true;
+  }
   if(base===release143||head===teammateSpacingHead){
     checkTeammateSpacing(repo,base===release143?'HEAD':base);
     return true;
@@ -1053,7 +1087,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const teammateSpacing=head===teammateSpacingHead,shotTiming=head===shotTimingHead||base===release143||teammateSpacing;
+  const offscreenTeammate=head===offscreenTeammateHead,teammateSpacing=head===teammateSpacingHead||base===release145||offscreenTeammate;
+  const shotTiming=head===shotTimingHead||base===release143||teammateSpacing;
   const championship=head===championshipHead||base===release141||shotTiming;
   const looseContrast=head===looseContrastHead||base===release139||championship;
   const series=head===seriesHead||base===release137||looseContrast;
@@ -1075,10 +1110,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.offscreenTeammate&&Object.hasOwn(offscreenTeammateFiles,path)){
+    fail(head===offscreenTeammateFiles[path].after,'unreviewed offscreen teammate object '+path);
+    head=offscreenTeammateFiles[path].before;
+  }
   if(era.teammateSpacing&&Object.hasOwn(teammateSpacingFiles,path)){
     fail(head===teammateSpacingFiles[path].after,'unreviewed teammate spacing object '+path);
     head=teammateSpacingFiles[path].before;
