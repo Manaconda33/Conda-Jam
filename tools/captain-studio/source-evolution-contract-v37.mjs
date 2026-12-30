@@ -708,9 +708,39 @@ function checkOffscreenTeammate(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #150 installs exact possession regain confirmation scope on shipped offscreen teammate.
+const release147='c0e72f152930798fd2170fdea32c4e8ab3a70b9e';
+const possessionRegainHead='13fd4cd3a6c4ad7c79f679024360d0ef9759fc04';
+const possessionRegainFiles={
+ 'src/main.js':{before:'da938a7f1a285751c5d26a6f0eef7f40522b6ce5',after:'ca291e3b275cf849105c69c8efada4e0a1de988f'}
+};
+function checkPossessionRegain(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkOffscreenTeammate(repo,'bf2871c5d959fcecac51b9f284f41d93fe27915b',
+   '61d9dd123d3f7267bd077263b80d8e343bf6e80f',release147);
+ fail(repo.tree(release147)==='c74da6a6a0063e1720f36ebd035ef22d3fa4ea89','wrong #147 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release147,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(possessionRegainHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===possessionRegainHead&&source?.length===1&&source[0]===release147&&
+   repo.tree(possessionRegainHead)==='cd75ddcc6244fd602ec6082a30429981bc4b3fc2','wrong #149 ancestry or tree');
+ exactChanges(repo.changes(release147,possessionRegainHead),possessionRegainFiles);
+ exactChanges(repo.changes(base,tip),possessionRegainFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release147){
+    fail(String(number)==='150','only possession-regain policy PR #150 is eligible');
+    checkPossessionRegain(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:false};
+  }
+  if(head===possessionRegainHead){
+    fail(String(number)==='149','only possession-regain PR #149 is eligible');
+    checkPossessionRegain(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true};
+  }
   if(base===release145){
     fail(String(number)==='148','only offscreen-teammate policy PR #148 is eligible');
     checkOffscreenTeammate(repo,'HEAD',head);
@@ -970,6 +1000,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release147||head===possessionRegainHead){
+    checkPossessionRegain(repo,base===release147?'HEAD':base);
+    return true;
+  }
   if(base===release145||head===offscreenTeammateHead){
     checkOffscreenTeammate(repo,base===release145?'HEAD':base);
     return true;
@@ -1087,7 +1121,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const offscreenTeammate=head===offscreenTeammateHead,teammateSpacing=head===teammateSpacingHead||base===release145||offscreenTeammate;
+  const possessionRegain=head===possessionRegainHead,offscreenTeammate=head===offscreenTeammateHead||base===release147||possessionRegain;
+  const teammateSpacing=head===teammateSpacingHead||base===release145||offscreenTeammate;
   const shotTiming=head===shotTimingHead||base===release143||teammateSpacing;
   const championship=head===championshipHead||base===release141||shotTiming;
   const looseContrast=head===looseContrastHead||base===release139||championship;
@@ -1110,10 +1145,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.possessionRegain&&Object.hasOwn(possessionRegainFiles,path)){
+    fail(head===possessionRegainFiles[path].after,'unreviewed possession regain object '+path);
+    head=possessionRegainFiles[path].before;
+  }
   if(era.offscreenTeammate&&Object.hasOwn(offscreenTeammateFiles,path)){
     fail(head===offscreenTeammateFiles[path].after,'unreviewed offscreen teammate object '+path);
     head=offscreenTeammateFiles[path].before;
