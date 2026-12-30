@@ -206,6 +206,33 @@ function handlerInput(ctx, match, state, p, tuning) {
   const clutchClock = Math.min(match.clock, match.shotClock);
   if (!p.animation?.action && !match.practice && match.period >= 4 && deficit >= 0 && deficit <= 3 &&
       clutchClock >= (anchorTick('shoot', 'release') + 1) / 60 && match.clock <= 0.65) {
+    // Tied or one down: a clean step into the higher-probability two-point
+    // band is worth more than a rushed long shot, but only when reachable
+    // before the release deadline. Never trade a needed three for two.
+    const target = { x: hoop.x - dir * 40.5, y: p.y };
+    const step = dir * (target.x - p.x);
+    const runway = Math.floor(clutchClock * 60) - anchorTick('shoot', 'release') - 4;
+    const pace = Math.max(0, runway - 2) * p.speed * 2.2;
+    const reachable = pace + Math.max(0, dir * p.vx) * 2;
+    // Three down: when close enough to the arc, step back for a tying
+    // three instead of wasting the last chance on a two. Include a
+    // courtward buffer for the normal motion during the shot gather.
+    if (deficit === 3 && runway > 4 && open >= 8) {
+      const buffered = x => ctx.scoreValue({ ...p, x: x + dir * 4.5 }, p.team);
+      if (buffered(p.x) === 2) {
+        let back = 0;
+        while (back <= pace && buffered(p.x - dir * back) === 2) back += .25;
+        const spot = { x: p.x - dir * back, y: p.y };
+        if (back > 0 && back <= pace && !laneBlocked(p, spot, defenders, 4) &&
+            nearestDistance(spot, defenders) > 7) return { ...out, x: -dir, turbo: true };
+      }
+    }
+    if (deficit <= 1 && open >= 8 && Math.abs(hoop.x - p.x) >= 45 && step > 0 &&
+        step <= reachable && ctx.scoreValue({ ...p, ...target }, p.team) === 2 &&
+        !laneBlocked(p, target, defenders, 5) && nearestDistance(target, defenders) > 7) {
+      const chance = at => expectedShotValue(ctx, match, p, at) / ctx.scoreValue({ ...p, ...at }, p.team);
+      if (chance(target) >= chance(p) + .07) return { ...out, x: dir, turbo: true };
+    }
     return { ...out, shootPressed: true };
   }
 
