@@ -431,11 +431,13 @@ function setFinalControls(visible){
     const top=[...(match.playerBox??[]),...match.players].reduce((leader,p)=>!leader||(p.points??0)>(leader.points??0)?p:leader,null);
     $('final-leader').textContent=top?`SCORING LEADER · ${top.name} · ${top.points??0} PTS`:'';
     const series=$('final-series');series.classList.toggle('hidden',!runbackSeries);
+    series.style.fontSize='';
     if(runbackSeries){
       const wins=runbackSeries.wins;wins[match.winner]++;
       const leadIndex=wins[0]>=wins[1]?0:1,tally=[wins[leadIndex],wins[1-leadIndex]].join('–');
       if(wins[leadIndex]===2){
         series.textContent=`RUNBACK · ${match.teamNames[leadIndex]} ${wins[1-leadIndex]===0?'SWEEP':'WIN SERIES'} ${tally}`;
+        series.style.fontSize='clamp(13px,3vw,17px)';
         $('final-action').textContent='NEW SERIES';
       }else if(wins[0]===wins[1]){
         series.textContent='BEST OF 3 · SERIES TIED 1–1 · DECIDER';
@@ -1323,9 +1325,36 @@ function drawHUD(){
   const p=match.players.find(a=>a.id===controlled[0]);if(p){ctx.fillStyle='#14101d';ctx.fillRect(8,80,88,5);ctx.fillStyle=p.onFire?'#f46931':'#4dd3c5';ctx.fillRect(8,80,p.onFire?88:88*p.stamina/100,5);if(p.charge>0){ctx.fillStyle='#34232a';ctx.fillRect(8,87,88,4);ctx.fillStyle='#ffca57';ctx.fillRect(8,87,88*Math.min(1,p.charge/30),4)}ctx.fillStyle='#fff';ctx.font='6px monospace';ctx.fillText(`${p.name.toUpperCase()} ${p.onFire?'ON FIRE':''}`,8,99)}
 }
 function drawOverlay(title,subtitle,footer){ctx.fillStyle='#110c19dc';ctx.fillRect(60,112,360,130);ctx.strokeStyle='#e5bd61';ctx.lineWidth=2;ctx.strokeRect(60,112,360,130);ctx.fillStyle='#ffd15e';ctx.textAlign='center';ctx.font='bold 23px monospace';ctx.fillText(title,240,148);ctx.fillStyle='#fff3d2';ctx.font='bold 12px monospace';ctx.fillText(subtitle,240,180);ctx.fillStyle='#9de6db';ctx.font='bold 10px monospace';ctx.fillText(footer,240,216);ctx.textAlign='left'}
+function drawFinalSeriesBanner(wins){
+  const sweep=Math.min(...wins)===0,winner=wins[0]===2?0:1,team=teamById(winner===0?homeSelect.value:awaySelect.value);
+  ctx.save();
+  const metal=ctx.createLinearGradient(0,66,0,112);
+  metal.addColorStop(0,'#372646');metal.addColorStop(.52,'#221731');metal.addColorStop(1,'#110e20');
+  ctx.fillStyle=metal;ctx.fillRect(49,66,382,46);
+  ctx.fillStyle=team.colors[2];ctx.fillRect(49,66,382,3);
+  ctx.strokeStyle='#f2cb72';ctx.lineWidth=1;ctx.strokeRect(49.5,66.5,381,45);
+  // Original pixel trophy: gold cup, stepped bowl, handles and engraved base.
+  ctx.save();ctx.translate(77,77);
+  ctx.fillStyle='#f1c46d';ctx.fillRect(-17,2,34,3);ctx.fillRect(-17,5,3,10);ctx.fillRect(14,5,3,10);
+  ctx.fillRect(-14,14,8,3);ctx.fillRect(6,14,8,3);
+  ctx.fillStyle='#ffdc86';ctx.fillRect(-10,0,20,15);ctx.fillRect(-7,15,14,4);ctx.fillRect(-4,19,8,4);
+  ctx.fillStyle='#c58e39';ctx.fillRect(6,0,4,15);ctx.fillRect(3,15,4,4);
+  ctx.fillStyle='#fff0bd';ctx.fillRect(-8,3,3,9);ctx.fillRect(-4,23,8,7);
+  ctx.fillStyle='#b18338';ctx.fillRect(-11,29,22,5);
+  ctx.fillStyle='#ffe5a0';ctx.fillRect(-13,33,26,3);
+  ctx.restore();
+  ctx.textAlign='center';ctx.fillStyle='#ffdf8b';ctx.font='bold 23px monospace';
+  ctx.fillText(sweep?'SERIES SWEEP':'SERIES WON',240,91,260);
+  ctx.fillStyle='#fff1c6';ctx.font='bold 9px monospace';ctx.fillText('SERIES CHAMPIONS',240,105);
+  ctx.fillStyle='#ffd15e';ctx.font='bold 20px monospace';ctx.fillText('2–'+wins[1-winner],398,93,59);
+  ctx.fillStyle='#f4e7c2';ctx.font='bold 7px monospace';ctx.fillText('BEST OF 3',398,105,59);
+  ctx.restore();
+}
 function drawFinal(){
   ctx.fillStyle='#140e1eea';ctx.fillRect(48,65,384,230);ctx.strokeStyle='#e5bd61';ctx.lineWidth=2;ctx.strokeRect(48,65,384,230);ctx.textAlign='center';
-  ctx.fillStyle='#ffd15e';ctx.font='bold 23px monospace';ctx.fillText(runbackSeries&&match.recordsRecorded&&Math.max(...runbackSeries.wins)===2?(Math.min(...runbackSeries.wins)===0?'SERIES SWEEP':'SERIES WON'):runbackSeries&&match.recordsRecorded&&runbackSeries.wins[0]===1&&runbackSeries.wins[1]===1?'DECIDER NEXT':'FINAL BUZZER',240,96);ctx.fillStyle='#fff';ctx.font='bold 11px monospace';ctx.fillText(`${match.teamNames[0]}  ${match.score[0]}  —  ${match.score[1]}  ${match.teamNames[1]}`,240,126);ctx.fillStyle='#74e0ca';ctx.font='bold 17px monospace';ctx.fillText(`${match.teamNames[match.winner]} WIN!`,240,156);
+  const seriesComplete=runbackSeries&&match.recordsRecorded&&Math.max(...runbackSeries.wins)===2;
+  if(seriesComplete)drawFinalSeriesBanner(runbackSeries.wins);
+  else{ctx.fillStyle='#ffd15e';ctx.font='bold 23px monospace';ctx.fillText(runbackSeries&&match.recordsRecorded&&runbackSeries.wins[0]===1&&runbackSeries.wins[1]===1?'DECIDER NEXT':'FINAL BUZZER',240,96);}ctx.fillStyle='#fff';ctx.font='bold 11px monospace';ctx.fillText(`${match.teamNames[0]}  ${match.score[0]}  —  ${match.score[1]}  ${match.teamNames[1]}`,240,126);ctx.fillStyle='#74e0ca';ctx.font='bold 17px monospace';ctx.fillText(`${match.teamNames[match.winner]} WIN!`,240,156);
   ctx.fillStyle='#b9acbf';ctx.font='bold 7px monospace';ctx.fillText(boxScoreHeader,240,173);ctx.fillStyle='#f5e7c3';ctx.font='7px monospace';
   const box=[...(match.playerBox??[]),...match.players];for(let i=0;i<box.length;i++)ctx.fillText(formatBoxScoreRow(box[i]),240,189+i*11);
   if(match.campaignResult){ctx.fillStyle='#f6c95f';ctx.font='bold 10px monospace';ctx.fillText(`SEASON: ${match.campaignResult}  ${saved.season.wins}/${seasonLength}`,240,249)}if(match.tournamentResult){ctx.fillStyle='#f6c95f';ctx.font='bold 10px monospace';ctx.fillText(`JAM CUP: ${match.tournamentResult}`,240,261)}ctx.fillStyle='#c4b6ca';ctx.font='10px monospace';ctx.fillText(campaign?'ENTER · SEASON HUB   ESC · TEAM SELECT':tournamentMode?'ENTER · CUP HUB   ESC · TEAM SELECT':`ENTER · ${$('final-action').textContent}    ESC · TEAM SELECT`,240,273);ctx.textAlign='left';
