@@ -693,7 +693,15 @@ function framePossession(deltaSeconds,ball){
 // with real game ticks. Never alter player motion, ball state or the camera.
 function advanceContactImpact(previousEvent){
   const old=contactImpactMemory.get(match);
-  if(old){old.age++;if(old.age>=(old.kind==='check'?32:20))contactImpactMemory.delete(match);}
+  if(old){
+    old.age++;
+    if(old.kind==='block'&&old.trace){
+      const b=match.ball;
+      if(b.mode!=='loose'||b.lastTouch!==old.id||b.z<1.4||old.age>14)old.trace=null;
+      else {old.trace.push({x:b.x,y:b.y,z:b.z});if(old.trace.length>11)old.trace.shift();}
+    }
+    if(old.age>=(old.kind==='check'?32:20))contactImpactMemory.delete(match);
+  }
   const event=match.events.at(-1);
   if(!event||event===previousEvent)return;
   const knock=event.text.match(/^(.+) knocks (.+) down!$/);
@@ -705,7 +713,10 @@ function advanceContactImpact(previousEvent){
     if(victim)contactImpactMemory.set(match,{kind:'check',id:victim.id,age:0,jar:Boolean(jar)});
   }else if(block){
     const blocker=match.players.find(p=>p.name===block[1]&&p.id===match.ball.lastTouch);
-    if(blocker)contactImpactMemory.set(match,{kind:'block',id:blocker.id,age:0,point:{x:match.ball.x,y:match.ball.y,z:match.ball.z}});
+    if(blocker){
+      const point={x:match.ball.x,y:match.ball.y,z:match.ball.z};
+      contactImpactMemory.set(match,{kind:'block',id:blocker.id,age:0,point,trace:match.ball.mode==='loose'?[point]:null});
+    }
   }
 }
 function paintContactImpact(){
@@ -1387,6 +1398,46 @@ function drawAthleteOverlays(p,player,x,y,generated=false,stageScale=1){
   if(p.hasBall&&p.onFire){ctx.fillStyle='#ffdf55';ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillText('FIRE!',x,y-bodyHeight-9);ctx.textAlign='left'}
   if(!stagePreview&&Math.abs(x-240)<80&&(p.hasBall||controlled.includes(p.id))){ctx.fillStyle='#f7ebd0';ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillText(p.name,x,y+18);ctx.textAlign='left'}
 }
+// A confirmed rejection leaves a short, tapered streak of the actual loose-ball
+// positions, with a short stylized motion accent behind the observed travel.
+// Never a predicted path. The ball itself, its physics and camera are untouched.
+function paintBlockSwat(b,sx,sy,r){
+  const mark=contactImpactMemory.get(match);
+  if(!stagePreview||match.phase!=='playing'||b.mode!=='loose'||b.z<1.4||
+    mark?.kind!=='block'||mark.id!==b.lastTouch||mark.age>14||!mark.trace||mark.trace.length<2)return;
+  const tail=mark.trace.at(-1);
+  if(tail.x!==b.x||tail.y!==b.y||tail.z!==b.z)return;
+  const scale=cameraZoom/100,pan=ctx.getTransform().f;
+  const path=mark.trace.map(p=>{
+    const [x,floor]=project(p.x,p.y);
+    let y=floor-ballHeightPixels(p)*1.62*scale;
+    if(!dunkScene)y=fitRise(floor,ballHeightPixels(p)*1.62*scale,pan);
+    if(dunkScene?.amount>0){
+      const rim=ballHeightPixels({z:2.6})*JAM_STAGE.hoopRimElevationScale,z=Math.max(0,p.z);
+      const h=Math.min(z,2.6)*rim/2.6+Math.max(0,z-2.6)*8;
+      y+=(floor-h*scale-y)*dunkScene.amount;
+    }
+    return [x,y];
+  });
+  path[path.length-1]=[sx,sy];
+  const dx=sx-path[0][0],dy=sy-path[0][1],span=Math.hypot(dx,dy);
+  if(span<Math.max(2,r*.45))return;
+  // The tapered accent begins behind the sampled trace (not a second ball or
+  // landing marker); it gives short real movements a readable arcade swat.
+  const extent=Math.min(reducedFlash?9:24,Math.max(0,(reducedFlash?21:40)-span));
+  path.unshift([path[0][0]-dx/span*extent,path[0][1]-dy/span*extent]);
+  ctx.save();ctx.lineCap='round';
+  const fade=Math.min(1,(15-mark.age)/4);
+  for(let i=1;i<path.length;i++){
+    const f=i/(path.length-1),[x0,y0]=path[i-1],[x1,y1]=path[i];
+    if(Math.hypot(x1-x0,y1-y0)<.3)continue;
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);
+    ctx.globalAlpha=fade*Math.max(.45,f)*(reducedFlash?.52:.88);
+    ctx.strokeStyle='#241729';ctx.lineWidth=reducedFlash?6:5+9*f;ctx.stroke();
+    ctx.strokeStyle=reducedFlash?'#82b7b1':'#b4fff0';ctx.lineWidth=reducedFlash?3.6:2.5+7*f;ctx.stroke();
+  }
+  ctx.restore();
+}
 function drawBall(b){
   if(b.mode==='dead'){mythBallHandoff.delete(match);return;}
   const owner=match.players.find(p=>p.id===(b.mode==='carried'?b.ownerId:b.mode==='pass'?b.aerialTargetId:null)),source=stagePreview&&['shot','dunk'].includes(b.mode)?match.players.find(p=>p.id===b.lastTouch):null,pickupActor=match.players.find(p=>p.id==='anna'&&['pickup','rebound'].includes(p.animation?.clip)&&productionSpriteImages.get('./public/assets/animation/anna-'+p.animation.clip+'-right.webp')?.naturalWidth),pickup=annaPickupDisplay(b,owner,pickupActor,annaPickupMemory.get(match),Math.round((match.quarterSeconds-match.clock)*60)),display=pickup.point!==b?pickup.point:mythHeldBallPresentation(b,owner),[projectedX,groundY]=project(display.x,display.y,0),dunkSource=isStageDunkAttack(owner?.animation?.clip)?owner:isStageDunkAttack(source?.animation?.clip)?source:null,x=projectedX+(stagePreview&&dunkSource?stageDunkContactOffsetPixels(dunkSource.z,dunkSource.facing):0),sizeScale=cameraZoom/100,flightScale=stagePreview?(isStageDunkAttack(owner?.animation?.clip)?1.82:1.62):1;
@@ -1449,6 +1500,7 @@ function drawBall(b){
     }
     const spin=(b.mode==='shot'||b.mode==='pass')?b.x*.18:b.z*.8;
     if(b.mode==='loose'){
+      paintBlockSwat(b,sx,y,r);
       // Steady contrast brackets preserve the exact rendered ball centre and seams.
       // No pulsing, flash or additional position cue; disappear on possession.
       ctx.save();ctx.lineCap='round';ctx.beginPath();
