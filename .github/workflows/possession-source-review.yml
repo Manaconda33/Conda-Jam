@@ -1,4 +1,4 @@
-name: Verify reviewed teammate-spacing source
+name: Verify reviewed offscreen-teammate source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed teammate-spacing policy commit
+        description: Independently reviewed offscreen-teammate policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 145
+        description: Current GitHub test merge for PR 147
         required: true
         type: string
       release_tree:
@@ -132,10 +132,14 @@ jobs:
           installed144 = '38fbf61edd2995753b344fb3ac5f14e46f882cbd'
           shot_timing = '28e6d8808055539ae08aa887a2c330e3f2d3f1d7'
           release143 = 'becd690530b23a93336176d3f110135b24db461b'
-          game = '1f974ad6913df0764e0f4a827b73a0c2dd242178'
+          reviewed146 = '984cfc7b36eeec02c650f59ab76191e48678fd04'
+          installed146 = '178af53a2cbd7b4b91626fd4b3a845c6be7c89eb'
+          teammate_spacing = '1f974ad6913df0764e0f4a827b73a0c2dd242178'
+          release145 = '567fe6fa6686db98b844a7ff6fedb59545bdf301'
+          game = '9784f94e02298f76155bba44602f33f0db43cbd1'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #146 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'b9ef4e2ebf80c51dedc91b370e32bcb93df894c0'
+          # The #148 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = '0ae0bb81191299f684bd44163883c846d9322de0'
 
           def require(ok, message):
               if not ok:
@@ -187,7 +191,8 @@ jobs:
           loose_contrast_scope, loose_contrast_pr = pull(140), pull(139)
           championship_scope, championship_pr = pull(142), pull(141)
           shot_timing_scope, shot_timing_pr = pull(144), pull(143)
-          scope, current = pull(146), pull(145)
+          teammate_spacing_scope, teammate_spacing_pr = pull(146), pull(145)
+          scope, current = pull(148), pull(147)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -381,13 +386,21 @@ jobs:
           require(shot_timing_pr['merged'] and shot_timing_pr['merge_commit_sha'] == release143 and
                   shot_timing_pr['base']['sha'] == installed144 and shot_timing_pr['head']['sha'] == shot_timing,
                   'Unexpected #143 release')
-          identity(scope, 146, None, 'teammate-spacing-scope', 'dot/conda-jam-')
+          identity(teammate_spacing_scope, 146, 6139216487, 'teammate-spacing-scope', 'dot/conda-jam-')
+          require(teammate_spacing_scope['merged'] and teammate_spacing_scope['merge_commit_sha'] == installed146 and
+                  teammate_spacing_scope['base']['sha'] == release143 and teammate_spacing_scope['head']['sha'] == reviewed146,
+                  'Unexpected #146 installation')
+          identity(teammate_spacing_pr, 145, 6139187239, 'teammate-spacing', 'dot/conda-jam-')
+          require(teammate_spacing_pr['merged'] and teammate_spacing_pr['merge_commit_sha'] == release145 and
+                  teammate_spacing_pr['base']['sha'] == installed146 and teammate_spacing_pr['head']['sha'] == teammate_spacing,
+                  'Unexpected #145 release')
+          identity(scope, 148, None, 'offscreen-teammate-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release143 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #146 merge')
-          identity(current, 145, 6139187239, 'teammate-spacing', 'dot/conda-jam-')
+                  scope['base']['sha'] == release145 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #148 merge')
+          identity(current, 147, 6139849603, 'offscreen-teammate', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #145 base or head')
+                  current['base']['sha'] == main, 'Stale #147 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -401,9 +414,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=53', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/145/head:refs/check/head',
-              'refs/pull/145/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=55', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/147/head:refs/check/head',
+              'refs/pull/147/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -561,21 +574,27 @@ jobs:
           require(parents(release143) == [installed144, shot_timing] and parents(shot_timing) == [release141] and
                   rev(shot_timing+'^{tree}') == 'b5d92080aa0352a289f4e7c042c46b1b78e0998b' and
                   rev(release143+'^{tree}') == 'e7dc6c7471649abb05ae34621040e153fa073a15', 'Wrong #143 ancestry or tree')
-          require(parents(main) == [release143, reviewed] and parents(reviewed) == [release143] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #146 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release143] and
-                  rev(game+'^{tree}') == '1de9e1f7130734dffd7314722017d20eecce0c39', 'Wrong #145 ancestry or tree')
+          require(parents(installed146) == [release143, reviewed146] and parents(reviewed146) == [release143] and
+                  rev(installed146+'^{tree}') == rev(reviewed146+'^{tree}') ==
+                  '8679460c38c55db66120d9a0b9722a1ca246dbcb', 'Wrong #146 ancestry or tree')
+          require(parents(release145) == [installed146, teammate_spacing] and parents(teammate_spacing) == [release143] and
+                  rev(teammate_spacing+'^{tree}') == '1de9e1f7130734dffd7314722017d20eecce0c39' and
+                  rev(release145+'^{tree}') == 'bd46f8d79438af0a7225a3c7b2a85eccac79fec2', 'Wrong #145 ancestry or tree')
+          require(parents(main) == [release145, reviewed] and parents(reviewed) == [release145] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #148 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release145] and
+                  rev(game+'^{tree}') == 'd456e94166d70f987d19b022321c4a540fb23b0b', 'Wrong #147 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/core/ai.js']
+          paths = ['src/main.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release143, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release145, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
