@@ -359,6 +359,19 @@ function integratePlayers(match, inputs) {
       if(p.anim==='knockdown')p.anim='idle';
       const m=hypot(inp.x,inp.y), ix=inp.x/m, iy=inp.y/m, boost=inp.turbo&&p.stamina>0&&!p.onFire?1.55:1;
       const accel=p.speed*boost;
+      // A full-strength intentional dribble cut sheds sideways/reverse
+      // momentum instead of making the carrier slide across the court.
+      // Preserve the existing acceleration, speed cap and stamina cost.
+      // Human-controlled, grounded free dribbles only: never redirect
+      // a committed shot/pass, a charge, a stun or an off-ball athlete.
+      const speedBefore=Math.hypot(p.vx,p.vy),alignment=ix*p.vx+iy*p.vy;
+      if(p.hasBall&&p.z<=.01&&!p.animation?.action&&!p.animation?.jump&&!p.charge&&
+          !inp.shootPressed&&!inp.shootHeld&&!inp.passPressed&&Math.hypot(inp.x,inp.y)>=.75&&
+          match.humanPlayerIds?.includes(p.id)&&speedBefore>p.speed*.65&&alignment<speedBefore*.35){
+        const along=alignment<0?alignment*.15:alignment;
+        p.vx=ix*along+(p.vx-ix*alignment)*.28;
+        p.vy=iy*along+(p.vy-iy*alignment)*.28;
+      }
       p.vx+=ix*accel;p.vy+=iy*accel;
       if(inp.turbo&&m>0&&!p.onFire)p.stamina=Math.max(0,p.stamina-.34);else p.stamina=Math.min(100,p.stamina+.18);
     }
