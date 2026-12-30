@@ -853,6 +853,7 @@ if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(ma
     ctx.scale(1-amount,1-amount);
   }
   drawCourt();
+  paintAirborneLooseFloor();
   neonPickupThisFrame=null;
   annaHandThisFrame=null;
   const hoopDepth=courtMarkings(court).ends[0].hoop[1],entities=match.players.map(p=>({type:'player',p,sort:stagePreview&&p.z>0&&isStageDunkAttack(p.animation?.clip)?hoopDepth:p.y+p.z*-.05+(stagePreview&&p.hasBall?5:0)}));
@@ -897,6 +898,26 @@ if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(ma
   entities.sort((a,b)=>a.sort-b.sort);for(const e of entities){if(e.type==='player')drawAthlete(e.p);else if(e.type==='hoop-support-back')drawStageHoop(e.end,'support-back');else if(e.type==='hoop-board')drawStageHoop(e.end,'board');else if(e.type==='hoop-rim')drawStageHoop(e.end,'rim');else if(e.type==='hoop-support-front')drawStageHoop(e.end,'support-front');else drawBall(match.ball)}
   finishPossession(frameBall);
   ctx.restore();drawHUD();if(match.phase==='break')drawOverlay(`${match.period===3?'HALFTIME':'QUARTER BREAK'}`,`${match.teamNames[0]}  ${match.score[0]}  —  ${match.score[1]}`,'P/O SUB  ·  PASS ON GAMEPAD');if(match.phase==='overtime'&&match.periodBreak>0)drawOverlay('OVERTIME','NEXT PERIOD','SAME TEAMS. BIGGER MOMENT');if(match.pause)drawOverlay('PAUSED','GAME FROZEN','ENTER TO RESUME');if(match.phase==='final'){setFinalControls(Boolean(match.recordsRecorded));drawFinal();}drawDiagnostics();}
+// A quiet floor anchor for an airborne loose ball, not a predicted landing
+// spot. It is drawn below the athletes, so it cannot cover their controls.
+function paintAirborneLooseFloor(){
+  const b=match.ball;
+  if(!stagePreview||dunkScene?.amount>0||match.phase!=='playing'||match.pause||
+    match.scorePause>0||b.mode!=='loose'||!(b.z>.7))return;
+  const [x,y]=project(b.x,b.y,0),m=ctx.getTransform();
+  const sx=m.a*x+m.c*y+m.e,sy=m.b*x+m.d*y+m.f;
+  if(sx<20||sx>460||sy<72||sy>331)return;
+  // The broken neutral halo fades toward floor contact; never pulses,
+  // changes the ball or promises where a rebound will be caught.
+  const opacity=Math.min(1,(b.z-.7)/.7);
+  ctx.save();ctx.globalAlpha=opacity*.85;ctx.lineCap='round';
+  ctx.beginPath();ctx.ellipse(x,y+2,18,6,0,.17,2.98);
+  ctx.moveTo(x+18*Math.cos(3.31),y+2+6*Math.sin(3.31));
+  ctx.ellipse(x,y+2,18,6,0,3.31,6.12);
+  ctx.strokeStyle='#231629';ctx.lineWidth=3.5;ctx.stroke();
+  ctx.strokeStyle='#ffedbf';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.restore();
+}
 function project(x,y,z=0){if(stagePreview)return projectJamStagePoint({x,y,z,cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection});const zoom=cameraZoom/100,scale=2.2*zoom,px=240+(x-camX)*scale,py=345-(100-y)*scale-z*7*zoom;return [px,py]}
 function stageShadowPosition(p,x,y){
   if(!stagePreview)return [x,y];
