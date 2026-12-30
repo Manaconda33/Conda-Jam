@@ -95,3 +95,41 @@
 .arcade-frame.is-final #final-action{flex:1;max-width:280px;background:linear-gradient(#ffd56e,#e99d42);border-color:#ffe295;color:#261727;letter-spacing:.05em}
 .arcade-frame.is-final .game-footer button:focus-visible{outline:3px solid #76eeff;outline-offset:3px}
 @media(max-width:600px){.arcade-frame.is-final .game-footer{gap:6px}.arcade-frame.is-final .game-footer button{padding:8px 10px}.arcade-frame.is-final .game-footer span::after{content:none}}
+
+/* Wide, short touch screens need real controls around the court, not a desktop keyboard layout. */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:520px) and (min-width:601px){
+  #app:has(#game-screen:not(.hidden)){height:100dvh;min-height:0;padding:4px}
+  .screen#game-screen{width:100%;height:calc(100dvh - 8px);min-height:0;max-width:none}
+  .arcade-frame:not(.is-final){
+    display:grid;grid-template-columns:minmax(134px,1fr) minmax(0,min(calc((100dvh - 68px)*4/3),calc(100vw - 300px))) minmax(134px,1fr);
+    grid-template-rows:auto auto;align-items:center;gap:4px;width:100%;max-height:100%;padding:4px
+  }
+  .arcade-frame:not(.is-final) canvas{grid-column:2;grid-row:1;width:100%;height:auto;min-width:0;aspect-ratio:4/3}
+  .arcade-frame:not(.is-final) .touch-controls{display:contents;--key:44px}
+  .arcade-frame:not(.is-final) .touch-pad,.arcade-frame:not(.is-final) .touch-stick{grid-column:1;grid-row:1;justify-self:center;align-self:center}
+  .arcade-frame:not(.is-final) .touch-pad{grid-template-columns:repeat(3,var(--key));grid-auto-rows:var(--key);gap:3px}
+  .arcade-frame:not(.is-final) .touch-controls button{padding:0;min-height:var(--key);min-width:var(--key);border-radius:12px;border:2px solid #776684;color:#fff5db;background:#332943;font-size:13px;font-weight:900;box-shadow:inset 0 -4px 0 #0003,0 4px 0 #0b0815;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .arcade-frame:not(.is-final) .touch-pad button{color:#85fff3;font-size:0}
+  .arcade-frame:not(.is-final) .touch-pad button::before{content:'';display:inline-block;width:15px;height:15px;background:currentColor;clip-path:polygon(50% 0,100% 90%,0 90%)}
+  .arcade-frame:not(.is-final) .touch-pad [data-touch=left]::before{transform:rotate(-90deg)}
+  .arcade-frame:not(.is-final) .touch-pad [data-touch=down]::before{transform:rotate(180deg)}
+  .arcade-frame:not(.is-final) .touch-pad [data-touch=right]::before{transform:rotate(90deg)}
+  .arcade-frame:not(.is-final) .touch-stick{width:96px;margin:0}
+  .arcade-frame:not(.is-final) .touch-actions{display:grid;grid-column:3;grid-row:1;justify-self:center;align-self:center;grid-template-columns:repeat(2,58px);gap:5px}
+  .arcade-frame:not(.is-final) .touch-actions button{border-radius:32px}
+  .arcade-frame:not(.is-final) .touch-actions [data-touch=shoot]{grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:1;border-radius:50%;color:#251227;background:#ffb250;border-color:#ffe295}
+  .arcade-frame:not(.is-final) .practice-mode [data-touch=shoot]{grid-row:1;aspect-ratio:auto;border-radius:32px}
+  .arcade-frame:not(.is-final) .touch-actions [data-touch=pass]{background:#543a74;border-color:#aa89db}
+  .arcade-frame:not(.is-final) .touch-actions [data-touch=turbo]{color:#081923;background:#53dece;border-color:#a6fff4}
+  .arcade-frame:not(.is-final) .touch-controls button:is(:active,.is-held){background:#fff6c8;color:#171022;transform:translateY(3px);box-shadow:inset 0 2px 0 #08050e}
+  .arcade-frame:not(.is-final) .game-footer{grid-column:1/-1;grid-row:2;padding:0 6px;gap:8px;font-size:12px;letter-spacing:.04em}
+  .arcade-frame:not(.is-final) .game-footer span{font-size:0}
+  .arcade-frame:not(.is-final) .game-footer span::after{content:'TURBO + PASS  ·  ALLEY-OOP';font-size:11px;color:#d5c9dc}
+  .arcade-frame:not(.is-final) .touch-controls[data-role=defense]+.game-footer span::after{content:'TURBO + STEAL  ·  CHECK'}
+  .arcade-frame:not(.is-final) .game-footer button{min-height:40px;padding:6px}
+  .arcade-frame.is-final{display:grid;grid-template-columns:minmax(0,min(calc((100dvh - 24px)*4/3),62vw)) minmax(190px,1fr);grid-template-rows:1fr auto;gap:8px;width:100%;max-height:100%;padding:4px}
+  .arcade-frame.is-final canvas{grid-column:1;grid-row:1/3;width:100%;height:auto;min-width:0}
+  .arcade-frame.is-final .final-summary{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .arcade-frame.is-final .game-footer{grid-column:2;grid-row:2;align-self:start;flex-wrap:wrap}
+  .arcade-frame.is-final .game-footer button{padding:8px 10px}
+}
