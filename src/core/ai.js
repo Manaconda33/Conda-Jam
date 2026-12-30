@@ -173,7 +173,18 @@ function defenseInput(ctx, match, state, p, tuning) {
     const range = shot.atRim ? RIM_PROTECT_RANGE : CONTEST_RANGE;
     if (dist(p, releasePoint) < range + 6) Object.assign(out, move(p, towards(releasePoint, hoop, 1.5), true));
     const blockable = shot.releaseZ <= BLOCK_APEX_Z + (ctx.blockReach ? ctx.blockReach(p) : 5.2);
-    if (toRelease === BLOCK_LEAD_TICKS && blockable && dist(p, releasePoint) < range && rand() < profile.blockChance) out.blockPressed = true;
+    // At the block lead tick the rim is still six simulation ticks away.
+    // Give a grounded, already-closing rim defender a chance when their
+    // current velocity can carry them into the normal blocking radius.
+    // The shot resolver still tests actual distance, reach and chance.
+    const now = dist(p, releasePoint);
+    const closing = now > 0 ? ((releasePoint.x - p.x) * p.vx + (releasePoint.y - p.y) * p.vy) / now : 0;
+    const mate = match.players.find(d => d.team === p.team && d.id !== p.id);
+    const rimCloseout = shot.atRim && !match.practice && match.difficulty !== 'Rookie' &&
+      !p.animation?.action && p.z < .05 && closing > .16 &&
+      now < range + Math.min(2.2, closing * BLOCK_LEAD_TICKS) &&
+      (!mate || mate.stun > 0 || dist(mate, releasePoint) > now);
+    if (toRelease === BLOCK_LEAD_TICKS && blockable && (now < range || rimCloseout) && rand() < profile.blockChance) out.blockPressed = true;
     if (dist(p, releasePoint) < range + 6) return out;
   }
 
