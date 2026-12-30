@@ -386,6 +386,17 @@ function playHoopSound(kind){
         resonant('sine',190,90,0,.08,.21);
         texture(3400,1450,0,.065,.38);
         break;
+      case 'buzzer':
+        // Original arena horn at true game-clock expiry, even in flight.
+        // Keep its frequency stable and distinct from ball contact sounds.
+        resonant('triangle',310,306,0,.32,.29);
+        resonant('square',465,458,0,.30,.076);
+        break;
+      case 'violation':
+        // A short double ref chirp for the actual 24-second turnover.
+        resonant('sine',1050,1220,0,.065,.17);
+        resonant('sine',1050,1220,.10,.065,.17);
+        break;
       case 'timing':
         // Short, original interface tick at entry to the timing window.
         // Quiet enough not to mask the later ball/rim/score outcomes.
@@ -410,6 +421,19 @@ function playChargeWindow(previousOwner,previousCharge){
   const shooter=match.players.find(p=>p.id===previousOwner&&p.hasBall);
   if(shooter&&shooter.stun===0&&shooter.charge>=12&&shooter.charge<=18)
     playHoopSound('timing');
+}
+// These cues confirm actual rule transitions, never a predicted outcome.
+// A reset to a new period can occur on the same tick as the clock expires.
+// An in-flight shot at zero must not trigger the horn again when it lands.
+function playClockBoundary(previousClock,previousPeriod,previousEvent){
+  if(match.practice||match.pause)return;
+  if(previousClock>0&&(match.clock===0||match.period!==previousPeriod)){
+    playHoopSound('buzzer');
+    return;
+  }
+  const event=match.events.at(-1);
+  if(event&&event!==previousEvent&&event.text==='24-second violation')
+    playHoopSound('violation');
 }
 function playHoopContact(previousMode,previousEvent){
   const ball=match.ball,event=match.events.at(-1);
@@ -599,9 +623,11 @@ function frame(now){
     while(accumulator>=tick&&!match.pause){
       const previousMode=match.ball.mode,previousEvent=match.events.at(-1),previousTouch=match.ball.lastTouch;
       const previousOwner=match.ball.ownerId,previousCharge=match.players.find(p=>p.id===previousOwner)?.charge??0;
+      const previousClock=match.clock,previousPeriod=match.period;
       const tickStart=diagnostics.enabled?performance.now():0;
       stepMatch(match,firstTick?frames:heldFrames);
       if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);
+      playClockBoundary(previousClock,previousPeriod,previousEvent);
       playChargeWindow(previousOwner,previousCharge);
       playHoopContact(previousMode,previousEvent);
       advanceContactImpact(previousEvent);
