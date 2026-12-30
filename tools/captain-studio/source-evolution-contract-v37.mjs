@@ -1070,9 +1070,42 @@ function checkSetPullup(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #186 installs exact eligible player-driven arcade attack scope.
+const release183='d7630030f78018e1656611ced8314babdae180f4';
+const arcadeAttackHead='e21add87d72b75c5e81930f3b0e23b98b52f78b4';
+const arcadeAttackFiles={
+ 'src/core/ai.js':{before:'577074d116e00ba04f33f35747d96e2b06fdef7c',after:'92895098472fb0b4c51a9c86b5185f9baa19c148'},
+ 'src/core/simulation.js':{before:'bd3c4820759852de9362c63ddeb6701a4b9e49f0',after:'fbcc42d7320fd5502b6adcd6bc1b9c3b0803d597'},
+ 'src/main.js':{before:'3dfedcc6235cf46d0e35f8624084450699445a8b',after:'65b33f10c4779abe4231045dfc5f500362cd5c6e'},
+ 'src/style.css':{before:'8e49eb8ac795d041e74a896ddebf017a63b8f967',after:'20cf7d52860b31996f31f09292ada5b5baaa1817'}
+};
+function checkArcadeAttack(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkSetPullup(repo,'a0fe62aba8c36f2213ac2eb030db19a2ab33acf7',
+   '7967718849b142eafd8d5f1162957fe49d38d067',release183);
+ fail(repo.tree(release183)==='fe8353d26dfc264ac0bd8fcb8086ef8ce14d2dcf','wrong #183 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release183,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(arcadeAttackHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===arcadeAttackHead&&source?.length===1&&source[0]===release183&&
+   repo.tree(arcadeAttackHead)==='da7399f1cfad4add6eb261788094f026a8afce35','wrong #185 ancestry or tree');
+ exactChanges(repo.changes(release183,arcadeAttackHead),arcadeAttackFiles);
+ exactChanges(repo.changes(base,tip),arcadeAttackFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release183){
+    fail(String(number)==='186','only arcade-attack policy PR #186 is eligible');
+    checkArcadeAttack(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:false};
+  }
+  if(head===arcadeAttackHead){
+    fail(String(number)==='185','only arcade-attack PR #185 is eligible');
+    checkArcadeAttack(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true};
+  }
   if(base===release181){
     fail(String(number)==='184','only set-pullup policy PR #184 is eligible');
     checkSetPullup(repo,'HEAD',head);
@@ -1512,6 +1545,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release183||head===arcadeAttackHead){
+    checkArcadeAttack(repo,base===release183?'HEAD':base);
+    return true;
+  }
   if(base===release181||head===setPullupHead){
     checkSetPullup(repo,base===release181?'HEAD':base);
     return true;
@@ -1701,7 +1738,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const setPullup=head===setPullupHead,deflectionTrail=head===deflectionTrailHead||base===release181||setPullup;
+  const arcadeAttack=head===arcadeAttackHead,setPullup=head===setPullupHead||base===release183||arcadeAttack;
+  const deflectionTrail=head===deflectionTrailHead||base===release181||setPullup;
   const carrierTurn=head===carrierTurnHead||base===release179||deflectionTrail;
   const rimCloseout=head===rimCloseoutHead||base===release177||carrierTurn;
   const defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
@@ -1742,10 +1780,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.arcadeAttack&&Object.hasOwn(arcadeAttackFiles,path)){
+    fail(head===arcadeAttackFiles[path].after,'unreviewed arcade attack object '+path);
+    head=arcadeAttackFiles[path].before;
+  }
   if(era.setPullup&&Object.hasOwn(setPullupFiles,path)){
     fail(head===setPullupFiles[path].after,'unreviewed set pullup object '+path);
     head=setPullupFiles[path].before;
