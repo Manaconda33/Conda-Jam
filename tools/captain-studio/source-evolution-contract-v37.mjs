@@ -990,9 +990,39 @@ function checkDefensiveSwitches(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #178 installs exact CPU rim-closeout scope on shipped coordinated defense.
+const release175='b58e4689ac09c084f096024778e6be2b1f8e0f74';
+const rimCloseoutHead='d2900a01babe9f4efd739c3cb71a2f60ffc9fa34';
+const rimCloseoutFiles={
+ 'src/core/ai.js':{before:'7bb6f87bd2bdd1143601a8a3b9a0cdfc9a679a3d',after:'0927a26afff649058b8aa7a986789c50f2ee38a7'}
+};
+function checkRimCloseout(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkDefensiveSwitches(repo,'b7811d11fc8984b3500cefa20d5f66b6e8a981f3',
+   '8c8b5dfc96bcacf394a81135f92fb4d1cc26f530',release175);
+ fail(repo.tree(release175)==='2a5c2add8c3dce90db480dec157fe964a079e308','wrong #175 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release175,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(rimCloseoutHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===rimCloseoutHead&&source?.length===1&&source[0]===release175&&
+   repo.tree(rimCloseoutHead)==='180059b3ab02ea99ea945f5f0dcb65d926ba7cda','wrong #177 ancestry or tree');
+ exactChanges(repo.changes(release175,rimCloseoutHead),rimCloseoutFiles);
+ exactChanges(repo.changes(base,tip),rimCloseoutFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release175){
+    fail(String(number)==='178','only rim-closeout policy PR #178 is eligible');
+    checkRimCloseout(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:false};
+  }
+  if(head===rimCloseoutHead){
+    fail(String(number)==='177','only rim-closeout PR #177 is eligible');
+    checkRimCloseout(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true};
+  }
   if(base===release173){
     fail(String(number)==='176','only defensive-switches policy PR #176 is eligible');
     checkDefensiveSwitches(repo,'HEAD',head);
@@ -1392,6 +1422,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release175||head===rimCloseoutHead){
+    checkRimCloseout(repo,base===release175?'HEAD':base);
+    return true;
+  }
   if(base===release173||head===defensiveSwitchesHead){
     checkDefensiveSwitches(repo,base===release173?'HEAD':base);
     return true;
@@ -1565,7 +1599,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const defensiveSwitches=head===defensiveSwitchesHead,jumperGatherBrake=head===jumperGatherBrakeHead||base===release173||defensiveSwitches;
+  const rimCloseout=head===rimCloseoutHead,defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
+  const jumperGatherBrake=head===jumperGatherBrakeHead||base===release173||defensiveSwitches;
   const pressureOutletPass=head===pressureOutletPassHead||base===release171||jumperGatherBrake;
   const clutchContestedGather=head===clutchContestedGatherHead||base===release169||pressureOutletPass;
   const clutchScoreSelection=head===clutchScoreSelectionHead||base===release167||clutchContestedGather;
@@ -1602,10 +1637,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.rimCloseout&&Object.hasOwn(rimCloseoutFiles,path)){
+    fail(head===rimCloseoutFiles[path].after,'unreviewed rim closeout object '+path);
+    head=rimCloseoutFiles[path].before;
+  }
   if(era.defensiveSwitches&&Object.hasOwn(defensiveSwitchesFiles,path)){
     fail(head===defensiveSwitchesFiles[path].after,'unreviewed defensive switches object '+path);
     head=defensiveSwitchesFiles[path].before;
