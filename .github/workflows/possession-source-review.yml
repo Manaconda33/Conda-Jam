@@ -1,4 +1,4 @@
-name: Verify reviewed jumper-gather-brake source
+name: Verify reviewed defensive-switches source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed jumper-gather-brake policy commit
+        description: Independently reviewed defensive-switches policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 173
+        description: Current GitHub test merge for PR 175
         required: true
         type: string
       release_tree:
@@ -188,10 +188,14 @@ jobs:
           installed172 = 'e5c6bc04cea21908c3ee11bea3a2863f398a64a1'
           pressure_outlet_pass = 'c4a3241281a40fb5316947ecf2e2aae8548afaef'
           release171 = 'aa5506c2ef9c7d1a26e9dd9b634f082373b23c58'
-          game = '5848078e6ef12eafd733f30e554abc3f541ce618'
+          reviewed174 = '690b666e8528b1c40180a5de8715ff26b28ef3fa'
+          installed174 = 'e1f2f0fe28e275ad2f2ee218c80601c3ecb74929'
+          jumper_gather_brake = '5848078e6ef12eafd733f30e554abc3f541ce618'
+          release173 = '33fd3382476aa0c6ad7eef48609310a27e7222f4'
+          game = '7cb11146392069658275077c28035ee8ad5bd23b'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #174 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'aedea25a0fc460e9046243c8fc171273d6ab8043'
+          # The #176 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = '0f501af0fb39b4a1ea825a66cdd43edeeec69e00'
 
           def require(ok, message):
               if not ok:
@@ -257,7 +261,8 @@ jobs:
           clutch_score_selection_scope, clutch_score_selection_pr = pull(168), pull(167)
           clutch_contested_gather_scope, clutch_contested_gather_pr = pull(170), pull(169)
           pressure_outlet_pass_scope, pressure_outlet_pass_pr = pull(172), pull(171)
-          scope, current = pull(174), pull(173)
+          jumper_gather_scope, jumper_gather_pr = pull(174), pull(173)
+          scope, current = pull(176), pull(175)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -563,13 +568,21 @@ jobs:
           require(pressure_outlet_pass_pr['merged'] and pressure_outlet_pass_pr['merge_commit_sha'] == release171 and
                   pressure_outlet_pass_pr['base']['sha'] == installed172 and pressure_outlet_pass_pr['head']['sha'] == pressure_outlet_pass,
                   'Unexpected #171 release')
-          identity(scope, 174, None, 'jumper-gather-brake-scope', 'dot/conda-jam-')
+          identity(jumper_gather_scope, 174, 6148949930, 'jumper-gather-brake-scope', 'dot/conda-jam-')
+          require(jumper_gather_scope['merged'] and jumper_gather_scope['merge_commit_sha'] == installed174 and
+                  jumper_gather_scope['base']['sha'] == release171 and jumper_gather_scope['head']['sha'] == reviewed174,
+                  'Unexpected #174 installation')
+          identity(jumper_gather_pr, 173, 6148848516, 'jumper-gather-brake', 'dot/conda-jam-')
+          require(jumper_gather_pr['merged'] and jumper_gather_pr['merge_commit_sha'] == release173 and
+                  jumper_gather_pr['base']['sha'] == installed174 and jumper_gather_pr['head']['sha'] == jumper_gather_brake,
+                  'Unexpected #173 release')
+          identity(scope, 176, None, 'defensive-switches-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release171 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #174 merge')
-          identity(current, 173, 6148848516, 'jumper-gather-brake', 'dot/conda-jam-')
+                  scope['base']['sha'] == release173 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #176 merge')
+          identity(current, 175, 6149753075, 'defensive-switches', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #173 base or head')
+                  current['base']['sha'] == main, 'Stale #175 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -583,9 +596,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=81', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/173/head:refs/check/head',
-              'refs/pull/173/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=83', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/175/head:refs/check/head',
+              'refs/pull/175/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -827,10 +840,16 @@ jobs:
           require(parents(release171) == [installed172, pressure_outlet_pass] and parents(pressure_outlet_pass) == [release169] and
                   rev(pressure_outlet_pass+'^{tree}') == '8d27199b5ef165ff457f84a1edf543c99731a07a' and
                   rev(release171+'^{tree}') == '0f7cfd12af88b09e20c34bdae6c2b02f45a61f73', 'Wrong #171 ancestry or tree')
-          require(parents(main) == [release171, reviewed] and parents(reviewed) == [release171] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #174 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release171] and
-                  rev(game+'^{tree}') == 'd27a182fcd4d35f87ca94a9e5defd16d184feb52', 'Wrong #173 ancestry or tree')
+          require(parents(installed174) == [release171, reviewed174] and parents(reviewed174) == [release171] and
+                  rev(installed174+'^{tree}') == rev(reviewed174+'^{tree}') ==
+                  '1d14bad8aaf562fab9bf52b1c9e024c4f5163ab3', 'Wrong #174 ancestry or tree')
+          require(parents(release173) == [installed174, jumper_gather_brake] and parents(jumper_gather_brake) == [release171] and
+                  rev(jumper_gather_brake+'^{tree}') == 'd27a182fcd4d35f87ca94a9e5defd16d184feb52' and
+                  rev(release173+'^{tree}') == '69eed59a48ebc1689cbd6cd27cf88cb54ff2457a', 'Wrong #173 ancestry or tree')
+          require(parents(main) == [release173, reviewed] and parents(reviewed) == [release173] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #176 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release173] and
+                  rev(game+'^{tree}') == 'f83d96cd0e4939f39b98c7991a3a80f812618249', 'Wrong #175 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
@@ -841,7 +860,7 @@ jobs:
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release171, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release173, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
