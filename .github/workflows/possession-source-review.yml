@@ -1,4 +1,4 @@
-name: Verify reviewed clutch-score-selection source
+name: Verify reviewed clutch-contested-gather source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed clutch-score-selection policy commit
+        description: Independently reviewed clutch-contested-gather policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 167
+        description: Current GitHub test merge for PR 169
         required: true
         type: string
       release_tree:
@@ -176,10 +176,14 @@ jobs:
           installed166 = '476c2de2b2aed57b999845204b59e6228ac170f3'
           deep_shot_frame = '0cea30b7d8204e99c03858706c5eadb63d9bd816'
           release165 = 'e02e4c3ec66b39f9107195a0d4df6ce13ca94150'
-          game = 'f4dc224158ca2a0c3f20283b743c209b0f511bf3'
+          reviewed168 = '1fc601280f47c8a3c913b3415da8b30bf1a52843'
+          installed168 = 'edda1c7fd8d086827c4de760cafd007a464241f8'
+          clutch_score_selection = 'f4dc224158ca2a0c3f20283b743c209b0f511bf3'
+          release167 = '81758518d4b56de3e5fcc906bcd8abd8a5c6b0f4'
+          game = '5aa77aa55203e73de50dc0a2b3082d9d1f1fd2b5'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #168 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'c0d2c862f18c4cf60dbb0c47deaf4faff1f7cccb'
+          # The #170 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'de8b87378c5e5afd3443f8af7466d1cce550d375'
 
           def require(ok, message):
               if not ok:
@@ -242,7 +246,8 @@ jobs:
           pass_clock_scope, pass_clock_pr = pull(162), pull(161)
           late_possession_shot_scope, late_possession_shot_pr = pull(164), pull(163)
           deep_shot_frame_scope, deep_shot_frame_pr = pull(166), pull(165)
-          scope, current = pull(168), pull(167)
+          clutch_score_selection_scope, clutch_score_selection_pr = pull(168), pull(167)
+          scope, current = pull(170), pull(169)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -524,13 +529,21 @@ jobs:
           require(deep_shot_frame_pr['merged'] and deep_shot_frame_pr['merge_commit_sha'] == release165 and
                   deep_shot_frame_pr['base']['sha'] == installed166 and deep_shot_frame_pr['head']['sha'] == deep_shot_frame,
                   'Unexpected #165 release')
-          identity(scope, 168, None, 'clutch-score-selection-scope', 'dot/conda-jam-')
+          identity(clutch_score_selection_scope, 168, 6146738957, 'clutch-score-selection-scope', 'dot/conda-jam-')
+          require(clutch_score_selection_scope['merged'] and clutch_score_selection_scope['merge_commit_sha'] == installed168 and
+                  clutch_score_selection_scope['base']['sha'] == release165 and clutch_score_selection_scope['head']['sha'] == reviewed168,
+                  'Unexpected #168 installation')
+          identity(clutch_score_selection_pr, 167, 6146712000, 'clutch-score-selection', 'dot/conda-jam-')
+          require(clutch_score_selection_pr['merged'] and clutch_score_selection_pr['merge_commit_sha'] == release167 and
+                  clutch_score_selection_pr['base']['sha'] == installed168 and clutch_score_selection_pr['head']['sha'] == clutch_score_selection,
+                  'Unexpected #167 release')
+          identity(scope, 170, None, 'clutch-contested-gather-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release165 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #168 merge')
-          identity(current, 167, 6146712000, 'clutch-score-selection', 'dot/conda-jam-')
+                  scope['base']['sha'] == release167 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #170 merge')
+          identity(current, 169, 6147348953, 'clutch-contested-gather', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #167 base or head')
+                  current['base']['sha'] == main, 'Stale #169 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -544,9 +557,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=75', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/167/head:refs/check/head',
-              'refs/pull/167/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=77', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/169/head:refs/check/head',
+              'refs/pull/169/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -770,10 +783,16 @@ jobs:
           require(parents(release165) == [installed166, deep_shot_frame] and parents(deep_shot_frame) == [release163] and
                   rev(deep_shot_frame+'^{tree}') == '5aee34ad926580e26efeb7ba70906d2aa385a74b' and
                   rev(release165+'^{tree}') == '827262fd39e0ec93b99091ac72495a500d990ccf', 'Wrong #165 ancestry or tree')
-          require(parents(main) == [release165, reviewed] and parents(reviewed) == [release165] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #168 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release165] and
-                  rev(game+'^{tree}') == '6b2d6298ba9f510680841fd6fdca7d96a98e8370', 'Wrong #167 ancestry or tree')
+          require(parents(installed168) == [release165, reviewed168] and parents(reviewed168) == [release165] and
+                  rev(installed168+'^{tree}') == rev(reviewed168+'^{tree}') ==
+                  '001a2a456d7b9070c61bbe4c1b25e692ab5201e5', 'Wrong #168 ancestry or tree')
+          require(parents(release167) == [installed168, clutch_score_selection] and parents(clutch_score_selection) == [release165] and
+                  rev(clutch_score_selection+'^{tree}') == '6b2d6298ba9f510680841fd6fdca7d96a98e8370' and
+                  rev(release167+'^{tree}') == '2300d6bf19cda8b49f9f3f50ae80bdc11bc308e4', 'Wrong #167 ancestry or tree')
+          require(parents(main) == [release167, reviewed] and parents(reviewed) == [release167] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #170 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release167] and
+                  rev(game+'^{tree}') == 'ca911b72383250946f7dd9925d8d418f09802a99', 'Wrong #169 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
@@ -784,7 +803,7 @@ jobs:
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release165, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release167, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)

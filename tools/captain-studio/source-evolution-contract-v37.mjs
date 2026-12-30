@@ -910,9 +910,39 @@ function checkClutchScoreSelection(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #170 installs exact clutch-contested-gather scope on shipped clutch score selection.
+const release167='81758518d4b56de3e5fcc906bcd8abd8a5c6b0f4';
+const clutchContestedGatherHead='5aa77aa55203e73de50dc0a2b3082d9d1f1fd2b5';
+const clutchContestedGatherFiles={
+ 'src/core/ai.js':{before:'0bc37e24f42402616448f55db3572e355bacd521',after:'77d3ca63bb2ea9caf1694ea0eb9ed89672ef96f4'}
+};
+function checkClutchContestedGather(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkClutchScoreSelection(repo,'edda1c7fd8d086827c4de760cafd007a464241f8',
+   '1fc601280f47c8a3c913b3415da8b30bf1a52843',release167);
+ fail(repo.tree(release167)==='2300d6bf19cda8b49f9f3f50ae80bdc11bc308e4','wrong #167 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release167,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(clutchContestedGatherHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===clutchContestedGatherHead&&source?.length===1&&source[0]===release167&&
+   repo.tree(clutchContestedGatherHead)==='ca911b72383250946f7dd9925d8d418f09802a99','wrong #169 ancestry or tree');
+ exactChanges(repo.changes(release167,clutchContestedGatherHead),clutchContestedGatherFiles);
+ exactChanges(repo.changes(base,tip),clutchContestedGatherFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release167){
+    fail(String(number)==='170','only clutch-contested-gather policy PR #170 is eligible');
+    checkClutchContestedGather(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:false};
+  }
+  if(head===clutchContestedGatherHead){
+    fail(String(number)==='169','only clutch-contested-gather PR #169 is eligible');
+    checkClutchContestedGather(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true};
+  }
   if(base===release165){
     fail(String(number)==='168','only clutch-score-selection policy PR #168 is eligible');
     checkClutchScoreSelection(repo,'HEAD',head);
@@ -1272,6 +1302,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release167||head===clutchContestedGatherHead){
+    checkClutchContestedGather(repo,base===release167?'HEAD':base);
+    return true;
+  }
   if(base===release165||head===clutchScoreSelectionHead){
     checkClutchScoreSelection(repo,base===release165?'HEAD':base);
     return true;
@@ -1429,7 +1463,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const clutchScoreSelection=head===clutchScoreSelectionHead,deepShotFrame=head===deepShotFrameHead||base===release165||clutchScoreSelection;
+  const clutchContestedGather=head===clutchContestedGatherHead,clutchScoreSelection=head===clutchScoreSelectionHead||base===release167||clutchContestedGather;
+  const deepShotFrame=head===deepShotFrameHead||base===release165||clutchScoreSelection;
   const latePossessionShot=head===latePossessionShotHead||base===release163||deepShotFrame;
   const passClock=head===passClockHead||base===release161||latePossessionShot;
   const deadlineAudio=head===deadlineAudioHead||base===release159||passClock;
@@ -1462,10 +1497,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.clutchContestedGather&&Object.hasOwn(clutchContestedGatherFiles,path)){
+    fail(head===clutchContestedGatherFiles[path].after,'unreviewed clutch contested gather object '+path);
+    head=clutchContestedGatherFiles[path].before;
+  }
   if(era.clutchScoreSelection&&Object.hasOwn(clutchScoreSelectionFiles,path)){
     fail(head===clutchScoreSelectionFiles[path].after,'unreviewed clutch score selection object '+path);
     head=clutchScoreSelectionFiles[path].before;
