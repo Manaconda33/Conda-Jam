@@ -630,7 +630,7 @@ function framePossession(deltaSeconds,ball){
 // with real game ticks. Never alter player motion, ball state or the camera.
 function advanceContactImpact(previousEvent){
   const old=contactImpactMemory.get(match);
-  if(old){old.age++;if(old.age>=20)contactImpactMemory.delete(match);}
+  if(old){old.age++;if(old.age>=(old.kind==='check'?32:20))contactImpactMemory.delete(match);}
   const event=match.events.at(-1);
   if(!event||event===previousEvent)return;
   const knock=event.text.match(/^(.+) knocks (.+) down!$/);
@@ -639,7 +639,7 @@ function advanceContactImpact(previousEvent){
   if(knock||jar){
     const [,actor,name]=knock??jar;
     const hitter=match.players.find(p=>p.name===actor),victim=match.players.find(p=>p.name===name&&p.team!==hitter?.team);
-    if(victim)contactImpactMemory.set(match,{kind:'check',id:victim.id,age:0});
+    if(victim)contactImpactMemory.set(match,{kind:'check',id:victim.id,age:0,jar:Boolean(jar)});
   }else if(block){
     const blocker=match.players.find(p=>p.name===block[1]&&p.id===match.ball.lastTouch);
     if(blocker)contactImpactMemory.set(match,{kind:'block',id:blocker.id,age:0,point:{x:match.ball.x,y:match.ball.y,z:match.ball.z}});
@@ -648,7 +648,7 @@ function advanceContactImpact(previousEvent){
 function paintContactImpact(){
   if(!stagePreview||match.phase!=='playing')return;
   const mark=contactImpactMemory.get(match);
-  if(!mark)return;
+  if(!mark||mark.age>=20)return;
   const athlete=match.players.find(p=>p.id===mark.id);
   if(!athlete)return;
   const [x,y]=project(athlete.x,athlete.y),t=mark.age/20,check=mark.kind==='check';
@@ -683,11 +683,39 @@ function paintContactImpact(){
   }
   ctx.restore();
 }
+// A named recovery tag is separate from the floor-bracket effect. It anchors
+// the confirmed affected athlete in screen space, clear of the P1 badge and
+// always below the ball layer. No flash, shake, motion lock or gameplay state.
+function paintContactRecoveryTag(){
+  const mark=contactImpactMemory.get(match);
+  if(!stagePreview||match.phase!=='playing'||mark?.kind!=='check'||mark.age>=32)return;
+  const athlete=match.players.find(p=>p.id===mark.id);
+  if(!athlete)return;
+  const [x,y]=project(athlete.x,athlete.y),m=ctx.getTransform();
+  const sx=m.a*x+m.c*y+m.e,sy=m.b*x+m.d*y+m.f;
+  if(sx<0||sx>480||sy<56||sy>328)return;
+  const label=(mark.jar?'LOST BALL · ':'DOWN · ')+athlete.name.toUpperCase();
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  ctx.font='bold 13px monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+  const width=Math.min(196,Math.ceil(ctx.measureText(label).width)+14),height=19;
+  const left=Math.round(Math.max(5,Math.min(475-width,sx-width/2)));
+  const below=sy+22<=309,top=Math.round(Math.max(59,Math.min(309,below?sy+22:sy-36)));
+  const edge=below?top:top+height,anchor=below?sy+8:sy-4;
+  ctx.globalAlpha=Math.min(1,(32-mark.age)/6);
+  ctx.lineCap='round';ctx.strokeStyle='#1b1122';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(sx,anchor);ctx.lineTo(Math.max(left+7,Math.min(left+width-7,sx)),edge);ctx.stroke();
+  ctx.strokeStyle=reducedFlash?'#d7af8b':'#ffd7a1';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#201326';ctx.fillRect(left,top,width,height);
+  ctx.strokeStyle=reducedFlash?'#d7af8b':'#ffd7a1';ctx.lineWidth=1.35;ctx.strokeRect(left+.5,top+.5,width-1,height-1);
+  ctx.fillStyle='#fff4dc';ctx.fillText(label,left+width/2,top+height/2,width-10);
+  ctx.restore();
+}
 function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
   paintContactImpact();
   paintControls(ctx,controlMarks);
+  paintContactRecoveryTag();
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
     const rim=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});
