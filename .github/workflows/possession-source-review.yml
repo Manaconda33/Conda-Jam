@@ -1,4 +1,4 @@
-name: Verify reviewed decimal-clock source
+name: Verify reviewed deadline-audio source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed decimal-clock policy commit
+        description: Independently reviewed deadline-audio policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 157
+        description: Current GitHub test merge for PR 159
         required: true
         type: string
       release_tree:
@@ -156,10 +156,14 @@ jobs:
           installed156 = '185b1ec849804d156828b82dc97af5a83c85f496'
           clutch_cpu = '6478f670e6a617cdd5c9ec7b82ae8fe2605b6740'
           release155 = 'bd41c42248d5b4e07685c01fa75ac7574fa77566'
-          game = '86e5d1e6ce8ea5a7df93f7ccba170e03c496445f'
+          reviewed158 = 'a6f62ed503cda3ad3768939d8aa1c950bc7f8bc6'
+          installed158 = '136bcf61ca7dd32e547d5b6186b813de52f14573'
+          decimal_clock = '86e5d1e6ce8ea5a7df93f7ccba170e03c496445f'
+          release157 = '1bd351adb3735052b73318ff706905052c7258d6'
+          game = '4002b24233b63157cc97e00201283ad30a6c0ac2'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #158 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'debdb93cfefe090e0d8c3e7a84abd496104e255f'
+          # The #160 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'd3aecee341a4e13b9f85e32b54cc23ff55e50e67'
 
           def require(ok, message):
               if not ok:
@@ -217,7 +221,8 @@ jobs:
           airborne_loose_floor_scope, airborne_loose_floor_pr = pull(152), pull(151)
           shot_window_audio_scope, shot_window_audio_pr = pull(154), pull(153)
           clutch_cpu_scope, clutch_cpu_pr = pull(156), pull(155)
-          scope, current = pull(158), pull(157)
+          decimal_clock_scope, decimal_clock_pr = pull(158), pull(157)
+          scope, current = pull(160), pull(159)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -459,13 +464,21 @@ jobs:
           require(clutch_cpu_pr['merged'] and clutch_cpu_pr['merge_commit_sha'] == release155 and
                   clutch_cpu_pr['base']['sha'] == installed156 and clutch_cpu_pr['head']['sha'] == clutch_cpu,
                   'Unexpected #155 release')
-          identity(scope, 158, None, 'decimal-clock-scope', 'dot/conda-jam-')
+          identity(decimal_clock_scope, 158, 6143093060, 'decimal-clock-scope', 'dot/conda-jam-')
+          require(decimal_clock_scope['merged'] and decimal_clock_scope['merge_commit_sha'] == installed158 and
+                  decimal_clock_scope['base']['sha'] == release155 and decimal_clock_scope['head']['sha'] == reviewed158,
+                  'Unexpected #158 installation')
+          identity(decimal_clock_pr, 157, 6143075432, 'decimal-clock', 'dot/conda-jam-')
+          require(decimal_clock_pr['merged'] and decimal_clock_pr['merge_commit_sha'] == release157 and
+                  decimal_clock_pr['base']['sha'] == installed158 and decimal_clock_pr['head']['sha'] == decimal_clock,
+                  'Unexpected #157 release')
+          identity(scope, 160, None, 'deadline-audio-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release155 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #158 merge')
-          identity(current, 157, 6143075432, 'decimal-clock', 'dot/conda-jam-')
+                  scope['base']['sha'] == release157 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #160 merge')
+          identity(current, 159, 6143572774, 'deadline-audio', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #157 base or head')
+                  current['base']['sha'] == main, 'Stale #159 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -479,9 +492,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=65', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/157/head:refs/check/head',
-              'refs/pull/157/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=67', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/159/head:refs/check/head',
+              'refs/pull/159/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -675,21 +688,27 @@ jobs:
           require(parents(release155) == [installed156, clutch_cpu] and parents(clutch_cpu) == [release153] and
                   rev(clutch_cpu+'^{tree}') == '2de5d92c6b6c936e59da6a1aeb7fd9b3d4b2fc48' and
                   rev(release155+'^{tree}') == 'd1b193f9604b79fd9334f8f4c3bf770d78417dbc', 'Wrong #155 ancestry or tree')
-          require(parents(main) == [release155, reviewed] and parents(reviewed) == [release155] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #158 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release155] and
-                  rev(game+'^{tree}') == 'c6a4ac617aec3fcbb8ea14edfde9e9546723b328', 'Wrong #157 ancestry or tree')
+          require(parents(installed158) == [release155, reviewed158] and parents(reviewed158) == [release155] and
+                  rev(installed158+'^{tree}') == rev(reviewed158+'^{tree}') ==
+                  'f13005157c564c1ce208a006f8620fd0272aa5f6', 'Wrong #158 ancestry or tree')
+          require(parents(release157) == [installed158, decimal_clock] and parents(decimal_clock) == [release155] and
+                  rev(decimal_clock+'^{tree}') == 'c6a4ac617aec3fcbb8ea14edfde9e9546723b328' and
+                  rev(release157+'^{tree}') == 'e8bc4528f6abebcddcd112d60c30de234be6a9fe', 'Wrong #157 ancestry or tree')
+          require(parents(main) == [release157, reviewed] and parents(reviewed) == [release157] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #160 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release157] and
+                  rev(game+'^{tree}') == '51a08191d59899a83cc6dab07d69d788f566d686', 'Wrong #159 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/main.js', 'src/render/possession.js']
+          paths = ['src/main.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release155, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release157, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
