@@ -768,9 +768,39 @@ function checkShotWindowAudio(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #156 installs exact clutch-cpu scope on shipped shot-window audio.
+const release153='a61c88dd1beac383b0ddabaa5e65ea81dd57c793';
+const clutchCpuHead='6478f670e6a617cdd5c9ec7b82ae8fe2605b6740';
+const clutchCpuFiles={
+ 'src/core/ai.js':{before:'ddd5be340b42baf1339e30bb1d9af51ec6e68ecd',after:'382adb4f62e237ad12a28d366282abc0f29624ca'}
+};
+function checkClutchCpu(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkShotWindowAudio(repo,'8e2c97f19320b757e4109a85b017f26f85cda487',
+   'c4994b386a8faa0db5b2d9a55ef2c17546b26ac4',release153);
+ fail(repo.tree(release153)==='9f2c4527f9d8e34f5882c02db8c40197f5258b3f','wrong #153 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release153,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(clutchCpuHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===clutchCpuHead&&source?.length===1&&source[0]===release153&&
+   repo.tree(clutchCpuHead)==='2de5d92c6b6c936e59da6a1aeb7fd9b3d4b2fc48','wrong #155 ancestry or tree');
+ exactChanges(repo.changes(release153,clutchCpuHead),clutchCpuFiles);
+ exactChanges(repo.changes(base,tip),clutchCpuFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release153){
+    fail(String(number)==='156','only clutch-cpu policy PR #156 is eligible');
+    checkClutchCpu(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:false};
+  }
+  if(head===clutchCpuHead){
+    fail(String(number)==='155','only clutch-cpu PR #155 is eligible');
+    checkClutchCpu(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true};
+  }
   if(base===release151){
     fail(String(number)==='154','only shot-window-audio policy PR #154 is eligible');
     checkShotWindowAudio(repo,'HEAD',head);
@@ -1060,6 +1090,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release153||head===clutchCpuHead){
+    checkClutchCpu(repo,base===release153?'HEAD':base);
+    return true;
+  }
   if(base===release151||head===shotWindowAudioHead){
     checkShotWindowAudio(repo,base===release151?'HEAD':base);
     return true;
@@ -1189,7 +1223,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const shotWindowAudio=head===shotWindowAudioHead,airborneLooseFloor=head===airborneLooseFloorHead||base===release151||shotWindowAudio;
+  const clutchCpu=head===clutchCpuHead,shotWindowAudio=head===shotWindowAudioHead||base===release153||clutchCpu;
+  const airborneLooseFloor=head===airborneLooseFloorHead||base===release151||shotWindowAudio;
   const possessionRegain=head===possessionRegainHead||base===release149||airborneLooseFloor;
   const offscreenTeammate=head===offscreenTeammateHead||base===release147||possessionRegain;
   const teammateSpacing=head===teammateSpacingHead||base===release145||offscreenTeammate;
@@ -1215,10 +1250,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.clutchCpu&&Object.hasOwn(clutchCpuFiles,path)){
+    fail(head===clutchCpuFiles[path].after,'unreviewed clutch cpu object '+path);
+    head=clutchCpuFiles[path].before;
+  }
   if(era.shotWindowAudio&&Object.hasOwn(shotWindowAudioFiles,path)){
     fail(head===shotWindowAudioFiles[path].after,'unreviewed shot window audio object '+path);
     head=shotWindowAudioFiles[path].before;
