@@ -668,9 +668,39 @@ function checkShotTiming(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #146 installs exact teammate-spacing scope on shipped shot timing.
+const release143='becd690530b23a93336176d3f110135b24db461b';
+const teammateSpacingHead='1f974ad6913df0764e0f4a827b73a0c2dd242178';
+const teammateSpacingFiles={
+ 'src/core/ai.js':{before:'9746bb4e93d47c501b8627ff809be2e048f2a8c0',after:'ddd5be340b42baf1339e30bb1d9af51ec6e68ecd'}
+};
+function checkTeammateSpacing(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkShotTiming(repo,'38fbf61edd2995753b344fb3ac5f14e46f882cbd',
+   '431330389c9e40b62a66b7949b5fe7c1ccd7c403',release143);
+ fail(repo.tree(release143)==='e7dc6c7471649abb05ae34621040e153fa073a15','wrong #143 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release143,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(teammateSpacingHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===teammateSpacingHead&&source?.length===1&&source[0]===release143&&
+   repo.tree(teammateSpacingHead)==='1de9e1f7130734dffd7314722017d20eecce0c39','wrong #145 ancestry or tree');
+ exactChanges(repo.changes(release143,teammateSpacingHead),teammateSpacingFiles);
+ exactChanges(repo.changes(base,tip),teammateSpacingFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release143){
+    fail(String(number)==='146','only teammate-spacing policy PR #146 is eligible');
+    checkTeammateSpacing(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:false};
+  }
+  if(head===teammateSpacingHead){
+    fail(String(number)==='145','only teammate-spacing PR #145 is eligible');
+    checkTeammateSpacing(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true};
+  }
   if(base===release141){
     fail(String(number)==='144','only shot-timing policy PR #144 is eligible');
     checkShotTiming(repo,'HEAD',head);
@@ -910,6 +940,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release143||head===teammateSpacingHead){
+    checkTeammateSpacing(repo,base===release143?'HEAD':base);
+    return true;
+  }
   if(base===release141||head===shotTimingHead){
     checkShotTiming(repo,base===release141?'HEAD':base);
     return true;
@@ -1019,7 +1053,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const shotTiming=head===shotTimingHead,championship=head===championshipHead||base===release141||shotTiming;
+  const teammateSpacing=head===teammateSpacingHead,shotTiming=head===shotTimingHead||base===release143||teammateSpacing;
+  const championship=head===championshipHead||base===release141||shotTiming;
   const looseContrast=head===looseContrastHead||base===release139||championship;
   const series=head===seriesHead||base===release137||looseContrast;
   const contactIdentity=head===contactIdentityHead||base===release135||series;
@@ -1040,10 +1075,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.teammateSpacing&&Object.hasOwn(teammateSpacingFiles,path)){
+    fail(head===teammateSpacingFiles[path].after,'unreviewed teammate spacing object '+path);
+    head=teammateSpacingFiles[path].before;
+  }
   if(era.shotTiming&&Object.hasOwn(shotTimingFiles,path)){
     fail(head===shotTimingFiles[path].after,'unreviewed shot timing object '+path);
     head=shotTimingFiles[path].before;
