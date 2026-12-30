@@ -109,7 +109,10 @@ function giveBall(match, player, announce = '', preserveAssist = false) {
   if(catchAnim){startAnimation(player,catchAnim);}
   Object.assign(match.ball,heldBallPoint(player));
   if(!preserveAssist)match.assistCandidateId=null;
-  match.ball.lastTouch = player.id; match.possession = player.team; match.shotClock = 24; match.possessionAge = 0;
+  match.ball.lastTouch = player.id; match.possession = player.team;
+  // A completed teammate pass is still the same offensive possession.
+  if (!passer || passer.team !== player.team) match.shotClock = 24;
+  match.possessionAge = 0;
   if (announce) event(match, announce);
 }
 function event(match, text) { match.lastEvent = text; match.events.push({ tick: Math.round((match.quarterSeconds - match.clock) * 60), text }); if (match.events.length > 60) match.events.shift(); }
