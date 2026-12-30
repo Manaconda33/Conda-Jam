@@ -214,6 +214,15 @@ function handlerInput(ctx, match, state, p, tuning) {
   if (p.dunk > 70 && toHoop < 18 && towardRim) return { ...move(p, hoop, true), shootPressed: true };
   if (toHoop < 11 && settled) return { ...out, shootPressed: true };
 
+  // A possession deadline is different from a period buzzer. When the shot
+  // clock binds first, an idle CPU ballhandler must take a real attempt before
+  // the final release window closes rather than probe or pass into expiry.
+  // The human's input, already-started actions and period-end logic stay intact.
+  if (!p.animation?.action && !match.practice && match.shotClock < match.clock &&
+      match.shotClock <= 1.1 && match.shotClock >= (anchorTick('shoot', 'release') + 1) / 60) {
+    return { ...out, shootPressed: true };
+  }
+
   const myValue = expectedShotValue(ctx, match, p);
   let alternative = laneClear && toHoop < tuning.driveDistance ? 1.6 : 0;
   if (settled && mate && mate.stun === 0) {
