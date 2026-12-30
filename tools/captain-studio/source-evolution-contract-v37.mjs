@@ -568,9 +568,39 @@ function checkContactVisual(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #136 installs the exact named contact verifier on the shipped contact visual release.
+const release133='21a8c702b2f674c6648d5f0727414894b616d8df';
+const contactIdentityHead='a5a5201246b1fb271120153c6355223c62b9bee9';
+const contactIdentityFiles={
+ 'src/main.js':{before:'1fea549e84e61e27b2ff181eea710c9139a8c65f',after:'e2821390bcaa0c546747c49adb9246faf46f35d2'}
+};
+function checkContactIdentity(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkContactVisual(repo,'ea2b8ebd12ca0557deb6f32f7bb2a372de4a23b8',
+   '8d17512e1e6e051204a99aaaa99775ca6ec50a97',release133);
+ fail(repo.tree(release133)==='63beafb4dbd7d19953995ca3a764583f6836535c','wrong #133 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release133,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(contactIdentityHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===contactIdentityHead&&source?.length===1&&source[0]===release133&&
+   repo.tree(contactIdentityHead)==='1a6549a042856eee93620007415cb295ade99768','wrong #135 ancestry or tree');
+ exactChanges(repo.changes(release133,contactIdentityHead),contactIdentityFiles);
+ exactChanges(repo.changes(base,tip),contactIdentityFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release133){
+    fail(String(number)==='136','only contact-identity policy PR #136 is eligible');
+    checkContactIdentity(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:false};
+  }
+  if(head===contactIdentityHead){
+    fail(String(number)==='135','only contact-identity PR #135 is eligible');
+    checkContactIdentity(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true};
+  }
   if(base===release131){
     fail(String(number)==='134','only contact-visual policy PR #134 is eligible');
     checkContactVisual(repo,'HEAD',head);
@@ -760,6 +790,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release133||head===contactIdentityHead){
+    checkContactIdentity(repo,base===release133?'HEAD':base);
+    return true;
+  }
   if(base===release131||head===contactVisualHead){
     checkContactVisual(repo,base===release131?'HEAD':base);
     return true;
@@ -849,7 +883,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const contactVisual=head===contactVisualHead,runback=head===runbackHead||base===release131||contactVisual;
+  const contactIdentity=head===contactIdentityHead,contactVisual=head===contactVisualHead||base===release133||contactIdentity;
+  const runback=head===runbackHead||base===release131||contactVisual;
   const landscape=head===landscapeHead||base===release128||runback;
   const contactAudio=head===contactAudioHead||base===release126||base===installed129||landscape;
   const final=head===finalHead||base===release124||contactAudio;
@@ -865,10 +900,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.contactIdentity&&Object.hasOwn(contactIdentityFiles,path)){
+    fail(head===contactIdentityFiles[path].after,'unreviewed contact identity object '+path);
+    head=contactIdentityFiles[path].before;
+  }
   if(era.contactVisual&&Object.hasOwn(contactVisualFiles,path)){
     fail(head===contactVisualFiles[path].after,'unreviewed visual-contact object '+path);
     head=contactVisualFiles[path].before;
