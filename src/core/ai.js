@@ -260,7 +260,11 @@ function handlerInput(ctx, match, state, p, tuning) {
     if (lane && (mateValue > myValue + tuning.passMargin || pressured) && rand() < profile.passChance) {
       const mateToHoop = dist(mate, hoop);
       const lob = mate.dunk > 70 && mateToHoop < 20 && nearestDistance(mate, defenders) > 6;
-      return { ...out, passPressed: true, turbo: dist(p, mate) > 30, alleyOop: lob };
+      // Use the existing laser pass for a mid-range outlet through an
+      // otherwise clear lane before the nearby defender can recover.
+      const outlet = match.clock > 5 && match.shotClock > 5 && !match.practice &&
+        dist(p, mate) > 18 && (open < 10 || nearestDistance(mate, defenders) < 12);
+      return { ...out, passPressed: true, turbo: dist(p, mate) > 30 || outlet, alleyOop: lob };
     }
   }
 
