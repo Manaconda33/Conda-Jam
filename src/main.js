@@ -107,6 +107,7 @@ const annaPickupMemory=new WeakMap();
 import {scopedDunkScene, mythHeldBallPresentation, mythContactNudge, settleMythLooseBall} from './render/myth-dunk-scene.mjs';
 const dunkSceneMemory=new WeakMap();
 const contactImpactMemory=new WeakMap();
+const possessionRegainMemory=new WeakMap();
 let dunkScene=null;
 import { teams, validateLeague } from './content/teams.js';
 import { createMatch, createInput, stepMatch, substitutePlayer, resetPracticeBall, court } from './core/simulation.js';
@@ -385,6 +386,12 @@ function playHoopSound(kind){
         resonant('sine',190,90,0,.08,.21);
         texture(3400,1450,0,.065,.38);
         break;
+      case 'recover':
+        // A short original palm-and-leather pickup snap; lighter than a
+        // check or block, and only after possession actually changes.
+        resonant('triangle',330,162,0,.075,.18);
+        texture(1860,610,.006,.058,.18);
+        break;
     }
   }catch{}
 }
@@ -574,12 +581,13 @@ function frame(now){
     accumulator+=dt;const tick=1/60;const frames=inputs(),heldFrames=frames.map(input=>({...input,shootPressed:false,passPressed:false,stealPressed:false,shovePressed:false,blockPressed:false,pausePressed:false}));let firstTick=true;
     if(match.phase==='break'){const substituted=new Set();for(const input of frames){if(!input.passPressed)continue;const athlete=match.players.find(p=>p.id===input.playerId);if(athlete&&!substituted.has(athlete.team)){substitutePlayer(match,athlete.team);substituted.add(athlete.team);}}}
     while(accumulator>=tick&&!match.pause){
-      const previousMode=match.ball.mode,previousEvent=match.events.at(-1);
+      const previousMode=match.ball.mode,previousEvent=match.events.at(-1),previousTouch=match.ball.lastTouch;
       const tickStart=diagnostics.enabled?performance.now():0;
       stepMatch(match,firstTick?frames:heldFrames);
       if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);
       playHoopContact(previousMode,previousEvent);
       advanceContactImpact(previousEvent);
+      advancePossessionRegain(previousMode,previousEvent,previousTouch);
       if(firstTick)consumeInputEdges(frames);
       firstTick=false;accumulator-=tick;
       if(match.phase==='final')break;
@@ -756,12 +764,61 @@ function paintOffscreenTeammate(){
   ctx.restore();
 }
 
+// Possession confirmation follows the actual simulation grab/catch event.
+function advancePossessionRegain(previousMode,previousEvent,previousTouch){
+  const b=match.ball,old=possessionRegainMemory.get(match);
+  if(old){old.age++;if(old.age>=26||b.mode!=='carried'||b.ownerId!==old.id)possessionRegainMemory.delete(match);}
+  const latest=match.events.at(-1);
+  if(!latest||latest===previousEvent||b.mode!=='carried')return;
+  const owner=match.players.find(p=>p.id===b.ownerId&&p.hasBall);
+  if(!owner)return;
+  const last=match.players.find(p=>p.id===previousTouch);
+  const secured=previousMode==='loose'&&latest.text===owner.name+' grabs the ball';
+  const intercepted=previousMode==='pass'&&last&&last.team!==owner.team&&latest.text===owner.name+' catches it';
+  if(!secured&&!intercepted)return;
+  possessionRegainMemory.set(match,{id:owner.id,age:0,label:secured?'SECURED':'INTERCEPT'});
+  if(secured)playHoopSound('recover');
+}
+function paintPossessionRegain(){
+  const mark=possessionRegainMemory.get(match),b=match.ball;
+  if(!stagePreview||match.phase!=='playing'||match.pause||!mark||mark.age>=26||
+    b.mode!=='carried'||b.ownerId!==mark.id||match.scorePause>0)return;
+  const owner=match.players.find(p=>p.id===mark.id&&p.hasBall);
+  if(!owner||owner.charge>0||owner.animation?.action||owner.stun>0)return;
+  const [x,y]=project(owner.x,owner.y),m=ctx.getTransform();
+  const sx=m.a*x+m.c*y+m.e,sy=m.b*x+m.d*y+m.f;
+  if(sx<20||sx>460||sy<62||sy>337)return;
+  const color=owner.team===0?'#9bf8d4':'#ffe09f';
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  // Pair of quiet brackets stays anchored at the actual owner's feet.
+  ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle='#211426';
+  ctx.beginPath();ctx.moveTo(sx-27,sy-3);ctx.lineTo(sx-32,sy+2);ctx.lineTo(sx-27,sy+8);
+  ctx.moveTo(sx+27,sy-3);ctx.lineTo(sx+32,sy+2);ctx.lineTo(sx+27,sy+8);ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke();
+  ctx.font='900 13px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  const width=Math.ceil(ctx.measureText(mark.label).width)+16,height=19;
+  const offset=controlled.includes(owner.id)?40:24;
+  let cx=Math.round(Math.max(width/2+5,Math.min(475-width/2,sx))),cy=Math.round(Math.max(64,Math.min(321,sy+offset)));
+  // Existing downed-player captions have precedence. Put the confirmation
+  // to the other side if the recovery happens in the same contact pile.
+  const contact=contactImpactMemory.get(match),affected=match.players.find(p=>p.id===contact?.id);
+  if(contact?.kind==='check'&&affected&&affected.id!==owner.id&&contact.age<32){
+    const [ax,ay]=project(affected.x,affected.y),px=m.a*ax+m.c*ay+m.e,py=m.b*ax+m.d*ay+m.f;
+    if(Math.abs(px-sx)<96&&Math.abs(py-sy)<52){const dir=px>=sx?-1:1;cx=Math.round(Math.max(width/2+5,Math.min(475-width/2,sx+dir*82)));}
+  }
+  const left=cx-width/2,top=cy-height/2;
+  ctx.fillStyle='#201426';ctx.fillRect(left,top,width,height);
+  ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.strokeRect(left+.5,top+.5,width-1,height-1);
+  ctx.fillStyle=color;ctx.fillText(mark.label,cx,cy,width-8);
+  ctx.restore();
+}
 function finishPossession(ball){
   if(!stagePreview)return;
   const beat=scoreBeat(match);
   paintContactImpact();
   paintControls(ctx,controlMarks);
   paintOffscreenTeammate();
+  paintPossessionRegain();
   paintContactRecoveryTag();
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
