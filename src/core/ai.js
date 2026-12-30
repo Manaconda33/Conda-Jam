@@ -96,7 +96,7 @@ function perceived(state, player, lag) {
 
 // Pair each defender with one attacker, keeping the previous pairing unless a
 // switch saves a clear amount of total distance (prevents jittery swaps).
-function assignMarks(match, state) {
+function assignMarks(match, state, court) {
   for (const defendingTeam of [0, 1]) {
     const defenders = match.players.filter(p => p.team === defendingTeam);
     const attackers = match.players.filter(p => p.team !== defendingTeam);
@@ -109,7 +109,26 @@ function assignMarks(match, state) {
     const current = state.marks[d0.id];
     const valid = (current === a0.id || current === a1.id) && state.marks[d1.id] !== current;
     const keepStraight = valid ? current === a0.id : straight <= swapped;
-    const useStraight = keepStraight ? straight <= swapped + 12 : straight + 12 < swapped;
+    let useStraight = keepStraight ? straight <= swapped + 12 : straight + 12 < swapped;
+    // On a real downhill drive, exchange responsibility instead of asking
+    // the beaten guard and the help defender to chase the same handler.
+    // The AI cannot tell a human teammate to switch, so this only applies
+    // when both defending athletes are CPU-controlled.
+    const handler = attackers.find(a => a.hasBall);
+    if (!match.practice && match.difficulty !== 'Rookie' && match.ball.mode === 'carried' && handler && valid &&
+        !defenders.some(d => match.humanPlayerIds?.includes(d.id) || d.stun > 0)) {
+      const hoop = attackHoop(court, handler.team), distance = dist(handler, hoop);
+      const marked = state.marks[d0.id] === handler.id ? d0 : d1;
+      const helper = marked === d0 ? d1 : d0;
+      const target = handler === a0 ? a1 : a0;
+      const forward = (hoop.x - handler.x) * handler.vx + (hoop.y - handler.y) * handler.vy > .1;
+      const canStop = d => dist(d, hoop) < distance - 1.5 && dist(d, handler) < 15;
+      if (distance < 34 && forward && dist(marked, hoop) > distance + 2 &&
+          canStop(helper) && dist(marked, target) < 38 &&
+          dist(marked, target) <= dist(helper, target) + 12) useStraight = helper === d0 ? handler === a0 : handler === a1;
+      // Preserve a useful switch until the drive no longer threatens the rim.
+      else if (distance < 34 && forward && canStop(marked)) useStraight = keepStraight;
+    }
     state.marks[d0.id] = useStraight ? a0.id : a1.id;
     state.marks[d1.id] = useStraight ? a1.id : a0.id;
   }
@@ -370,7 +389,7 @@ export function teamAiInputs(match, controlled, ctx) {
   const state = aiState(match);
   state.tick++;
   recordTrail(match, state);
-  assignMarks(match, state);
+  assignMarks(match, state, ctx.court);
   // Difficulty describes the opponent: a CPU partner of a human plays at Pro.
   const humanTeams = new Set(match.players.filter(p => controlled.has(p.id)).map(p => p.team));
   const opponentTuning = { ...aiTuningFor(match.difficulty), ...(match.aiTuning ?? {}) };
