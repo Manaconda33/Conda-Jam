@@ -608,9 +608,39 @@ function checkSeries(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #140 installs exact loose-ball contrast scope on shipped series release.
+const release137='43fbdc95a8fd3bcc466145348b41a51f8fa6c73e';
+const looseContrastHead='2dc2e5c2279e9509ed7bb0b71f0fec7c8bc8e534';
+const looseContrastFiles={
+ 'src/main.js':{before:'59f120abc74ee6edc2f7dbbd6e96ca3aa4e97de6',after:'7a381f99d9837887d0bcca20842a6ff9cca9df75'}
+};
+function checkLooseContrast(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkSeries(repo,'5b36e10b497e9f3c7e25a6680ee3929bf25bcb89',
+   'bdefecc9ba1db40e524ea5a663eabd8455fcb483',release137);
+ fail(repo.tree(release137)==='35b19e17978b4aea856b17f54d48aef3d973ee7c','wrong #137 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release137,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(looseContrastHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===looseContrastHead&&source?.length===1&&source[0]===release137&&
+   repo.tree(looseContrastHead)==='7348fec19f3e5bcdc4cb0557fd3455e88c1c7e65','wrong #139 ancestry or tree');
+ exactChanges(repo.changes(release137,looseContrastHead),looseContrastFiles);
+ exactChanges(repo.changes(base,tip),looseContrastFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release137){
+    fail(String(number)==='140','only loose-contrast policy PR #140 is eligible');
+    checkLooseContrast(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:false};
+  }
+  if(head===looseContrastHead){
+    fail(String(number)==='139','only loose-contrast PR #139 is eligible');
+    checkLooseContrast(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true};
+  }
   if(base===release135){
     fail(String(number)==='138','only runback-series policy PR #138 is eligible');
     checkSeries(repo,'HEAD',head);
@@ -820,6 +850,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release137||head===looseContrastHead){
+    checkLooseContrast(repo,base===release137?'HEAD':base);
+    return true;
+  }
   if(base===release135||head===seriesHead){
     checkSeries(repo,base===release135?'HEAD':base);
     return true;
@@ -917,7 +951,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const series=head===seriesHead,contactIdentity=head===contactIdentityHead||base===release135||series;
+  const looseContrast=head===looseContrastHead,series=head===seriesHead||base===release137||looseContrast;
+  const contactIdentity=head===contactIdentityHead||base===release135||series;
   const contactVisual=head===contactVisualHead||base===release133||contactIdentity;
   const runback=head===runbackHead||base===release131||contactVisual;
   const landscape=head===landscapeHead||base===release128||runback;
@@ -935,10 +970,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.looseContrast&&Object.hasOwn(looseContrastFiles,path)){
+    fail(head===looseContrastFiles[path].after,'unreviewed loose contrast object '+path);
+    head=looseContrastFiles[path].before;
+  }
   if(era.series&&Object.hasOwn(seriesFiles,path)){
     fail(head===seriesFiles[path].after,'unreviewed runback series object '+path);
     head=seriesFiles[path].before;
