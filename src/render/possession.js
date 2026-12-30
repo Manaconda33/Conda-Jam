@@ -134,16 +134,29 @@ export function paintBall(ctx,x,y,r,spin){
   ctx.stroke();ctx.restore();
 }
 
+// Simulation's existing charge-quality curve peaks at frame 15; 12–18
+// preserves at least 80% of that bonus. Timing feedback is not a make promise.
+function shotTiming(p){
+  if(p.hasBall===false)return null;
+  const holding=p.charge>0,action=p.animation?.action;
+  const charge=holding?p.charge:action?.kind==='shot'?action.charge:0;
+  if(!(charge>0))return null;
+  const label=charge<12?(holding?'HOLD':'EARLY'):charge>18?'LATE':holding?'RELEASE':'TIMED';
+  return {charge,label,inZone:charge>=12&&charge<=18};
+}
+
 function controlAnchor(view,p,x,y){
-  const pad=p.charge?29:18;
+  const timing=shotTiming(p),pad=timing?38:18;
   const left=(pad-view.e)/view.a,right=(480-pad-view.e)/view.a;
-  const top=(hudHeight+3-view.f)/view.d,bottom=(358-view.f)/view.d-pad;
+  const ringPad=p.charge?29:18;
+  const ringLeft=(ringPad-view.e)/view.a,ringRight=(480-ringPad-view.e)/view.a;
+  const top=(hudHeight+3-view.f)/view.d,bottom=(358-view.f)/view.d-(timing?41:18);
   return {
-    left,right,top,bottom,
+    left,right,top,bottom,ringLeft,ringRight,
     cx:Math.round(clamp(x,left,right)),
     cy:Math.round(clamp(y+6,top,bottom)),
-    halfWidth:p.charge?28:17,
-    height:p.charge?28:20
+    halfWidth:timing?36:17,
+    height:timing?40:20
   };
 }
 
@@ -174,9 +187,9 @@ export function paintControls(ctx,marks){
 
 export function paintControl(ctx,p,number,x,y,anchor=controlAnchor(ctx.getTransform(),p,x,y)){
   const color=[aqua,'#ff8b92',gold,'#c99aff'][number-1]??cream;
-  const {left,right,cx,cy,offsetY=0}=anchor;
+  const {left,right,ringLeft=left,ringRight=right,cx,cy,offsetY=0}=anchor;
   ctx.save();
-  if(x>=left&&x<=right){
+  if(x>=ringLeft&&x<=ringRight){
     ctx.beginPath();ctx.ellipse(x,y+4,23,6,0,0,Math.PI*2);
     ctx.lineWidth=5;ctx.strokeStyle=ink;ctx.stroke();
     ctx.lineWidth=2.5;ctx.strokeStyle=color;ctx.stroke();
@@ -190,12 +203,19 @@ export function paintControl(ctx,p,number,x,y,anchor=controlAnchor(ctx.getTransf
   polygon(ctx,ink,[[-17,3],[-5,3],[0,-1],[5,3],[17,3],[14,19],[-14,19]]);
   polygon(ctx,color,[[-15,5],[-5,5],[0,1],[5,5],[15,5],[12,17],[-12,17]]);
   ctx.font='900 11px sans-serif';ctx.textAlign='center';ctx.fillStyle=ink;
-  ctx.fillText(x<left?'◀'+number:x>right?number+'▶':'P'+number,0,15);
-  if(p.charge){
-    ctx.fillStyle=ink;ctx.fillRect(-28,19,56,8);
-    ctx.fillStyle='#776884';ctx.fillRect(-26,21,52,4);
-    ctx.fillStyle=gold;ctx.fillRect(-26,21,Math.round(52*p.charge/30),4);
-    ctx.fillStyle=cream;ctx.fillRect(-1,19,2,8);
+  ctx.fillText(x<ringLeft?'◀'+number:x>ringRight?number+'▶':'P'+number,0,15);
+  const timing=shotTiming(p);
+  if(timing){
+    ctx.fillStyle=ink;ctx.fillRect(-36,19,72,21);
+    ctx.fillStyle='#776884';ctx.fillRect(-32,21,64,6);
+    ctx.fillStyle='#286351';ctx.fillRect(-6.4,21,12.8,6);
+    const cursor=-32+64*clamp(timing.charge/30,0,1);
+    ctx.fillStyle=gold;ctx.fillRect(-32,21,cursor+32,6);
+    ctx.strokeStyle='#9bf8d4';ctx.lineWidth=1.5;ctx.strokeRect(-6.4,20.5,12.8,7);
+    ctx.fillStyle=cream;ctx.fillRect(cursor-1,19,2,10);
+    ctx.font='900 11px sans-serif';
+    ctx.fillStyle=timing.inZone?'#9bf8d4':cream;
+    ctx.fillText(timing.label,0,38,68);
   }
   ctx.restore();
 }
