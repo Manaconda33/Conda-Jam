@@ -1050,9 +1050,39 @@ function checkDeflectionTrail(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #184 installs exact eligible set pull-up decision scope.
+const release181='d9e1b33270da7f5e0d2504e55a0d37a1859fa052';
+const setPullupHead='6be0f90ed791095f4ecf59ac232089171dc46529';
+const setPullupFiles={
+ 'src/core/ai.js':{before:'0927a26afff649058b8aa7a986789c50f2ee38a7',after:'577074d116e00ba04f33f35747d96e2b06fdef7c'}
+};
+function checkSetPullup(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkDeflectionTrail(repo,'0088b39ad2004d6f4c42d71715a9607ac7138f03',
+   'd800e4f6810e609713a99abb0a1d4f5cd0323cbc',release181);
+ fail(repo.tree(release181)==='f0feef8cd788011270e9b3bc90486c878be7f558','wrong #181 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release181,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(setPullupHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===setPullupHead&&source?.length===1&&source[0]===release181&&
+   repo.tree(setPullupHead)==='b743299b0a215cf353cf6afb93731df3f8160c44','wrong #183 ancestry or tree');
+ exactChanges(repo.changes(release181,setPullupHead),setPullupFiles);
+ exactChanges(repo.changes(base,tip),setPullupFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release181){
+    fail(String(number)==='184','only set-pullup policy PR #184 is eligible');
+    checkSetPullup(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:false};
+  }
+  if(head===setPullupHead){
+    fail(String(number)==='183','only set-pullup PR #183 is eligible');
+    checkSetPullup(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true};
+  }
   if(base===release179){
     fail(String(number)==='182','only deflection-trail policy PR #182 is eligible');
     checkDeflectionTrail(repo,'HEAD',head);
@@ -1482,6 +1512,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release181||head===setPullupHead){
+    checkSetPullup(repo,base===release181?'HEAD':base);
+    return true;
+  }
   if(base===release179||head===deflectionTrailHead){
     checkDeflectionTrail(repo,base===release179?'HEAD':base);
     return true;
@@ -1667,7 +1701,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const deflectionTrail=head===deflectionTrailHead,carrierTurn=head===carrierTurnHead||base===release179||deflectionTrail;
+  const setPullup=head===setPullupHead,deflectionTrail=head===deflectionTrailHead||base===release181||setPullup;
+  const carrierTurn=head===carrierTurnHead||base===release179||deflectionTrail;
   const rimCloseout=head===rimCloseoutHead||base===release177||carrierTurn;
   const defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
   const jumperGatherBrake=head===jumperGatherBrakeHead||base===release173||defensiveSwitches;
@@ -1707,10 +1742,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.setPullup&&Object.hasOwn(setPullupFiles,path)){
+    fail(head===setPullupFiles[path].after,'unreviewed set pullup object '+path);
+    head=setPullupFiles[path].before;
+  }
   if(era.deflectionTrail&&Object.hasOwn(deflectionTrailFiles,path)){
     fail(head===deflectionTrailFiles[path].after,'unreviewed deflection trail object '+path);
     head=deflectionTrailFiles[path].before;
