@@ -869,9 +869,40 @@ function checkLatePossessionShot(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #166 installs exact deep-shot framing scope on shipped late possession shot.
+const release163='8fc402daa190f514943a7ca92a83fdc19a336f05';
+const deepShotFrameHead='0cea30b7d8204e99c03858706c5eadb63d9bd816';
+const deepShotFrameFiles={
+ 'src/main.js':{before:'3fd1bf33a05eace577796b2f866995da29e1ea90',after:'a722b0cda59108c8e2290c1194aaba884a904aeb'},
+ 'src/render/jam-stage.js':{before:'1bf7527996d433db7d8807718904301270ad7627',after:'6d24d328097470485d5ee9e7a34671f1a887506a'}
+};
+function checkDeepShotFrame(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkLatePossessionShot(repo,'24fe19892e78ddc49adb356196833d78f554c8e0',
+   'e007bbf501af7c206a87fc30fb69bae8a16cc9ab',release163);
+ fail(repo.tree(release163)==='32155892c2b90a5d1fc86cebe21cde7a26d9d266','wrong #163 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release163,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(deepShotFrameHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===deepShotFrameHead&&source?.length===1&&source[0]===release163&&
+   repo.tree(deepShotFrameHead)==='5aee34ad926580e26efeb7ba70906d2aa385a74b','wrong #165 ancestry or tree');
+ exactChanges(repo.changes(release163,deepShotFrameHead),deepShotFrameFiles);
+ exactChanges(repo.changes(base,tip),deepShotFrameFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release163){
+    fail(String(number)==='166','only deep-shot-frame policy PR #166 is eligible');
+    checkDeepShotFrame(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:false};
+  }
+  if(head===deepShotFrameHead){
+    fail(String(number)==='165','only deep-shot-frame PR #165 is eligible');
+    checkDeepShotFrame(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true};
+  }
   if(base===release161){
     fail(String(number)==='164','only late-possession-shot policy PR #164 is eligible');
     checkLatePossessionShot(repo,'HEAD',head);
@@ -1211,6 +1242,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release163||head===deepShotFrameHead){
+    checkDeepShotFrame(repo,base===release163?'HEAD':base);
+    return true;
+  }
   if(base===release161||head===latePossessionShotHead){
     checkLatePossessionShot(repo,base===release161?'HEAD':base);
     return true;
@@ -1360,7 +1395,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const latePossessionShot=head===latePossessionShotHead,passClock=head===passClockHead||base===release161||latePossessionShot;
+  const deepShotFrame=head===deepShotFrameHead,latePossessionShot=head===latePossessionShotHead||base===release163||deepShotFrame;
+  const passClock=head===passClockHead||base===release161||latePossessionShot;
   const deadlineAudio=head===deadlineAudioHead||base===release159||passClock;
   const decimalClock=head===decimalClockHead||base===release157||deadlineAudio;
   const clutchCpu=head===clutchCpuHead||base===release155||decimalClock;
@@ -1391,10 +1427,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.deepShotFrame&&Object.hasOwn(deepShotFrameFiles,path)){
+    fail(head===deepShotFrameFiles[path].after,'unreviewed deep shot framing object '+path);
+    head=deepShotFrameFiles[path].before;
+  }
   if(era.latePossessionShot&&Object.hasOwn(latePossessionShotFiles,path)){
     fail(head===latePossessionShotFiles[path].after,'unreviewed late possession shot object '+path);
     head=latePossessionShotFiles[path].before;
