@@ -890,9 +890,39 @@ function checkDeepShotFrame(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #168 installs exact clutch-score-selection scope on shipped deep-shot framing.
+const release165='e02e4c3ec66b39f9107195a0d4df6ce13ca94150';
+const clutchScoreSelectionHead='f4dc224158ca2a0c3f20283b743c209b0f511bf3';
+const clutchScoreSelectionFiles={
+ 'src/core/ai.js':{before:'50960fc1bc745ab21ad4d5cede03f7bca283f4cf',after:'0bc37e24f42402616448f55db3572e355bacd521'}
+};
+function checkClutchScoreSelection(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkDeepShotFrame(repo,'476c2de2b2aed57b999845204b59e6228ac170f3',
+   '7cf64a481f95bd23801ccbe39a971af2fbe78ddd',release165);
+ fail(repo.tree(release165)==='827262fd39e0ec93b99091ac72495a500d990ccf','wrong #165 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release165,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(clutchScoreSelectionHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===clutchScoreSelectionHead&&source?.length===1&&source[0]===release165&&
+   repo.tree(clutchScoreSelectionHead)==='6b2d6298ba9f510680841fd6fdca7d96a98e8370','wrong #167 ancestry or tree');
+ exactChanges(repo.changes(release165,clutchScoreSelectionHead),clutchScoreSelectionFiles);
+ exactChanges(repo.changes(base,tip),clutchScoreSelectionFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release165){
+    fail(String(number)==='168','only clutch-score-selection policy PR #168 is eligible');
+    checkClutchScoreSelection(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:false};
+  }
+  if(head===clutchScoreSelectionHead){
+    fail(String(number)==='167','only clutch-score-selection PR #167 is eligible');
+    checkClutchScoreSelection(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true};
+  }
   if(base===release163){
     fail(String(number)==='166','only deep-shot-frame policy PR #166 is eligible');
     checkDeepShotFrame(repo,'HEAD',head);
@@ -1242,6 +1272,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release165||head===clutchScoreSelectionHead){
+    checkClutchScoreSelection(repo,base===release165?'HEAD':base);
+    return true;
+  }
   if(base===release163||head===deepShotFrameHead){
     checkDeepShotFrame(repo,base===release163?'HEAD':base);
     return true;
@@ -1395,7 +1429,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const deepShotFrame=head===deepShotFrameHead,latePossessionShot=head===latePossessionShotHead||base===release163||deepShotFrame;
+  const clutchScoreSelection=head===clutchScoreSelectionHead,deepShotFrame=head===deepShotFrameHead||base===release165||clutchScoreSelection;
+  const latePossessionShot=head===latePossessionShotHead||base===release163||deepShotFrame;
   const passClock=head===passClockHead||base===release161||latePossessionShot;
   const deadlineAudio=head===deadlineAudioHead||base===release159||passClock;
   const decimalClock=head===decimalClockHead||base===release157||deadlineAudio;
@@ -1427,10 +1462,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.clutchScoreSelection&&Object.hasOwn(clutchScoreSelectionFiles,path)){
+    fail(head===clutchScoreSelectionFiles[path].after,'unreviewed clutch score selection object '+path);
+    head=clutchScoreSelectionFiles[path].before;
+  }
   if(era.deepShotFrame&&Object.hasOwn(deepShotFrameFiles,path)){
     fail(head===deepShotFrameFiles[path].after,'unreviewed deep shot framing object '+path);
     head=deepShotFrameFiles[path].before;
