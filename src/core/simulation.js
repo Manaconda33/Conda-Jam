@@ -47,7 +47,17 @@ function createPlayer(athlete, team, n, center) {
 
 function heldBallPoint(player){
   const clip=player.animation?.clip??'idle-ball',tick=player.animation?.tick??0;
-  return {x:player.x+player.facing*sampleBallForward(clip,tick,player.id),y:player.y,z:player.z+sampleBallHeight(clip,tick,player.id)};
+  const authored={x:player.x+player.facing*sampleBallForward(clip,tick,player.id),y:player.y,z:player.z+sampleBallHeight(clip,tick,player.id)};
+  const attack=player.arcadeAttack;
+  if(attack?.earned&&attack.age<=13&&attack.phase!=='contained'){
+    // The ball travels between actual hips: load, low bounce, receive on
+    // the new side, then blend back into the authored dribble track.
+    const t=attack.age/13,side=attack.side;
+    const lateral=t<.24?-side*2.5*Math.sin(t/.24*Math.PI/2):t<.78?side*2.5*Math.sin((t-.51)/.54*Math.PI):side*2.5*(1-t)/.22;
+    const influence=Math.min(1,t/.16,(1-t)/.15),low=.08+1.1*Math.abs(Math.cos(t*Math.PI));
+    return {x:authored.x*(1-influence)+(player.x+attack.dir*(1.8+1.4*Math.sin(t*Math.PI)))*influence,y:player.y+lateral,z:authored.z*(1-influence)+(player.z+low)*influence};
+  }
+  return authored;
 }
 
 export function createMatch({ quarterSeconds = 180, seed = 12345, home = null, away = null, homePartnerId = null, awayPartnerId = null, difficulty = 'Pro' } = {}) {
@@ -118,6 +128,7 @@ function giveBall(match, player, announce = '', preserveAssist = false) {
 function event(match, text) { match.lastEvent = text; match.events.push({ tick: Math.round((match.quarterSeconds - match.clock) * 60), text }); if (match.events.length > 60) match.events.shift(); }
 export function commitScore(match, attempt, {preserveAnimation = false} = {}) {
   if (!attempt?.id || match.scoredAttempts?.includes(attempt.id) || match.phase === 'final') return false;
+  delete match.arcadeFinish;
   match.scoredAttempts ??= [];
   match.scoredAttempts.push(attempt.id);
   match.score[attempt.team] += attempt.points;
@@ -227,15 +238,17 @@ function actions(match, inputMap) {
       if (inp.passPressed) { p.charge=0;queueAction(p,passClip(inp),{kind:'pass',turbo:inp.turbo,alleyOop:inp.alleyOop??inp.turbo}); continue; }
       if(p.charge>0){if(inp.shootHeld){p.charge=Math.min(30,p.charge+1);p.anim='charge';continue;}const charge=p.charge;p.charge=0;
         const hoop = p.team === 0 ? COURT.hoops[1] : COURT.hoops[0];
-        const close = hypot(hoop-p.x,50-p.y) < 18, toward = (hoop-p.x)*p.vx > 0.12;
-        if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp); continue; }
+        const skill=p.arcadeAttack,driveFinish=skill?.phase==='drive'&&skill.earned&&skill.separated&&hypot(hoop-p.x,50-p.y)<26&&p.vx*(p.team===0?1:-1)>.5;
+        const close = hypot(hoop-p.x,50-p.y) < 18 || driveFinish, toward = (hoop-p.x)*p.vx > 0.12;
+        if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp,driveFinish); continue; }
         queueShot(p,inp,charge,close); continue;
       }
       if (inp.shootPressed) {
         if(inp.shootHeld){p.charge=1;p.anim='charge';continue;}
         const hoop = p.team === 0 ? COURT.hoops[1] : COURT.hoops[0];
-        const close = hypot(hoop-p.x,50-p.y) < 18, toward = (hoop-p.x)*p.vx > 0.12;
-        if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp); continue; }
+        const skill=p.arcadeAttack,driveFinish=skill?.phase==='drive'&&skill.earned&&skill.separated&&hypot(hoop-p.x,50-p.y)<26&&p.vx*(p.team===0?1:-1)>.5;
+        const close = hypot(hoop-p.x,50-p.y) < 18 || driveFinish, toward = (hoop-p.x)*p.vx > 0.12;
+        if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp,driveFinish); continue; }
         queueShot(p,inp,0,close); continue;
       }
     } else if (!offense && inp.stealPressed) {
@@ -259,12 +272,12 @@ function startAnimation(p,clip,legacy=clip) {
 function queueAction(p,clip,action,legacy=clip){startAnimation(p,clip,legacy);p.animation.action=action;}
 function passClip(input){return ['pass','pass-overhead','pass-behind'].includes(input.passVariant)?input.passVariant:input.turbo||input.y<-.35?'pass-overhead':input.y>.35?'pass-behind':'pass';}
 function queueShot(p,input,charge,close){const clip=close?((input.layupVariant==='reverse'||(!input.layupVariant&&p.y>50))?'layup-reverse':'layup'):'shoot';queueAction(p,clip,{kind:'shot',charge},'shoot');p.animation.jump=true;p.z=p.vz=0;}
-function queueDunk(match,p,input={}) {
+function queueDunk(match,p,input={},driveFinish=false) {
   // Rotate finishing styles independently of jump-shot attempts.
   const variant=input.dunkVariant??dunkVariants[(match.nextDunkVariant??0)%dunkVariants.length];
   if(!input.dunkVariant)match.nextDunkVariant=(match.nextDunkVariant??0)+1;
   const clip=variant.startsWith('alley-oop-')?variant:`dunk-${dunkVariants.includes(variant)?variant:'power'}`;
-  queueAction(p,clip,{kind:'dunk',startX:p.x,startY:p.y},'dunk');p.z=p.vz=p.vx=p.vy=0;
+  queueAction(p,clip,{kind:'dunk',startX:p.x,startY:p.y,...(driveFinish?{driveFinish:true,driveVX:p.vx,driveVY:p.vy}:{})},'dunk');delete p.arcadeAttack;p.z=p.vz=p.vx=p.vy=0;
 }
 function scheduleCatch(match,p,clip,preserveAssist=false){
   if(p.animation?.action?.kind==='catch'||p.animation?.action?.awaitingCatch)return;
@@ -279,7 +292,16 @@ function scheduleCatch(match,p,clip,preserveAssist=false){
 function dunkPose(p,action,clip,tick){
   const hoop=p.team===0?COURT.hoops[1]:COURT.hoops[0],takeoff=anchorTick(clip,'takeoff'),peak=anchorTick(clip,'peak'),finish=anchorTick(clip,'finish');
   const progress=clamp((tick-takeoff)/(finish-takeoff),0,1);
-  return {x:action.startX+(hoop-action.startX)*progress,y:action.startY+(50-action.startY)*progress,z:tick<=takeoff?0:tick<=peak?5*Math.sin((tick-takeoff)/(peak-takeoff)*Math.PI/2):5*Math.sin((finish-tick)/(finish-peak)*Math.PI/2)};
+  const z=tick<=takeoff?0:tick<=peak?5*Math.sin((tick-takeoff)/(peak-takeoff)*Math.PI/2):5*Math.sin((finish-tick)/(finish-peak)*Math.PI/2);
+  if(action.driveFinish){
+    const dir=p.team===0?1:-1,maxTravel=Math.max(0,(hoop-action.startX)*dir-2);
+    const travelX=dir*Math.min(maxTravel,Math.max(0,action.driveVX*dir)*takeoff*.70),travelY=clamp(action.driveVY*takeoff*.70,-3,3);
+    if(tick<=takeoff){const k=tick/takeoff;return {x:action.startX+travelX*k,y:clamp(action.startY+travelY*k,3,97),z:0};}
+    const x=action.startX+travelX,y=action.startY+travelY;
+    // Carry the player's chosen flank into the leap, then reach the rim.
+    return {x:x+(hoop-x)*progress,y:y+(50-y)*Math.pow(progress,1.45),z};
+  }
+  return {x:action.startX+(hoop-action.startX)*progress,y:action.startY+(50-action.startY)*progress,z};
 }
 function advanceAnimations(match){
   const existing=match.players.map(p=>{p.animation??={clip:'idle',tick:0};return [p,p.animation];});
@@ -332,7 +354,7 @@ function advanceAnimations(match){
         action.released=true;action.attemptId=`dunk-${match.nextAttempt++}`;p.fga++;
         releaseOwner(match);Object.assign(match.ball,{mode:'dunk',attemptId:action.attemptId,lastTouch:p.id,value:2,x:hoop,y:50,z:3,vx:0,vy:0,vz:0,made:true,targetX:hoop,targetY:50,targetZ:2.3,scored:false,rim:false,backboard:false});
       }
-      if(a.tick===finish){delete a.action;if(commitScore(match,{id:action.attemptId,team:p.team,playerId:p.id,points:2},{preserveAnimation:true}))a.celebrateAfterCompletion=true;}
+      if(a.tick===finish){delete a.action;if(commitScore(match,{id:action.attemptId,team:p.team,playerId:p.id,points:2},{preserveAnimation:true})){a.celebrateAfterCompletion=true;if(action.driveFinish)match.arcadeFinish={playerId:p.id,team:p.team,attemptId:action.attemptId,clip:a.clip};}}
     } else if(action&&a.tick===anchorTick(a.clip,'release')){
       delete a.action;if(action.kind==='shot')makeShot(match,p,action.charge);else passBall(match,p,action.turbo,action.alleyOop);
     }
@@ -348,17 +370,100 @@ function aiInputs(match, controlled) {
   return teamAiInputs(match, controlled, { court: COURT, profile: match.cpuProfile ?? CPU_PROFILES.Pro, allyProfile: CPU_PROFILES.Pro, rand: () => rand(match), scoreValue, createInput, accuracyFor: player => cpuAccuracyFor(match, player), blockReach });
 }
 
+// The arcade attack is a deliberate committed action, not a global movement
+// multiplier. Plant, cross the ball into another lane, then choose the exit.
+// A square or helping defender can occupy that lane; no guaranteed basket.
+function arcadeLaneOpen(match,p,vx,vy,depth=4.6){
+  const len=Math.hypot(vx,vy)||1,nx=vx/len,ny=vy/len;
+  return !match.players.some(d=>{
+    if(d.team===p.team||d.stun||d.z>.6)return false;
+    const x=d.x-p.x,y=d.y-p.y,along=x*nx+y*ny;
+    const current=Math.hypot(x,y),after=Math.hypot(x+d.vx-vx,y+d.vy-vy);
+    if(current<depth&&after>current+.03)return false;
+    return along>0&&along<len+depth&&Math.abs(x*ny-y*nx)<depth&&Math.hypot(x,y)<len+depth;
+  });
+}
+function arcadeBodyContact(match,p,inp){
+  if(!p.hasBall||match.practice||p.z>.05||p.stun||p.animation?.action||p.animation?.jump||p.charge)return;
+  for(const d of match.players){
+    if(d.team===p.team||d.z>.05||d.stun||d.animation?.action||!match.humanPlayerIds?.some(id=>id===d.id||id===p.id))continue;
+    const x=d.x-p.x,y=d.y-p.y,gap=Math.hypot(x,y);if(gap<.01||gap>6.5)continue;
+    const nx=x/gap,ny=y/gap,inward=p.vx*nx+p.vy*ny,allowance=Math.max(0,gap-(4.2+(d.strength-p.strength)/250))+Math.max(0,d.vx*nx+d.vy*ny)*.5;
+    if(inward<=allowance+.015)continue;
+    // A real contact strips only inward momentum; players can still step
+    // around, retreat, protect the dribble or pass. No automatic turnover.
+    if(Math.hypot(inp.x,inp.y)>.4)p.arcadeContact={ticks:7,x:inp.x,y:inp.y};
+    p.vx-=nx*(inward-allowance);p.vy-=ny*(inward-allowance);
+  }
+}
+function arcadeMove(match,p,inp){
+  if(p.arcadeContact&&--p.arcadeContact.ticks<=0)delete p.arcadeContact;
+  if(p.arcadeCooldown>0&&--p.arcadeCooldown===0)delete p.arcadeCooldown;
+  if(p.arcadeGuard>0&&--p.arcadeGuard===0)delete p.arcadeGuard;
+  const human=match.humanPlayerIds?.includes(p.id),dir=p.team===0?1:-1;
+  const onBall=human&&!match.practice&&p.hasBall&&match.ball.mode==='carried'&&match.ball.ownerId===p.id&&p.z<=.05&&!p.stun&&!p.animation?.action&&!inp.passPressed;
+  const mag=Math.hypot(inp.x,inp.y),ix=mag?inp.x/mag:0,iy=mag?inp.y/mag:0;
+  if(!onBall){delete p.arcadeAttack;if(!p.hasBall||p.animation?.action)delete p.arcadeEscape;return false;}
+  let a=p.arcadeAttack;
+  const prior=p.arcadeContact,ready=(p.vx*dir>.08&&Math.hypot(p.vx,p.vy)>.18&&(p.vy*iy<-.025||Math.abs(p.vy)<.08))||(prior&&prior.x*dir>.4&&(prior.y*iy<-.3||Math.abs(prior.y)<.2));
+  if(!a&&!p.charge&&!inp.shootHeld&&!inp.shootPressed&&!p.arcadeCooldown&&inp.turbo&&p.stamina>=25&&mag>=.7&&Math.abs(iy)>=.72&&ready){
+    const defenders=match.players.filter(d=>d.team!==p.team&&!d.stun&&d.z<.4).sort((d,e)=>Math.hypot(d.x-p.x,d.y-p.y)-Math.hypot(e.x-p.x,e.y-p.y));
+    const d=defenders[0],gap=d&&Math.hypot(d.x-p.x,d.y-p.y),side=Math.sign(iy);
+    if(d&&gap>=2.4&&gap<15&&(d.x-p.x)*dir>0&&p.y+side*18>5&&p.y+side*18<95){
+      const oldLane=Math.sign(prior?.y||p.vy),straight=Math.abs(prior?.y??p.vy)<.08,committed=d.vy*oldLane>.045||d.vx*dir<-.09||(straight&&(Math.abs(d.vx)>.075&&d.vy*side<.05));
+      const other=defenders.slice(1),covered=other.some(q=>Math.abs(q.x-p.x)<10&&(q.y-p.y)*side>0&&(q.y-p.y)*side<22);
+      const lane=arcadeLaneOpen({...match,players:match.players.filter(q=>q.id!==d.id)},p,dir*2,side*15,4.3);
+      a=p.arcadeAttack={kind:'crossover',phase:'plant',age:0,phaseAge:0,side,dir,earned:committed&&!covered&&lane,originX:p.x,originY:p.y,guardId:d.id,initialGap:gap};
+      p.arcadeCooldown=95;p.stamina-=19;
+      startAnimation(p,'dribble-run','run');p.animation.tick=Math.max(0,anchorTick('dribble-run','bounce')-4);
+      if(a.earned&&!match.humanPlayerIds.includes(d.id))d.arcadeGuard=7;
+    }
+  }
+  if(!a)return false;
+  a.age++;a.phaseAge++;
+  if(a.age>65||p.stamina<1||!inp.turbo||mag<.2){delete p.arcadeAttack;return false;}
+  if(!a.earned||a.phase==='contained'){a.phase='contained';if(a.phaseAge>12)delete p.arcadeAttack;return false;}
+  if(a.phase==='plant'){
+    p.vx=p.vx*.32;p.vy=p.vy*.14;
+    if(a.phaseAge>=3){a.phase='cross';a.phaseAge=0;}
+  }else if(a.phase==='cross'){
+    if(iy*a.side<-.4){delete p.arcadeAttack;return false;}
+    // Substantial authored lateral move: real world translation, eased in/out.
+    const t=a.phaseAge/10,pace=(1.25+.50*Math.sin(Math.PI*Math.min(1,t)))*(p.speed/.165);
+    p.vx=a.dir*(a.phaseAge<4?-.04:.10);p.vy=a.side*pace;
+    if(!arcadeLaneOpen(match,p,p.vx,p.vy,4.2)){a.phase='contained';a.phaseAge=0;return false;}
+    if(a.phaseAge>=10){a.phase='exit';a.phaseAge=0;}
+  }else if(a.phase==='exit'){
+    if(ix*a.dir>.6){a.phase='drive';a.phaseAge=0;}
+    else if(iy*a.side>.4&&a.phaseAge<6){p.vx=a.dir*.13;p.vy=a.side*.55;}
+    else{delete p.arcadeAttack;return false;}
+  }
+  if(a.phase==='drive'){
+    if(ix*a.dir<.5||a.phaseAge>37){delete p.arcadeAttack;return false;}
+    const pace=(1.30+.28*Math.sin(Math.PI*Math.min(1,a.phaseAge/10)))*(p.speed/.165);
+    p.vx=ix*pace;p.vy=iy*pace;
+    if(!arcadeLaneOpen(match,p,p.vx,p.vy,4.6)){a.phase='contained';a.phaseAge=0;p.vx*=.15;p.vy*=.15;return false;}
+    p.stamina=Math.max(0,p.stamina-.45);
+  }
+  p.x=clamp(p.x+p.vx,COURT.minX,COURT.maxX);p.y=clamp(p.y+p.vy,COURT.minY,COURT.maxY);
+  p.facing=dir;p.anim='run';
+  a.trace??=[];a.trace.push({x:p.x,y:p.y});if(a.trace.length>9)a.trace.shift();
+  a.separated=match.players.filter(d=>d.team!==p.team).every(d=>Math.hypot(d.x-p.x,d.y-p.y)>8);
+  return true;
+}
+
 function integratePlayers(match, inputs) {
   const map=new Map(inputs.map(i=>[i.playerId,i]));
   for (const p of match.players) {
     const inp=map.get(p.id)??createInput(p.id);
     p.poseFrames=animationClips[p.animation.clip].loop?0:Math.max(0,animationDuration(p.animation.clip)-p.animation.tick);
     if(p.animation.action?.kind==='dunk')continue;
+    if(arcadeMove(match,p,inp))continue;
     if (p.stun>0) { p.stun--; p.vx*=.86;p.vy*=.86; }
     else {
       if(p.anim==='knockdown')p.anim='idle';
       const m=hypot(inp.x,inp.y), ix=inp.x/m, iy=inp.y/m, boost=inp.turbo&&p.stamina>0&&!p.onFire?1.55:1;
-      const accel=p.speed*boost;
+      const accel=p.speed*boost*(p.arcadeGuard>0&&!match.humanPlayerIds?.includes(p.id)&&!inp.blockPressed&&!inp.stealPressed&&!inp.shovePressed ? .32 : 1);
       // A full-strength intentional dribble cut sheds sideways/reverse
       // momentum instead of making the carrier slide across the court.
       // Preserve the existing acceleration, speed cap and stamina cost.
@@ -377,11 +482,38 @@ function integratePlayers(match, inputs) {
     }
     const max=p.speed*(inp.turbo||p.onFire?2.65:1.8), speed=hypot(p.vx,p.vy);
     if(speed>max){p.vx=p.vx/speed*max;p.vy=p.vy/speed*max;}
+    arcadeBodyContact(match,p,inp);
     p.x=clamp(p.x+p.vx,COURT.minX,COURT.maxX);p.y=clamp(p.y+p.vy,COURT.minY,COURT.maxY);p.vx*=.9;p.vy*=.9;
     if(Math.abs(p.vx)>.015)p.facing=Math.sign(p.vx);
     if(!p.animation.jump&&(p.z>0||p.vz>0)){p.z+=p.vz;p.vz-=.025;if(p.z<=0){p.z=0;p.vz=0;if(p.anim==='shoot'||p.anim==='block'||p.anim==='dunk')p.anim='idle';}}
     else if(inp.x||inp.y){if(p.anim==='idle'||p.anim==='run')p.anim='run';}
     else if(p.anim==='run')p.anim='idle';
+  }
+}
+
+// A skill-linked airborne finish can be challenged at the actual carried
+// ball, before the rim handoff. A defender must jump, reach and be in place.
+// The existing chance formula is unchanged; no automatic dunk or block.
+function resolveDriveContact(match){
+  const b=match.ball;
+  if(b.mode!=='carried')return;
+  const shooter=playerById(match,b.ownerId),a=shooter?.animation?.action;
+  if(!a?.driveFinish||a.kind!=='dunk'||a.released||shooter.z<=.05)return;
+  const point=heldBallPoint(shooter);
+  for(const d of match.players){
+    if(d.team===shooter.team||d.stun||d.z<=.05||d.animation?.clip!=='block'||sampleAnimation('block',d.animation.tick).frame!==animationClips.block.anchors.apex)continue;
+    const distance=Math.hypot(d.x-point.x,d.y-point.y),reach=d.z+blockReach(d);
+    if(distance>7||point.z>reach||point.z<1.4)continue;
+    const chance=clamp(.42+d.block/210-point.z/45,.25,.84);
+    // One real hand-contact attempt per defender for this finish, not a
+    // fresh chance every sampled apex frame.
+    a.contestIds??=[];if(a.contestIds.includes(d.id))continue;a.contestIds.push(d.id);
+    if(rand(match)>=chance)continue;
+    shooter.fga++;match.nextAttempt++;d.blocks++;delete shooter.animation.action;delete shooter.arcadeAttack;
+    const dx=shooter.x-d.x,dy=shooter.y-d.y,len=Math.hypot(dx,dy)||1;
+    shooter.vx=dx/len*.34;shooter.vy=dy/len*.34;shooter.vz=0;
+    releaseOwner(match);Object.assign(b,{...point,mode:'loose',ownerId:null,targetId:null,aerialTargetId:null,attemptId:null,made:false,scored:false,vx:(d.team===0?1:-1)*(.42+rand(match)*.32),vy:clamp((point.y-d.y)*.08+(rand(match)-.5)*.25,-.5,.5),vz:.28,lastTouch:d.id});
+    event(match,`${d.name} blocks the shot!`);return;
   }
 }
 
@@ -403,6 +535,8 @@ function resolveShotBlock(match){
       }
     }
     const chance=clamp(.42+p.block/210-(b.z/45),.25,.84);
+    const attack=b.mode==='dunk'&&playerById(match,b.lastTouch)?.animation?.action;
+    if(attack?.driveFinish){attack.contestIds??=[];if(attack.contestIds.includes(p.id))continue;attack.contestIds.push(p.id);}
     if(rand(match)>=chance)continue;
     b.mode='loose';b.ownerId=null;b.targetId=null;b.attemptId=null;b.made=false;b.vx=(p.team===0?1:-1)*(.42+rand(match)*.32);b.vy=clamp((b.y-p.y)*.08+(rand(match)-.5)*.25,-.5,.5);b.vz=.28;b.lastTouch=p.id;p.blocks++;p.vz=Math.max(p.vz,.18);event(match,`${p.name} blocks the shot!`);return;
   }
@@ -410,7 +544,7 @@ function resolveShotBlock(match){
 
 function integrateBall(match) {
   const b=match.ball;
-  if(b.mode==='carried') { const p=playerById(match,b.ownerId);if(!p){b.mode='loose';b.ownerId=null;return;} Object.assign(b,heldBallPoint(p));return; }
+  if(b.mode==='carried') { const p=playerById(match,b.ownerId);if(!p){b.mode='loose';b.ownerId=null;return;} Object.assign(b,heldBallPoint(p));if(p.arcadeAttack?.earned&&p.arcadeAttack.age<=14){const trace=p.arcadeAttack.ballTrace??=[];p.arcadeAttack.ballTrace=trace;trace.push({x:b.x,y:b.y,z:b.z});if(trace.length>6)trace.shift();}return; }
   if(b.mode==='dead')return;
   const aerial=b.mode==='pass'?playerById(match,b.aerialTargetId):null;
   if(aerial?.animation.action?.awaitingCatch&&aerial.animation.tick===0)return;
@@ -479,7 +613,7 @@ export function stepMatch(match, inputFrames = []) {
   const pause=frames.find(f=>f.pausePressed);if(pause){match.pause=!match.pause;return match;}
   if(match.pause)return match;
   if(match.phase==='break'){resolvePeriod(match);return match;}
-  if(match.scorePause>0){advanceAnimations(match);match.scorePause--;if(match.scorePause===0){if(match.clock===0){resolvePeriod(match);return match;}const lastTouchTeam=match.players.find(p=>p.id===match.ball.lastTouch)?.team;const inboundTeam=Number.isInteger(match.pendingInboundTeam)?match.pendingInboundTeam:(Number.isFinite(lastTouchTeam)?1-lastTouchTeam:1-match.possession);const receiver=match.players.find(p=>p.team===inboundTeam);match.pendingInboundTeam=null;giveBall(match,receiver,'Inbound!');}return match;}
+  if(match.scorePause>0){advanceAnimations(match);match.scorePause--;if(match.scorePause===0){delete match.arcadeFinish;if(match.clock===0){resolvePeriod(match);return match;}const lastTouchTeam=match.players.find(p=>p.id===match.ball.lastTouch)?.team;const inboundTeam=Number.isInteger(match.pendingInboundTeam)?match.pendingInboundTeam:(Number.isFinite(lastTouchTeam)?1-lastTouchTeam:1-match.possession);const receiver=match.players.find(p=>p.team===inboundTeam);match.pendingInboundTeam=null;giveBall(match,receiver,'Inbound!');}return match;}
   const inputIds=new Set(frames.map(f=>f.playerId));
   match.humanPlayerIds=[...inputIds];
   const allInputs=frames.concat(aiInputs(match,inputIds));
@@ -487,6 +621,7 @@ export function stepMatch(match, inputFrames = []) {
   actions(match,new Map(allInputs.map(i=>[i.playerId,i])));
   integratePlayers(match,allInputs);
   syncLocomotion(match,allInputs);
+  resolveDriveContact(match);
   resolveShotBlock(match);
   integrateBall(match);
   match.pushContactActorId=null;
