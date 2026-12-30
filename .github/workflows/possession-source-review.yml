@@ -1,4 +1,4 @@
-name: Verify reviewed pass-clock source
+name: Verify reviewed late-possession-shot source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed pass-clock policy commit
+        description: Independently reviewed late-possession-shot policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 161
+        description: Current GitHub test merge for PR 163
         required: true
         type: string
       release_tree:
@@ -164,10 +164,14 @@ jobs:
           installed160 = 'b069eabd1698acc8e5ebdca7fdca88a5c8465119'
           deadline_audio = '4002b24233b63157cc97e00201283ad30a6c0ac2'
           release159 = 'b748785483c8bd0e6382a7815e5ba41a395d44f3'
-          game = 'd648337e7f2b7223df2db167c08e93c85ffaef7f'
+          reviewed162 = '392d28f44a6fccc333bc9454368ba8157a89421d'
+          installed162 = 'e6b0791ee3dabc99e19a055f3b51bb07c3a2e3a7'
+          pass_clock = 'd648337e7f2b7223df2db167c08e93c85ffaef7f'
+          release161 = 'd834e7348b1abb6c1c7df38b30d1cf9823c085a6'
+          game = '254a08434e8d35c61f73842114f2caa01ed3b152'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #162 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = 'a55fc0dd2205a321e73523c3e69e63a9e1aeeed6'
+          # The #164 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'b255fd4881c2eba81949b2137adb97e0e86c88e7'
 
           def require(ok, message):
               if not ok:
@@ -227,7 +231,8 @@ jobs:
           clutch_cpu_scope, clutch_cpu_pr = pull(156), pull(155)
           decimal_clock_scope, decimal_clock_pr = pull(158), pull(157)
           deadline_audio_scope, deadline_audio_pr = pull(160), pull(159)
-          scope, current = pull(162), pull(161)
+          pass_clock_scope, pass_clock_pr = pull(162), pull(161)
+          scope, current = pull(164), pull(163)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -485,13 +490,21 @@ jobs:
           require(deadline_audio_pr['merged'] and deadline_audio_pr['merge_commit_sha'] == release159 and
                   deadline_audio_pr['base']['sha'] == installed160 and deadline_audio_pr['head']['sha'] == deadline_audio,
                   'Unexpected #159 release')
-          identity(scope, 162, None, 'pass-clock-scope', 'dot/conda-jam-')
+          identity(pass_clock_scope, 162, 6144327116, 'pass-clock-scope', 'dot/conda-jam-')
+          require(pass_clock_scope['merged'] and pass_clock_scope['merge_commit_sha'] == installed162 and
+                  pass_clock_scope['base']['sha'] == release159 and pass_clock_scope['head']['sha'] == reviewed162,
+                  'Unexpected #162 installation')
+          identity(pass_clock_pr, 161, 6144306563, 'pass-clock', 'dot/conda-jam-')
+          require(pass_clock_pr['merged'] and pass_clock_pr['merge_commit_sha'] == release161 and
+                  pass_clock_pr['base']['sha'] == installed162 and pass_clock_pr['head']['sha'] == pass_clock,
+                  'Unexpected #161 release')
+          identity(scope, 164, None, 'late-possession-shot-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release159 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #162 merge')
-          identity(current, 161, 6144306563, 'pass-clock', 'dot/conda-jam-')
+                  scope['base']['sha'] == release161 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #164 merge')
+          identity(current, 163, 6145377412, 'late-possession-shot', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #161 base or head')
+                  current['base']['sha'] == main, 'Stale #163 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -505,9 +518,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=69', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/161/head:refs/check/head',
-              'refs/pull/161/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=71', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/163/head:refs/check/head',
+              'refs/pull/163/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -713,21 +726,27 @@ jobs:
           require(parents(release159) == [installed160, deadline_audio] and parents(deadline_audio) == [release157] and
                   rev(deadline_audio+'^{tree}') == '51a08191d59899a83cc6dab07d69d788f566d686' and
                   rev(release159+'^{tree}') == '54b35d20f256cc0d277bfe983cc84d4684445d40', 'Wrong #159 ancestry or tree')
-          require(parents(main) == [release159, reviewed] and parents(reviewed) == [release159] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #162 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release159] and
-                  rev(game+'^{tree}') == '66fb0d880b685413eeac10822cfe6b3ada97169d', 'Wrong #161 ancestry or tree')
+          require(parents(installed162) == [release159, reviewed162] and parents(reviewed162) == [release159] and
+                  rev(installed162+'^{tree}') == rev(reviewed162+'^{tree}') ==
+                  '82bb7640b6afe44e494a085a78ed95f9fe6fc310', 'Wrong #162 ancestry or tree')
+          require(parents(release161) == [installed162, pass_clock] and parents(pass_clock) == [release159] and
+                  rev(pass_clock+'^{tree}') == '66fb0d880b685413eeac10822cfe6b3ada97169d' and
+                  rev(release161+'^{tree}') == '5883e8be9ef0565f98e8c48dedf37dfc948f81e8', 'Wrong #161 ancestry or tree')
+          require(parents(main) == [release161, reviewed] and parents(reviewed) == [release161] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #164 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release161] and
+                  rev(game+'^{tree}') == 'f33df08d806ce1a114c889c251c95aa609a728f5', 'Wrong #163 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/core/simulation.js']
+          paths = ['src/core/ai.js']
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release159, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release161, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
