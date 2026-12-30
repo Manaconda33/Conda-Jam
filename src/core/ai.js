@@ -122,12 +122,17 @@ function assignMarks(match, state, court) {
       const helper = marked === d0 ? d1 : d0;
       const target = handler === a0 ? a1 : a0;
       const forward = (hoop.x - handler.x) * handler.vx + (hoop.y - handler.y) * handler.vy > .1;
-      const canStop = d => dist(d, hoop) < distance - 1.5 && dist(d, handler) < 15;
-      if (distance < 34 && forward && dist(marked, hoop) > distance + 2 &&
-          canStop(helper) && dist(marked, target) < 38 &&
-          dist(marked, target) <= dist(helper, target) + 12) useStraight = helper === d0 ? handler === a0 : handler === a1;
+      const attack=handler.arcadeAttack;
+      const explosive=attack?.earned&&['cross','exit','drive'].includes(attack.phase);
+      const projected=explosive?{x:handler.x+Math.sign(hoop.x-100)*10,y:attack.phase==='drive'?handler.y+handler.vy*5:attack.originY+attack.side*16}:handler;
+      const attackDir=Math.sign(hoop.x-100);
+      const canStop = d => explosive?(d.x-handler.x)*attackDir>1.5&&dist(d,handler)<29&&dist(d,projected)<20:dist(d, hoop)<distance-1.5&&dist(d,handler)<15;
+      const threatened=distance<(explosive?62:34);
+      const beaten=explosive?((handler.x-marked.x)*attackDir>2&&dist(marked,handler)>7||Math.abs(projected.y-marked.y)>10):dist(marked,hoop)>distance+2;
+      const rotation=explosive?dist(marked,target)<60:dist(marked,target)<38&&dist(marked,target)<=dist(helper,target)+12;
+      if (threatened && (forward||explosive) && beaten && canStop(helper) && rotation) useStraight = helper === d0 ? handler === a0 : handler === a1;
       // Preserve a useful switch until the drive no longer threatens the rim.
-      else if (distance < 34 && forward && canStop(marked)) useStraight = keepStraight;
+      else if (threatened && (forward||explosive) && canStop(marked)) useStraight = keepStraight;
     }
     state.marks[d0.id] = useStraight ? a0.id : a1.id;
     state.marks[d1.id] = useStraight ? a1.id : a0.id;
@@ -196,6 +201,13 @@ function defenseInput(ctx, match, state, p, tuning) {
     const lead = { x: man.x + actualMan.vx * 6, y: man.y + actualMan.vy * 6 };
     target = towards(lead, hoop, tuning.onBallGap);
     chase = Math.hypot(actualMan.vx, actualMan.vy) > 0.22 || dist(actualMan, hoop) < dist(p, hoop);
+    // A goal-side defender must cut across the live driving lane rather than
+    // retreating to a center-rim target that the attacker can run past.
+    const drive=actualMan.arcadeAttack,dir=Math.sign(hoop.x-100);
+    if(drive?.earned&&['cross','exit','drive'].includes(drive.phase)&&(p.x-actualMan.x)*dir>2&&dist(p,actualMan)<29){
+      target={x:p.x,y:drive.phase==='drive'?actualMan.y+actualMan.vy*4:drive.originY+drive.side*16};
+      chase=true;
+    }
   } else if (man) {
     target = towards(man, hoop, 5);
     if (handler) {
@@ -315,6 +327,20 @@ function handlerInput(ctx, match, state, p, tuning) {
   if (cleanThree) return { ...out, shootPressed: rand() < Math.max(profile.openShotChance, .42) };
   if (settled && inRange && (urgent || (worthIt && rand() < profile.openShotChance))) return { ...out, shootPressed: true };
 
+  // The new body-contact rules require an actual second basketball read
+  // from the CPU too. A stalled dribble escapes tangentially, then the
+  // ordinary open-lane/pass policy can use the newly created space.
+  if((p.arcadeContact||p.arcadeEscape?.ticks>0)&&!p.animation?.action&&!match.practice&&match.clock>4&&match.shotClock>4){
+    if(!p.arcadeEscape||p.arcadeEscape.ticks<=0){
+      const spots=[-1,1].map(side=>inCourt(court,{x:p.x-dir*3,y:p.y+side*12}));
+      const val=spot=>nearestDistance(spot,defenders)+(mate&&!laneBlocked(spot,mate,defenders,4.5)?12:0)+(!laneBlocked(spot,hoop,defenders,4.5)?4:0);
+      p.arcadeEscape={target:val(spots[0])>=val(spots[1])?spots[0]:spots[1],ticks:25};
+    }
+    p.arcadeEscape.ticks--;
+    return {...out,...move(p,p.arcadeEscape.target,true)};
+  }
+  if(p.arcadeEscape)delete p.arcadeEscape;
+
   // Movement: attack an open lane, otherwise probe for an angle.
   let target, turbo;
   const guard = defenders.reduce((best, d) => dist(d, p) < dist(best, p) ? d : best, defenders[0]);
@@ -343,6 +369,14 @@ function offBallInput(ctx, match, state, p, tuning) {
   if (ball.mode === 'pass' && ball.targetId === p.id) return move(p, ball, true);
   if (!handler) return move(p, inCourt(court, { x: hoop.x - dir * 30, y: p.y < 50 ? 30 : 70 }), false);
 
+  // During an actual attack action, the second offensive player becomes a
+  // stable wide safety valve, rather than cutting through the new lane.
+  // The primary defender can rotate onto the outlet; no guaranteed pass.
+  const assault=handler.arcadeAttack;
+  if(assault?.earned&&(assault.phase==='exit'||assault.phase==='drive'||assault.phase==='contained')&&match.shotClock>4&&!match.practice){
+    if(!assault.outlet){const side=Math.abs(p.y-50)>5?(p.y<50?-1:1):-assault.side;assault.outlet=inCourt(court,{x:hoop.x-dir*(p.shoot>=80?42:33),y:50+side*40});}
+    return move(p,assault.outlet,dist(p,assault.outlet)>6);
+  }
   const guard = defenders.find(d => state.marks[d.id] === p.id) ?? defenders.reduce((b, d) => dist(d, p) < dist(b, p) ? d : b, defenders[0]);
   const toHoop = dist(p, hoop);
   const cutUntil = state.cuts[p.id] ?? 0;
