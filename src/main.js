@@ -386,6 +386,12 @@ function playHoopSound(kind){
         resonant('sine',190,90,0,.08,.21);
         texture(3400,1450,0,.065,.38);
         break;
+      case 'timing':
+        // Short, original interface tick at entry to the timing window.
+        // Quiet enough not to mask the later ball/rim/score outcomes.
+        resonant('sine',820,720,0,.055,.13);
+        resonant('triangle',1280,1010,0,.033,.045);
+        break;
       case 'recover':
         // A short original palm-and-leather pickup snap; lighter than a
         // check or block, and only after possession actually changes.
@@ -394,6 +400,16 @@ function playHoopSound(kind){
         break;
     }
   }catch{}
+}
+// Follow the same 12–18 charge window used by the visual control
+// meter. This confirms the window, not the probability of making a shot.
+function playChargeWindow(previousOwner,previousCharge){
+  if(match.phase!=='playing'||match.pause||match.scorePause>0||
+     match.ball.mode!=='carried'||match.ball.ownerId!==previousOwner||
+     !controlled.includes(previousOwner)||!(previousCharge<12))return;
+  const shooter=match.players.find(p=>p.id===previousOwner&&p.hasBall);
+  if(shooter&&shooter.stun===0&&shooter.charge>=12&&shooter.charge<=18)
+    playHoopSound('timing');
 }
 function playHoopContact(previousMode,previousEvent){
   const ball=match.ball,event=match.events.at(-1);
@@ -582,9 +598,11 @@ function frame(now){
     if(match.phase==='break'){const substituted=new Set();for(const input of frames){if(!input.passPressed)continue;const athlete=match.players.find(p=>p.id===input.playerId);if(athlete&&!substituted.has(athlete.team)){substitutePlayer(match,athlete.team);substituted.add(athlete.team);}}}
     while(accumulator>=tick&&!match.pause){
       const previousMode=match.ball.mode,previousEvent=match.events.at(-1),previousTouch=match.ball.lastTouch;
+      const previousOwner=match.ball.ownerId,previousCharge=match.players.find(p=>p.id===previousOwner)?.charge??0;
       const tickStart=diagnostics.enabled?performance.now():0;
       stepMatch(match,firstTick?frames:heldFrames);
       if(diagnostics.enabled)recordDebugTick(diagnostics,performance.now()-tickStart);
+      playChargeWindow(previousOwner,previousCharge);
       playHoopContact(previousMode,previousEvent);
       advanceContactImpact(previousEvent);
       advancePossessionRegain(previousMode,previousEvent,previousTouch);
