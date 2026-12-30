@@ -383,7 +383,27 @@ export function teamAiInputs(match, controlled, ctx) {
     else if (mode === 'loose') input = looseBallInput(c, match, p);
     else if (mode === 'shot' || mode === 'dunk') input = reboundInput(c, match, state, p);
     else if (p.team !== match.possession) input = defenseInput(c, match, state, p, tuning);
-    else if (p.hasBall) input = handlerInput(c, match, state, p, tuning);
+    else if (p.hasBall) {
+      input = handlerInput(c, match, state, p, tuning);
+      // Keep an already-committed clutch jumper alive. When the trailing
+      // team needs three and the on-ball defender is goal-side, gather
+      // away from the rim instead of drifting the shot inside the arc.
+      const deficit = match.score[1 - p.team] - match.score[p.team];
+      const action = p.animation?.action;
+      if (action?.kind === 'shot' && p.animation.clip === 'shoot' &&
+          !match.practice && match.period >= 4 && deficit === 3 && match.clock <= .65) {
+        const hoop = attackHoop(ctx.court, p.team), dir = Math.sign(hoop.x - 100);
+        const defenders = match.players.filter(d => d.team !== p.team);
+        const near = defenders.filter(d => dist(p, d) < 8);
+        const remaining = anchorTick('shoot', 'release') - p.animation.tick;
+        if (remaining > 0 && near.length && near.every(d => dir * (d.x - p.x) > 0) &&
+            ctx.scoreValue({ ...p, x: p.x + dir * 1.5 }, p.team) === 2 &&
+            ctx.scoreValue({ ...p, x: p.x - dir * 3.5 }, p.team) === 3 &&
+            !laneBlocked(p, { x: p.x - dir * 3.5, y: p.y }, defenders, 4)) {
+          input = { ...input, x: -dir, y: 0, turbo: true };
+        }
+      }
+    }
     else input = offBallInput(c, match, state, p, tuning);
     out.push(ctx.createInput(p.id, input));
   }
