@@ -259,7 +259,14 @@ function offBallInput(ctx, match, state, p, tuning) {
   const guardLost = guard && (guard.stun > 0 || dist(guard, hoop) > toHoop + 2 || dist(guard, p) > 12);
   const canCut = state.tick >= cutUntil + 50 && toHoop < 60 && Math.abs(handler.x - hoop.x) < 55;
   if (canCut && (guardLost || ctx.rand() < 0.012)) state.cuts[p.id] = state.tick + 55;
-  const side = handler.y < 50 ? 1 : -1;
+  // A human's small center-lane corrections should not make the passing
+  // outlet cross the paint repeatedly. Hold the current wing in the middle
+  // corridor; switch to the weak side when the handler commits to a wing.
+  const inMiddle = Math.abs(handler.y - 50) <= 8;
+  const humanHandler = match.humanPlayerIds?.includes(handler.id);
+  const side = humanHandler && inMiddle && (handler.x - 100) * dir > 0 && Math.abs(p.y - 50) > 2
+    ? (p.y < 50 ? -1 : 1)
+    : (handler.y < 50 ? 1 : -1);
   if (state.tick < (state.cuts[p.id] ?? 0)) return move(p, { x: hoop.x - dir * 6, y: 50 + side * 6 }, true);
 
   if (match.shotClock < 5) return move(p, inCourt(court, towards(handler, hoop, -12)), false);
