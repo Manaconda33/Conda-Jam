@@ -950,9 +950,39 @@ function checkPressureOutletPass(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #174 installs exact jumper-gather-brake scope on shipped pressure outlet pass.
+const release171='aa5506c2ef9c7d1a26e9dd9b634f082373b23c58';
+const jumperGatherBrakeHead='5848078e6ef12eafd733f30e554abc3f541ce618';
+const jumperGatherBrakeFiles={
+ 'src/core/ai.js':{before:'1a7e9a90d919de995ef432b4e46fd984780f1187',after:'7b0e0e17553b725a95a0f64e692e3a83580a0bc1'}
+};
+function checkJumperGatherBrake(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkPressureOutletPass(repo,'e5c6bc04cea21908c3ee11bea3a2863f398a64a1',
+   '1a5904abac68ea8dd6a23a9ebaa5a9607cb4c682',release171);
+ fail(repo.tree(release171)==='0f7cfd12af88b09e20c34bdae6c2b02f45a61f73','wrong #171 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release171,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(jumperGatherBrakeHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===jumperGatherBrakeHead&&source?.length===1&&source[0]===release171&&
+   repo.tree(jumperGatherBrakeHead)==='d27a182fcd4d35f87ca94a9e5defd16d184feb52','wrong #173 ancestry or tree');
+ exactChanges(repo.changes(release171,jumperGatherBrakeHead),jumperGatherBrakeFiles);
+ exactChanges(repo.changes(base,tip),jumperGatherBrakeFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release171){
+    fail(String(number)==='174','only jumper-gather-brake policy PR #174 is eligible');
+    checkJumperGatherBrake(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:false};
+  }
+  if(head===jumperGatherBrakeHead){
+    fail(String(number)==='173','only jumper-gather-brake PR #173 is eligible');
+    checkJumperGatherBrake(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true};
+  }
   if(base===release169){
     fail(String(number)==='172','only pressure-outlet-pass policy PR #172 is eligible');
     checkPressureOutletPass(repo,'HEAD',head);
@@ -1332,6 +1362,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release171||head===jumperGatherBrakeHead){
+    checkJumperGatherBrake(repo,base===release171?'HEAD':base);
+    return true;
+  }
   if(base===release169||head===pressureOutletPassHead){
     checkPressureOutletPass(repo,base===release169?'HEAD':base);
     return true;
@@ -1497,7 +1531,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const pressureOutletPass=head===pressureOutletPassHead,clutchContestedGather=head===clutchContestedGatherHead||base===release169||pressureOutletPass;
+  const jumperGatherBrake=head===jumperGatherBrakeHead,pressureOutletPass=head===pressureOutletPassHead||base===release171||jumperGatherBrake;
+  const clutchContestedGather=head===clutchContestedGatherHead||base===release169||pressureOutletPass;
   const clutchScoreSelection=head===clutchScoreSelectionHead||base===release167||clutchContestedGather;
   const deepShotFrame=head===deepShotFrameHead||base===release165||clutchScoreSelection;
   const latePossessionShot=head===latePossessionShotHead||base===release163||deepShotFrame;
@@ -1532,10 +1567,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.jumperGatherBrake&&Object.hasOwn(jumperGatherBrakeFiles,path)){
+    fail(head===jumperGatherBrakeFiles[path].after,'unreviewed jumper gather brake object '+path);
+    head=jumperGatherBrakeFiles[path].before;
+  }
   if(era.pressureOutletPass&&Object.hasOwn(pressureOutletPassFiles,path)){
     fail(head===pressureOutletPassFiles[path].after,'unreviewed pressure outlet pass object '+path);
     head=pressureOutletPassFiles[path].before;
