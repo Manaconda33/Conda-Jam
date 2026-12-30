@@ -648,9 +648,39 @@ function checkChampionship(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #144 installs exact shot-timing scope on shipped championship.
+const release141='615b899c01fad3c8ae277687eda13a971be58b08';
+const shotTimingHead='28e6d8808055539ae08aa887a2c330e3f2d3f1d7';
+const shotTimingFiles={
+ 'src/render/possession.js':{before:'ab97ec1823ff8572dede5214d6a0ed2c9e855788',after:'1627a77e2552afd596febc18257b4b6495720988'}
+};
+function checkShotTiming(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkChampionship(repo,'72a175be663b3c59e0a3a428009d4b7c2787c25e',
+   '5dbcfde59953bbeebd8257f1a7f8f362aa68bf4d',release141);
+ fail(repo.tree(release141)==='d80c68dfa297b9437e5c30208604e1a472a0eced','wrong #141 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release141,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(shotTimingHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===shotTimingHead&&source?.length===1&&source[0]===release141&&
+   repo.tree(shotTimingHead)==='b5d92080aa0352a289f4e7c042c46b1b78e0998b','wrong #143 ancestry or tree');
+ exactChanges(repo.changes(release141,shotTimingHead),shotTimingFiles);
+ exactChanges(repo.changes(base,tip),shotTimingFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release141){
+    fail(String(number)==='144','only shot-timing policy PR #144 is eligible');
+    checkShotTiming(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:false};
+  }
+  if(head===shotTimingHead){
+    fail(String(number)==='143','only shot-timing PR #143 is eligible');
+    checkShotTiming(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true};
+  }
   if(base===release139){
     fail(String(number)==='142','only series-championship policy PR #142 is eligible');
     checkChampionship(repo,'HEAD',head);
@@ -880,6 +910,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release141||head===shotTimingHead){
+    checkShotTiming(repo,base===release141?'HEAD':base);
+    return true;
+  }
   if(base===release139||head===championshipHead){
     checkChampionship(repo,base===release139?'HEAD':base);
     return true;
@@ -985,7 +1019,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const championship=head===championshipHead,looseContrast=head===looseContrastHead||base===release139||championship;
+  const shotTiming=head===shotTimingHead,championship=head===championshipHead||base===release141||shotTiming;
+  const looseContrast=head===looseContrastHead||base===release139||championship;
   const series=head===seriesHead||base===release137||looseContrast;
   const contactIdentity=head===contactIdentityHead||base===release135||series;
   const contactVisual=head===contactVisualHead||base===release133||contactIdentity;
@@ -1005,10 +1040,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.shotTiming&&Object.hasOwn(shotTimingFiles,path)){
+    fail(head===shotTimingFiles[path].after,'unreviewed shot timing object '+path);
+    head=shotTimingFiles[path].before;
+  }
   if(era.championship&&Object.hasOwn(championshipFiles,path)){
     fail(head===championshipFiles[path].after,'unreviewed championship object '+path);
     head=championshipFiles[path].before;
