@@ -1030,9 +1030,39 @@ function checkCarrierTurn(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #182 installs exact blocked-dunk deflection rendering scope.
+const release179='2179fc0c9b1b7a06a22b45b4284a27d01023a767';
+const deflectionTrailHead='bcd64da6a4288d7a9d2cf6dce7977142de82329f';
+const deflectionTrailFiles={
+ 'src/main.js':{before:'a722b0cda59108c8e2290c1194aaba884a904aeb',after:'3dfedcc6235cf46d0e35f8624084450699445a8b'}
+};
+function checkDeflectionTrail(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkCarrierTurn(repo,'8e675f5feeaa0502b81b33d1dfd01cf76444f29b',
+   '4b42a1c51c8ff33279e6f577b615042981a60c0b',release179);
+ fail(repo.tree(release179)==='d5a93e4949c331d9d3fcd4edddd0928e49526955','wrong #179 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release179,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(deflectionTrailHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===deflectionTrailHead&&source?.length===1&&source[0]===release179&&
+   repo.tree(deflectionTrailHead)==='e762b196e3d76897b7513a9258a418ef600a1c51','wrong #181 ancestry or tree');
+ exactChanges(repo.changes(release179,deflectionTrailHead),deflectionTrailFiles);
+ exactChanges(repo.changes(base,tip),deflectionTrailFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release179){
+    fail(String(number)==='182','only deflection-trail policy PR #182 is eligible');
+    checkDeflectionTrail(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:false};
+  }
+  if(head===deflectionTrailHead){
+    fail(String(number)==='181','only deflection-trail PR #181 is eligible');
+    checkDeflectionTrail(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true};
+  }
   if(base===release177){
     fail(String(number)==='180','only carrier-turn policy PR #180 is eligible');
     checkCarrierTurn(repo,'HEAD',head);
@@ -1452,6 +1482,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release179||head===deflectionTrailHead){
+    checkDeflectionTrail(repo,base===release179?'HEAD':base);
+    return true;
+  }
   if(base===release177||head===carrierTurnHead){
     checkCarrierTurn(repo,base===release177?'HEAD':base);
     return true;
@@ -1633,7 +1667,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const carrierTurn=head===carrierTurnHead,rimCloseout=head===rimCloseoutHead||base===release177||carrierTurn;
+  const deflectionTrail=head===deflectionTrailHead,carrierTurn=head===carrierTurnHead||base===release179||deflectionTrail;
+  const rimCloseout=head===rimCloseoutHead||base===release177||carrierTurn;
   const defensiveSwitches=head===defensiveSwitchesHead||base===release175||rimCloseout;
   const jumperGatherBrake=head===jumperGatherBrakeHead||base===release173||defensiveSwitches;
   const pressureOutletPass=head===pressureOutletPassHead||base===release171||jumperGatherBrake;
@@ -1672,10 +1707,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.deflectionTrail&&Object.hasOwn(deflectionTrailFiles,path)){
+    fail(head===deflectionTrailFiles[path].after,'unreviewed deflection trail object '+path);
+    head=deflectionTrailFiles[path].before;
+  }
   if(era.carrierTurn&&Object.hasOwn(carrierTurnFiles,path)){
     fail(head===carrierTurnFiles[path].after,'unreviewed carrier turn object '+path);
     head=carrierTurnFiles[path].before;
