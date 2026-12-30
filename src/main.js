@@ -1286,6 +1286,16 @@ function drawBall(b){
       stageBallLiftMemo.set(b,{carrier:owner.id,lift:(groundY-y)/sizeScale,shift:sx-x});
     }
     const spin=(b.mode==='shot'||b.mode==='pass')?b.x*.18:b.z*.8;
+    if(b.mode==='loose'){
+      // Steady contrast brackets preserve the exact rendered ball centre and seams.
+      // No pulsing, flash or additional position cue; disappear on possession.
+      ctx.save();ctx.lineCap='round';ctx.beginPath();
+      const edge=r+3.2;
+      ctx.arc(sx,y,edge,-2.9,-1.6);ctx.moveTo(sx+Math.cos(.24)*edge,y+Math.sin(.24)*edge);
+      ctx.arc(sx,y,edge,.24,1.54);
+      ctx.strokeStyle='#241729';ctx.lineWidth=3.4;ctx.stroke();
+      ctx.strokeStyle='#ffefc8';ctx.lineWidth=1.35;ctx.stroke();ctx.restore();
+    }
     paintBall(ctx,sx,y,r,spin);
     return;
   }
