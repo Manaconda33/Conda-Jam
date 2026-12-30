@@ -548,9 +548,39 @@ function checkRunback(repo,base,expectedHead,tip='HEAD'){
   return update;
 }
 
+// #134 installs the exact visual contact verifier on the shipped runback release.
+const release131='1593375fdc0c18ccf9828e49ddfcf71cf3f87d56';
+const contactVisualHead='05a6288ba2de8eae09cdfd3c9fca8bc215de7871';
+const contactVisualFiles={
+ 'src/main.js':{before:'c61060415aea37f909fc2e1e869b4b2c1524caa3',after:'1fea549e84e61e27b2ff181eea710c9139a8c65f'}
+};
+function checkContactVisual(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkRunback(repo,'c7d994813afd3cffff422d9c5b47ab97619be510',
+   '9f2d6b094aedbda16e385f37f41caceb82293565',release131);
+ fail(repo.tree(release131)==='1f8444fceef3beb29d302e2754d7c9efdfaaf57a','wrong #131 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release131,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(contactVisualHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===contactVisualHead&&source?.length===1&&source[0]===release131&&
+   repo.tree(contactVisualHead)==='618f44cad25e93086a43765e085e30d5e059c9fc','wrong #133 ancestry or tree');
+ exactChanges(repo.changes(release131,contactVisualHead),contactVisualFiles);
+ exactChanges(repo.changes(base,tip),contactVisualFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release131){
+    fail(String(number)==='134','only contact-visual policy PR #134 is eligible');
+    checkContactVisual(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:false};
+  }
+  if(head===contactVisualHead){
+    fail(String(number)==='133','only contact-visual PR #133 is eligible');
+    checkContactVisual(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true};
+  }
   if(base===release128){
     fail(String(number)==='132','only runback policy PR #132 is eligible');
     checkRunback(repo,'HEAD',head);
@@ -730,6 +760,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release131||head===contactVisualHead){
+    checkContactVisual(repo,base===release131?'HEAD':base);
+    return true;
+  }
   if(base===release128||head===runbackHead){
     checkRunback(repo,base===release128?'HEAD':base);
     return true;
@@ -815,7 +849,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const runback=head===runbackHead,landscape=head===landscapeHead||base===release128||runback;
+  const contactVisual=head===contactVisualHead,runback=head===runbackHead||base===release131||contactVisual;
+  const landscape=head===landscapeHead||base===release128||runback;
   const contactAudio=head===contactAudioHead||base===release126||base===installed129||landscape;
   const final=head===finalHead||base===release124||contactAudio;
   const contest=head===contestHead||base===release122||final;
@@ -830,10 +865,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.contactVisual&&Object.hasOwn(contactVisualFiles,path)){
+    fail(head===contactVisualFiles[path].after,'unreviewed visual-contact object '+path);
+    head=contactVisualFiles[path].before;
+  }
   if(era.runback&&Object.hasOwn(runbackFiles,path)){
     fail(head===runbackFiles[path].after,'unreviewed runback object '+path);
     head=runbackFiles[path].before;
