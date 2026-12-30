@@ -303,6 +303,16 @@ function handlerInput(ctx, match, state, p, tuning) {
   const inRange = Math.abs(hoop.x - p.x) < profile.shotDistance;
   // Take the shot only when it beats the drive or the extra pass.
   const worthIt = myValue >= threshold && myValue >= alternative - 0.1;
+  // Existing perimeter specialists should recognize a clean look before a
+  // generic downhill probe carries them across the arc. Do not invent stats,
+  // improve make odds, steal a human input, or override a better prior pass.
+  const specialist = p.shoot >= 88 && p.shoot - p.dunk >= 15;
+  const cleanThree = specialist && settled && inRange && myValue >= Math.max(1.32,alternative-.28) &&
+    !p.animation?.action && !match.practice && match.difficulty !== 'Rookie' &&
+    match.clock > 8 && match.shotClock > 8 && open >= 12 &&
+    Math.abs(hoop.x - p.x) <= 56 && toHoop < 67 &&
+    ctx.scoreValue({ ...p, x: p.x + dir * (2.5+Math.max(0,dir*p.vx)*7) }, p.team) === 3;
+  if (cleanThree) return { ...out, shootPressed: rand() < Math.max(profile.openShotChance, .42) };
   if (settled && inRange && (urgent || (worthIt && rand() < profile.openShotChance))) return { ...out, shootPressed: true };
 
   // Movement: attack an open lane, otherwise probe for an angle.
