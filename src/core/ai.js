@@ -373,6 +373,15 @@ function offBallInput(ctx, match, state, p, tuning) {
   // stable wide safety valve, rather than cutting through the new lane.
   // The primary defender can rotate onto the outlet; no guaranteed pass.
   const assault=handler.arcadeAttack;
+  // When a second lane opens, a same-side CPU partner clears to the wide
+  // corner instead of running back through the carrier's new side-step.
+  // If already on the weak side, provide a trailing outlet. Both relocate
+  // using normal movement; a human teammate is never overridden.
+  if(assault?.earned&&(assault.counterUsed||assault.read?.counterSide)&&['counterPlant','counterSlide','exit','drive','contained'].includes(assault.phase)&&match.shotClock>4&&!match.practice){
+    const attackSide=assault.counterUsed?assault.side:assault.read.counterSide,side=Math.abs(p.y-50)>5?(p.y<50?-1:1):-attackSide;
+    if(side===attackSide){const support=inCourt(court,{x:hoop.x-dir*15,y:50+side*43});return move(p,support,dist(p,support)>6);}
+    if(assault.counterUsed){const support=inCourt(court,{x:assault.counterOriginX-dir*17,y:50+side*39});return move(p,support,dist(p,support)>6);}
+  }
   if(assault?.earned&&(assault.phase==='exit'||assault.phase==='drive'||assault.phase==='contained')&&match.shotClock>4&&!match.practice){
     if(!assault.outlet){const side=Math.abs(p.y-50)>5?(p.y<50?-1:1):-assault.side;assault.outlet=inCourt(court,{x:hoop.x-dir*(p.shoot>=80?42:33),y:50+side*40});}
     return move(p,assault.outlet,dist(p,assault.outlet)>6);
