@@ -178,6 +178,7 @@ supportingPortraitAtlas.addEventListener('load',()=>{$('game').dataset.supportPo
 function updateRunArtStatus(){if([captainRunAtlas,supportingRunAtlas,captainRunAtlas2,supportingRunAtlas2,captainRunAtlas3,supportingRunAtlas3].every(atlas=>atlas.naturalWidth))$('game').dataset.runArt='generated-4-frame-105-athlete-run-cycles'}
 [captainRunAtlas,supportingRunAtlas,captainRunAtlas2,supportingRunAtlas2,captainRunAtlas3,supportingRunAtlas3].forEach(atlas=>atlas.addEventListener('load',updateRunArtStatus));
 const safeStore={get(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}};
+let runbackSeries=null;
 let match=null,raf=0,last=0,accumulator=0,controlled=[],keyboardPlayers=[],camX=100,stageViewDirection=1,mode='menu',practice=false,musicVolume=.55,effectsVolume=.55,screenShake=true,reducedFlash=false,audioCaptions=true,teamMarkers=false,textSize=100,cameraZoom=100,touchMode='buttons', campaign=false,tournamentMode=false, audio=null, ui={};
 const diagnostics=createDebugDiagnostics({enabled:new URLSearchParams(location.search).get('debug')==='1'});
 // Issue #4 stage work is now the default gameplay renderer. Keep the previous
@@ -402,13 +403,17 @@ function scheduleArcadeMusic(){if(!audio||audio.state!=='running')return;const h
 function startArcadeMusic(){try{ensureAudio();if(ui.musicTimer)return;ui.musicStep=0;ui.musicNext=audio.currentTime+.04;scheduleArcadeMusic();ui.musicTimer=setInterval(scheduleArcadeMusic,25)}catch{}}
 function stopArcadeMusic(){if(ui.musicTimer){clearInterval(ui.musicTimer);ui.musicTimer=null}}
 function pauseArcadeAudio(paused){if(!audio)return;if(paused&&!ui.audioPaused){ui.audioPaused=true;audio.suspend().catch(()=>{})}else if(!paused&&ui.audioPaused){ui.audioPaused=false;audio.resume().catch(()=>{})}}
-function beginMatch(options={}){if(homeSelect.value===awaySelect.value){eventText('Choose two different franchises for this matchup.');awaySelect.focus();return;}releaseStick();setFinalControls(false);save();practice=Boolean(options.practice);campaign=Boolean(options.campaign);tournamentMode=Boolean(options.tournament);const home=teamById(homeSelect.value),away=teamById(awaySelect.value);match=createMatch({quarterSeconds:Number($('quarter').value),seed:Date.now()&0xffffffff,home,away,homePartnerId:homeLineup.value,awayPartnerId:awayLineup.value,difficulty:$('difficulty').value});match.teamNames=[home.name,away.name];loadProductionSprites([...home.roster,...away.roster]);match.practice=practice;if(practice)match.clock=9999;keyboardPlayers=[match.players[0].id];if($('two-players').checked)keyboardPlayers.push(match.players[$('same-team').checked?1:2].id);controlled=[...keyboardPlayers];ui.gamepadIds=new Map();ui.gpPending=new Map();ui.gamepadOnly=false;mode='game';screenStart.classList.add('hidden');screenGame.classList.remove('hidden');document.querySelector('.touch-controls').classList.toggle('practice-mode',practice);$('game').focus();refreshControlHints();if(practice)$('game-controls-hint').textContent+=' · R RESET BALL';last=0;accumulator=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);startArcadeMusic();tone(620,.13,'square',.1);}
+function beginMatch(options={}){if(homeSelect.value===awaySelect.value){eventText('Choose two different franchises for this matchup.');awaySelect.focus();return;}releaseStick();setFinalControls(false);save();practice=Boolean(options.practice);campaign=Boolean(options.campaign);tournamentMode=Boolean(options.tournament);const home=teamById(homeSelect.value),away=teamById(awaySelect.value);
+  const rivalry=home.id+'|'+away.id;
+  if(practice||campaign||tournamentMode)runbackSeries=null;
+  else if(!options.rematch||runbackSeries?.rivalry!==rivalry)runbackSeries={rivalry,wins:[0,0]};
+  match=createMatch({quarterSeconds:Number($('quarter').value),seed:Date.now()&0xffffffff,home,away,homePartnerId:homeLineup.value,awayPartnerId:awayLineup.value,difficulty:$('difficulty').value});match.teamNames=[home.name,away.name];loadProductionSprites([...home.roster,...away.roster]);match.practice=practice;if(practice)match.clock=9999;keyboardPlayers=[match.players[0].id];if($('two-players').checked)keyboardPlayers.push(match.players[$('same-team').checked?1:2].id);controlled=[...keyboardPlayers];ui.gamepadIds=new Map();ui.gpPending=new Map();ui.gamepadOnly=false;mode='game';screenStart.classList.add('hidden');screenGame.classList.remove('hidden');document.querySelector('.touch-controls').classList.toggle('practice-mode',practice);$('game').focus();refreshControlHints();if(practice)$('game-controls-hint').textContent+=' · R RESET BALL';last=0;accumulator=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);startArcadeMusic();tone(620,.13,'square',.1);}
 $('play').addEventListener('click',()=>beginMatch());$('practice').addEventListener('click',()=>beginMatch({practice:true}));
 $('settings').addEventListener('click',()=>$('settings-dialog').showModal());$('campaign').addEventListener('click',()=>showCampaign());
 $('reset-progress').addEventListener('click',()=>{if(!window.confirm('Reset the saved season, cup bracket, team standings, and player career records on this device? Settings and controls will stay saved.'))return;saved.season=createSeason(homeSelect.value);saved.tournament=null;saved.leagueRecords=createLeagueTable(teams);saved.careerRecords=createCareerRecords(teams);refreshTeamRecords();save();eventText('Saved records reset.');});
 $('standings').addEventListener('click',()=>{const list=$('standings-list');list.replaceChildren();rankLeague(saved.leagueRecords,teams).forEach((row,index)=>{const item=document.createElement('li'),diff=row.pointDifferential>0?`+${row.pointDifferential}`:String(row.pointDifferential);item.textContent=`${String(index+1).padStart(2,'0')}  ${row.teamName}  ${row.wins}-${row.losses}  PF ${row.pointsFor}  PA ${row.pointsAgainst}  ${diff}`;list.append(item)});$('standings-dialog').showModal()});
 $('careers').addEventListener('click',()=>{const list=$('career-list');list.replaceChildren();const leaders=rankCareerLeaders(saved.careerRecords,teams);if(!leaders.length){const empty=document.createElement('li');empty.className='career-empty';empty.textContent='No completed games yet. Play a full game to start the records.';list.append(empty)}else leaders.forEach((row,index)=>{const item=document.createElement('li');item.className='career-leader';const heading=document.createElement('div');heading.className='career-heading';const rank=document.createElement('span');rank.className='career-rank';rank.textContent=String(index+1).padStart(2,'0');const name=document.createElement('strong');name.className='career-name';name.textContent=row.name;const team=document.createElement('span');team.className='career-team';team.textContent=row.team;heading.append(rank,name,team);const stats=document.createElement('div');stats.className='career-stats';[['PTS',row.points],['DUNK',row.dunks],['AST',row.assists],['REB',row.rebounds],['GP',row.games]].forEach(([label,value])=>{const stat=document.createElement('span');stat.className='career-stat';const amount=document.createElement('b');amount.textContent=String(value);const caption=document.createElement('small');caption.textContent=label;stat.append(amount,caption);stats.append(stat)});item.append(heading,stats);list.append(item)});$('career-dialog').showModal()});
-function returnToTeamSelect(){releaseStick();setFinalControls(false);cancelAnimationFrame(raf);stopArcadeMusic();mode='menu';screenGame.classList.add('hidden');screenStart.classList.remove('hidden');save();}
+function returnToTeamSelect(){releaseStick();setFinalControls(false);runbackSeries=null;cancelAnimationFrame(raf);stopArcadeMusic();mode='menu';screenGame.classList.add('hidden');screenStart.classList.remove('hidden');save();}
 function closeQuitPrompt(){const dialog=$('quit-dialog');if(dialog.open)dialog.close();if(match){match.pause=false;pauseArcadeAudio(false);$('game').focus();}}
 function setFinalControls(visible){
   const frame=screenGame.querySelector('.arcade-frame');
@@ -424,13 +429,20 @@ function setFinalControls(visible){
     $('final-score').textContent=match.score.join(' – ');
     const top=[...(match.playerBox??[]),...match.players].reduce((leader,p)=>!leader||(p.points??0)>(leader.points??0)?p:leader,null);
     $('final-leader').textContent=top?`SCORING LEADER · ${top.name} · ${top.points??0} PTS`:'';
+    const series=$('final-series');series.classList.toggle('hidden',!runbackSeries);
+    if(runbackSeries){
+      const wins=runbackSeries.wins;wins[match.winner]++;
+      const lead=wins[0]===wins[1]?'SERIES TIED':match.teamNames[wins[0]>wins[1]?0:1]+' LEAD';
+      const tally=wins[0]>=wins[1]?wins:[wins[1],wins[0]];
+      series.textContent=`RUNBACK · ${lead} ${tally.join('–')} · GAME ${wins[0]+wins[1]+1} NEXT`;
+    }
   }
 }
 function continueAfterFinal(){
   if(mode!=='game'||match?.phase!=='final'||!match.recordsRecorded)return;
   if(campaign){returnToTeamSelect();showCampaign();}
   else if(tournamentMode){returnToTeamSelect();showTournament();}
-  else beginMatch({practice});
+  else beginMatch({practice,rematch:true});
 }
 $('final-action').addEventListener('click',continueAfterFinal);
 $('back-menu').addEventListener('click',()=>{if(match&&match.phase!=='final'){$('quit-dialog').showModal();match.pause=true;pauseArcadeAudio(true);return;}returnToTeamSelect();});
