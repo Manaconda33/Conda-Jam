@@ -42,7 +42,7 @@ export function createInput(playerId, values = {}) {
 }
 
 function createPlayer(athlete, team, n, center) {
-  return { id: athlete?.id ?? `p${team}-${n}`, name: athlete?.name ?? (team === 0 ? ['Rookie','Sidekick'][n] : ['CPU Ace','CPU Wing'][n]), team, x: center + n * (team === 0 ? 28 : -28), y: 35 + n * 30, vx: 0, vy: 0, z: 0, vz: 0, speed: .09 + ((athlete?.stats?.speed ?? 78) / 99) * .09, shoot: athlete?.stats?.three ?? 78, dunk: athlete?.stats?.dunk ?? 75, block: athlete?.stats?.block ?? 75, steal: athlete?.stats?.steal ?? 75, strength: athlete?.stats?.strength ?? 75, hasBall: false, stamina: 100, charge: 0, stun: 0, anim: 'idle', animation: { clip: 'idle', tick: 0 }, poseFrames:0, points: 0, fga: 0, fgm: 0, threeAttempts: 0, threeMakes: 0, dunks:0, assists: 0, rebounds: 0, steals: 0, blocks: 0, turnovers:0, knockdowns: 0, fires: 0, fireGoals: 0, madeRun: 0, highestStreak:0, onFire: false, facing: team === 0 ? 1 : -1 };
+  return { id: athlete?.id ?? `p${team}-${n}`, name: athlete?.name ?? (team === 0 ? ['Rookie','Sidekick'][n] : ['CPU Ace','CPU Wing'][n]), team, ...(athlete?.archetype?{archetype:athlete.archetype}:{}), x: center + n * (team === 0 ? 28 : -28), y: 35 + n * 30, vx: 0, vy: 0, z: 0, vz: 0, speed: .09 + ((athlete?.stats?.speed ?? 78) / 99) * .09, shoot: athlete?.stats?.three ?? 78, dunk: athlete?.stats?.dunk ?? 75, block: athlete?.stats?.block ?? 75, steal: athlete?.stats?.steal ?? 75, strength: athlete?.stats?.strength ?? 75, hasBall: false, stamina: 100, charge: 0, stun: 0, anim: 'idle', animation: { clip: 'idle', tick: 0 }, poseFrames:0, points: 0, fga: 0, fgm: 0, threeAttempts: 0, threeMakes: 0, dunks:0, assists: 0, rebounds: 0, steals: 0, blocks: 0, turnovers:0, knockdowns: 0, fires: 0, fireGoals: 0, madeRun: 0, highestStreak:0, onFire: false, facing: team === 0 ? 1 : -1 };
 }
 
 function heldBallPoint(player){
@@ -118,6 +118,7 @@ function rand(match) {
 function playerById(match, id) { return match.players.find(p => p.id === id); }
 function releaseOwner(match) { for (const p of match.players) p.hasBall = false; match.ball.ownerId = null; }
 function giveBall(match, player, announce = '', preserveAssist = false) {
+  delete match.ball.signatureLead;
   const contest=match.ball.mode==='loose'?match.arcadeLoose:null,previousTeam=match.possession,remainingClock=match.shotClock;
   const passer=match.ball.mode==='pass'?playerById(match,match.ball.lastTouch):null;
   const touch=playerById(match,match.ball.lastTouch),takeaway=player.team!==previousTeam&&(Boolean(contest)||Boolean(passer&&passer.team!==player.team)||match.ball.mode==='loose'&&touch?.team===player.team);
@@ -228,7 +229,8 @@ function makeShot(match, player, chargeFrames = 0) {
   match.shotClock = 24;
 }
 
-function passBall(match, player, turbo, alleyOop = false) {
+function passBall(match, player, turbo, alleyOop = false, signature = false) {
+  delete match.ball.signatureLead;
   const mates = match.players.filter(p => p.team === player.team && p.id !== player.id);
   const target = mates.sort((a,b) => hypot(a.x-player.x,a.y-player.y)-hypot(b.x-player.x,b.y-player.y))[0];
   if (!target) return;
@@ -255,6 +257,14 @@ function passBall(match, player, turbo, alleyOop = false) {
       const t=clamp(Math.hypot(x-releaseX,y-player.y)/2.25,7,29);
       transition.lead={x,y,targetId:target.id,age:0};
       match.ball.vx=(x-releaseX)/t;match.ball.vy=(y-player.y)/t;match.ball.vz=(1.5-releaseZ+.026*t*(t-1)/2)/t;
+    }else if(signature&&player.stamina>=8&&advance>7&&advance<60&&target.vx*dir>.18&&target.stun===0){
+      // Lead the real moving receiver, not a homing projectile. A defender
+      // can still cross or intercept the actual trajectory.
+      const t=clamp(d/2.25,7,28),lead=clamp(t*1.25,5,20);
+      const x=clamp(target.x+target.vx*lead,COURT.minX+2,COURT.maxX-2),y=clamp(target.y+target.vy*lead,COURT.minY+2,COURT.maxY-2);
+      const ax=x-releaseX,ay=y-player.y,l2=ax*ax+ay*ay||1;
+      const blocked=match.players.some(q=>q.team!==player.team&&!q.stun&&[0,4,8].some(n=>{const dx=q.x+q.vx*n-releaseX,dy=q.y+q.vy*n-player.y,z=(dx*ax+dy*ay)/l2;return z>0&&z<1.04&&Math.hypot(dx-z*ax,dy-z*ay)<4.8;}));
+      if(!blocked){const flight=clamp(Math.hypot(ax,ay)/2.35,7,29);player.stamina-=7;match.ball.signatureLead={targetId:target.id,x,y};match.ball.vx=ax/flight;match.ball.vy=ay/flight;match.ball.vz=(1.5-releaseZ+.026*flight*(flight-1)/2)/flight;}
     }
   }
   event(match, `${player.name} ${turbo ? 'fires a laser pass' : 'passes'}`);
@@ -266,11 +276,13 @@ function actions(match, inputMap) {
     const offense = p.team === match.possession;
     if(p.stun>0 || p.animation?.action)continue;
     if (p.hasBall && offense) {
-      if (inp.passPressed) { p.charge=0;queueAction(p,passClip(inp),{kind:'pass',turbo:inp.turbo,alleyOop:inp.alleyOop??inp.turbo}); continue; }
+      if (inp.passPressed) { p.charge=0;queueAction(p,passClip(inp),{kind:'pass',turbo:inp.turbo,alleyOop:inp.alleyOop??inp.turbo,...(p.archetype==='passing'&&match.humanPlayerIds?.includes(p.id)&&!match.practice&&match.difficulty!=='Rookie'&&inp.turbo&&inp.x*(p.team===0?1:-1)>.5&&p.stamina>=18?{signature:true}:{})}); continue; }
       if(p.charge>0){if(inp.shootHeld){p.charge=Math.min(30,p.charge+1);p.anim='charge';continue;}const charge=p.charge;p.charge=0;
         const hoop = p.team === 0 ? COURT.hoops[1] : COURT.hoops[0];
         const skill=p.arcadeAttack,breakFinish=match.fastBreak?.team===p.team&&p.arcadeBreak?.active&&p.arcadeBreak.runAge>=3;
         const driveFinish=(skill?.phase==='drive'&&skill.earned&&skill.separated||breakFinish)&&hypot(hoop-p.x,50-p.y)<26&&p.vx*(p.team===0?1:-1)>.5;
+        const signature=signatureFinishRead(match,p,inp,hoop,driveFinish);
+        if(signature){queueDunk(match,p,inp,true,signature);continue;}
         const close = hypot(hoop-p.x,50-p.y) < 18 || driveFinish, toward = (hoop-p.x)*p.vx > 0.12;
         if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp,driveFinish); continue; }
         queueShot(p,inp,charge,close); continue;
@@ -280,6 +292,8 @@ function actions(match, inputMap) {
         const hoop = p.team === 0 ? COURT.hoops[1] : COURT.hoops[0];
         const skill=p.arcadeAttack,breakFinish=match.fastBreak?.team===p.team&&p.arcadeBreak?.active&&p.arcadeBreak.runAge>=3;
         const driveFinish=(skill?.phase==='drive'&&skill.earned&&skill.separated||breakFinish)&&hypot(hoop-p.x,50-p.y)<26&&p.vx*(p.team===0?1:-1)>.5;
+        const signature=signatureFinishRead(match,p,inp,hoop,driveFinish);
+        if(signature){queueDunk(match,p,inp,true,signature);continue;}
         const close = hypot(hoop-p.x,50-p.y) < 18 || driveFinish, toward = (hoop-p.x)*p.vx > 0.12;
         if (close && toward && p.dunk > 70 && (inp.turbo || p.vx > .1)) { queueDunk(match,p,inp,driveFinish); continue; }
         queueShot(p,inp,0,close); continue;
@@ -319,12 +333,18 @@ function startAnimation(p,clip,legacy=clip) {
 function queueAction(p,clip,action,legacy=clip){startAnimation(p,clip,legacy);p.animation.action=action;}
 function passClip(input){return ['pass','pass-overhead','pass-behind'].includes(input.passVariant)?input.passVariant:input.turbo||input.y<-.35?'pass-overhead':input.y>.35?'pass-behind':'pass';}
 function queueShot(p,input,charge,close){const clip=close?((input.layupVariant==='reverse'||(!input.layupVariant&&p.y>50))?'layup-reverse':'layup'):'shoot';queueAction(p,clip,{kind:'shot',charge},'shoot');p.animation.jump=true;p.z=p.vz=0;}
-function queueDunk(match,p,input={},driveFinish=false) {
+function signatureFinishRead(match,p,input,hoop,driveFinish){
+  const role=p.archetype,dir=p.team===0?1:-1,d=Math.hypot(hoop-p.x,50-p.y);
+  if(!['power','dunker'].includes(role)||driveFinish||match.practice||match.difficulty==='Rookie'||!match.humanPlayerIds?.includes(p.id)||input.dunkVariant||!input.turbo||p.stamina<24||p.dunk<80||d<18||d>(role==='dunker'?25:23)||p.vx*dir<Math.min(.45,p.speed*2)||input.x*dir<.65||!arcadeLaneOpen(match,p,dir*4,p.vy*3,3.8))return null;
+  return role;
+}
+function queueDunk(match,p,input={},driveFinish=false,signature=null) {
   // Rotate finishing styles independently of jump-shot attempts.
-  const variant=input.dunkVariant??dunkVariants[(match.nextDunkVariant??0)%dunkVariants.length];
-  if(!input.dunkVariant)match.nextDunkVariant=(match.nextDunkVariant??0)+1;
+  const variant=input.dunkVariant??(signature==='power'?'tomahawk':signature==='dunker'?'windmill':dunkVariants[(match.nextDunkVariant??0)%dunkVariants.length]);
+  if(signature)p.stamina-=15;
+  if(!input.dunkVariant&&!signature)match.nextDunkVariant=(match.nextDunkVariant??0)+1;
   const clip=variant.startsWith('alley-oop-')?variant:`dunk-${dunkVariants.includes(variant)?variant:'power'}`;
-  queueAction(p,clip,{kind:'dunk',startX:p.x,startY:p.y,...(driveFinish?{driveFinish:true,driveVX:p.vx,driveVY:p.vy}:{}),...(match.fastBreak?.team===p.team&&p.arcadeBreak?.used&&p.arcadeBreak.runAge>=3?{transitionFinish:true}:{})},'dunk');delete p.arcadeAttack;p.z=p.vz=p.vx=p.vy=0;
+  queueAction(p,clip,{kind:'dunk',startX:p.x,startY:p.y,...(driveFinish?{driveFinish:true,driveVX:p.vx,driveVY:p.vy}:{}),...(signature?{signature,signatureSide:Math.sign(p.vy)||Math.sign(p.y-50)||1}:{}),...(match.fastBreak?.team===p.team&&p.arcadeBreak?.used&&p.arcadeBreak.runAge>=3?{transitionFinish:true}:{})},'dunk');delete p.arcadeAttack;p.z=p.vz=p.vx=p.vy=0;
 }
 function scheduleCatch(match,p,clip,preserveAssist=false){
   if(p.animation?.action?.kind==='catch'||p.animation?.action?.awaitingCatch)return;
@@ -345,8 +365,9 @@ function dunkPose(p,action,clip,tick){
     const travelX=dir*Math.min(maxTravel,Math.max(0,action.driveVX*dir)*takeoff*.70),travelY=clamp(action.driveVY*takeoff*.70,-3,3);
     if(tick<=takeoff){const k=tick/takeoff;return {x:action.startX+travelX*k,y:clamp(action.startY+travelY*k,3,97),z:0};}
     const x=action.startX+travelX,y=action.startY+travelY;
+    const sweep=action.signature==='dunker'?action.signatureSide*3.6*Math.sin(progress*Math.PI):0;
     // Carry the player's chosen flank into the leap, then reach the rim.
-    return {x:x+(hoop-x)*progress,y:y+(50-y)*Math.pow(progress,1.45),z};
+    return {x:x+(hoop-x)*progress,y:y+(50-y)*Math.pow(progress,1.45)+sweep,z};
   }
   return {x:action.startX+(hoop-action.startX)*progress,y:action.startY+(50-action.startY)*progress,z};
 }
@@ -435,7 +456,7 @@ function advanceAnimations(match){
       }
       if(a.tick===finish){delete a.action;if(commitScore(match,{id:action.attemptId,team:p.team,playerId:p.id,points:2},{preserveAnimation:true})){a.celebrateAfterCompletion=true;if(action.driveFinish||action.transitionFinish)match.arcadeFinish={playerId:p.id,team:p.team,attemptId:action.attemptId,clip:a.clip,...(action.transitionFinish?{transition:true}:{})};}}
     } else if(action&&a.tick===anchorTick(a.clip,'release')){
-      delete a.action;if(action.kind==='shot')makeShot(match,p,action.charge);else passBall(match,p,action.turbo,action.alleyOop);
+      delete a.action;if(action.kind==='shot')makeShot(match,p,action.charge);else passBall(match,p,action.turbo,action.alleyOop,action.signature);
     }
     if(sampleAnimation(a.clip,a.tick).done&&!p.animation.action){const clip=a.celebrateAfterCompletion?'celebrate':p.hasBall?'idle-ball':'idle';startAnimation(p,clip,'idle');}
   }
@@ -502,16 +523,17 @@ function arcadeMove(match,p,inp){
   const mag=Math.hypot(inp.x,inp.y),ix=mag?inp.x/mag:0,iy=mag?inp.y/mag:0;
   if(!onBall){delete p.arcadeAttack;if(!p.hasBall||p.animation?.action)delete p.arcadeEscape;return false;}
   let a=p.arcadeAttack;
+  const speedSignature=p.archetype==='speed'&&match.difficulty!=='Rookie'&&p.stamina>=32&&ix*dir<-.32;
   const prior=p.arcadeContact,ready=(p.vx*dir>.08&&Math.hypot(p.vx,p.vy)>.18&&(p.vy*iy<-.025||Math.abs(p.vy)<.08))||(prior&&prior.x*dir>.4&&(prior.y*iy<-.3||Math.abs(prior.y)<.2));
-  if(!a&&!p.charge&&!inp.shootHeld&&!inp.shootPressed&&!p.arcadeCooldown&&inp.turbo&&p.stamina>=25&&mag>=.7&&Math.abs(iy)>=.72&&ready){
+  if(!a&&!p.charge&&!inp.shootHeld&&!inp.shootPressed&&!p.arcadeCooldown&&inp.turbo&&p.stamina>=25&&mag>=.7&&Math.abs(iy)>=(speedSignature?.70:.72)&&ready){
     const defenders=match.players.filter(d=>d.team!==p.team&&!d.stun&&d.z<.4).sort((d,e)=>Math.hypot(d.x-p.x,d.y-p.y)-Math.hypot(e.x-p.x,e.y-p.y));
     const d=defenders[0],gap=d&&Math.hypot(d.x-p.x,d.y-p.y),side=Math.sign(iy);
     if(d&&gap>=2.4&&gap<15&&(d.x-p.x)*dir>0&&p.y+side*18>5&&p.y+side*18<95){
       const oldLane=Math.sign(prior?.y||p.vy),straight=Math.abs(prior?.y??p.vy)<.08,committed=d.vy*oldLane>.045||d.vx*dir<-.09||(straight&&(Math.abs(d.vx)>.075&&d.vy*side<.05));
       const other=defenders.slice(1),covered=other.some(q=>Math.abs(q.x-p.x)<10&&(q.y-p.y)*side>0&&(q.y-p.y)*side<22);
       const lane=arcadeLaneOpen({...match,players:match.players.filter(q=>q.id!==d.id)},p,dir*2,side*15,4.3);
-      a=p.arcadeAttack={kind:'crossover',phase:'plant',age:0,phaseAge:0,side,dir,earned:committed&&!covered&&lane,originX:p.x,originY:p.y,guardId:d.id,initialGap:gap};
-      p.arcadeCooldown=95;p.stamina-=19;
+      a=p.arcadeAttack={kind:'crossover',phase:'plant',age:0,phaseAge:0,side,dir,earned:committed&&!covered&&lane,originX:p.x,originY:p.y,guardId:d.id,initialGap:gap,...(speedSignature?{signature:'speed'}:{})};
+      p.arcadeCooldown=95;p.stamina-=speedSignature?23:19;
       startAnimation(p,'dribble-run','run');p.animation.tick=Math.max(0,anchorTick('dribble-run','bounce')-4);
       if(a.earned&&!match.humanPlayerIds.includes(d.id))d.arcadeGuard=7;
     }
@@ -546,7 +568,7 @@ function arcadeMove(match,p,inp){
   }else if(a.phase==='cross'){
     if(iy*a.side<-.4){delete p.arcadeAttack;return false;}
     // Substantial authored lateral move: real world translation, eased in/out.
-    const t=a.phaseAge/10,pace=(1.25+.50*Math.sin(Math.PI*Math.min(1,t)))*(p.speed/.165);
+    const t=a.phaseAge/10,pace=(1.25+.50*Math.sin(Math.PI*Math.min(1,t)))*(p.speed/.165)*(a.signature==='speed'?1.25:1);
     p.vx=a.dir*(a.phaseAge<4?-.04:.10);p.vy=a.side*pace;
     if(!arcadeLaneOpen(match,p,p.vx,p.vy,4.2)){a.phase='contained';a.phaseAge=0;return false;}
     if(a.phaseAge>=10){a.phase='exit';a.phaseAge=0;}
@@ -627,25 +649,48 @@ export function protectionRead(match,p){
   return {guardId:g.id,ticks,ready:p.z<=.05&&!p.stun&&!p.animation?.action&&!p.charge&&!p.arcadeShield&&!p.shieldCooldown&&p.stamina>=16};
 }
 
+// Conservative, current-velocity read of the real release/flight corridor.
+// Not a promise of a catch: an athlete can change direction after the cue.
+export function outletLaneRead(match,carrier,target){
+  if(!carrier?.hasBall||!target||carrier.team!==target.team||match.ball.mode!=='carried'||match.practice||match.difficulty==='Rookie'||match.phase!=='playing'||match.scorePause||carrier.stun||target.stun)return null;
+  const dir=carrier.team===0?1:-1,advance=(target.x-carrier.x)*dir;
+  if(advance<7||advance>64||target.vx*dir<.15)return null;
+  const delay=anchorTick('pass-overhead','release'),start={x:carrier.x+carrier.facing*sampleBallForward('pass-overhead',delay,carrier.id),y:carrier.y};
+  const breaking=match.fastBreak?.team===carrier.team;
+  const dist=Math.hypot(target.x-start.x,target.y-start.y),travel=clamp(dist/(breaking?2.15:2.25),6,25),lead=delay+clamp(travel*(breaking?.66:1.25),4,20);
+  const leadX=clamp(target.x+target.vx*lead,2,198),leadY=clamp(target.y+target.vy*lead,2,98);
+  const dx=leadX-start.x,dy=leadY-start.y,flight=clamp(Math.hypot(dx,dy)/(breaking?2.25:2.35),7,29);
+  let clearance=99,blockerId=null,interceptX=null,interceptY=null;
+  for(const q of match.players.filter(q=>q.team!==carrier.team&&!q.stun)){
+    for(let i=1;i<=Math.ceil(flight);i++){
+      const u=clamp(i/flight,0,1),x=start.x+dx*u,y=start.y+dy*u,t=delay+i;
+      for(const n of [0,t]){
+        const qx=clamp(q.x+q.vx*n,0,200),qy=clamp(q.y+q.vy*n,0,100),gap=Math.hypot(x-qx,y-qy);
+        if(gap<clearance){clearance=gap;blockerId=q.id;interceptX=x;interceptY=y;}
+      }
+    }
+  }
+  return {startX:start.x,startY:start.y,leadX,leadY,clearance,blockerId,interceptX,interceptY,ticks:delay+flight};
+}
+
 // A body read is derived from actual geometry and commitment; it never
 // asserts a future catch/steal, mutates rules, or samples the RNG.
 export function actionBodyRead(match,p){
   if(!p||match.practice||match.difficulty==='Rookie'||match.phase!=='playing'||match.pause||match.scorePause||p.stun||p.z>.05||p.animation?.action||p.animation?.jump)return null;
   const carrier=match.players.find(q=>q.hasBall);
+  const signature=p.arcadeAttack;
+  if(p.hasBall&&signature?.earned&&signature.signature==='speed'&&['plant','cross','exit','drive'].includes(signature.phase))return {kind:signature.phase==='plant'?'signature-plant':signature.phase==='cross'?'signature-cut':'signature-drive',dir:signature.dir,side:signature.side,phaseAge:signature.phaseAge};
   const guard=carrier&&protectionRead(match,carrier);
   if(guard?.guardId===p.id)return {kind:'guard-ready',targetId:carrier.id,eligible:guard.ready,ticks:guard.ticks,side:p.arcadeSlide?.side??(Math.sign(carrier.y-p.y)||1),dir:carrier.team===0?1:-1};
   if(p.arcadeShield&&p.hasBall)return {kind:'shield',dir:p.arcadeShield.dir,side:p.arcadeShield.side,ticks:11-p.arcadeShield.age};
   const b=match.fastBreak;
-  if(!b||!carrier||carrier.team!==b.team||match.ball.mode!=='carried')return null;
-  const dir=b.team===0?1:-1;
-  if(p.team===b.team&&p!==carrier){
-    const advance=(p.x-carrier.x)*dir;if(advance<7||advance>64||p.vx*dir<.15)return null;
-    const start=heldBallPoint(carrier),travel=clamp(Math.hypot(p.x-start.x,p.y-start.y)/2.15,6,22),lead=clamp(travel*.66,4,14);
-    const x=clamp(p.x+p.vx*lead,2,198),y=clamp(p.y+p.vy*lead,2,98),dx=x-start.x,dy=y-start.y,l2=dx*dx+dy*dy||1;
-    const covered=match.players.some(q=>q.team!==b.team&&!q.stun&&[0,4,8].some(n=>{const qx=q.x+q.vx*n-start.x,qy=q.y+q.vy*n-start.y,t=(qx*dx+qy*dy)/l2;return t>0&&t<1.07&&Math.hypot(qx-t*dx,qy-t*dy)<5.4;}));
-    return {kind:covered?'outlet-covered':'outlet-ready',dir,side:Math.sign(p.y-carrier.y)||1,targetId:carrier.id};
+  if(!carrier||match.ball.mode!=='carried'||(b?.team!==carrier.team&&carrier.archetype!=='passing'))return null;
+  const dir=carrier.team===0?1:-1;
+  if(p.team===carrier.team&&p!==carrier){
+    const read=outletLaneRead(match,carrier,p);
+    if(read)return {kind:read.clearance<5.4?'outlet-covered':'outlet-ready',dir,side:Math.sign(p.y-carrier.y)||1,targetId:carrier.id};
   }
-  if(p.transitionRecovery&&p.team!==b.team)return {kind:'rim-recover',dir,side:Math.sign(p.y-50)||1};
+  if(p.transitionRecovery&&p.team!==carrier.team)return {kind:'rim-recover',dir,side:Math.sign(p.y-50)||1};
   return null;
 }
 

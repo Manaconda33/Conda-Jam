@@ -110,7 +110,8 @@ const contactImpactMemory=new WeakMap();
 const possessionRegainMemory=new WeakMap();
 let dunkScene=null;
 import { teams, validateLeague } from './content/teams.js';
-import { createMatch, createInput, stepMatch, substitutePlayer, resetPracticeBall, court, protectionRead, actionBodyRead } from './core/simulation.js';
+import { createMatch, createInput, stepMatch, substitutePlayer, resetPracticeBall, court, protectionRead, actionBodyRead, outletLaneRead } from './core/simulation.js';
+import {rigPoseBands} from './core/animation.js';
 import { createSeason, seasonOpponent, recordSeasonResult, seasonLength } from './core/season.js';
 import { musicStep } from './core/music.js';
 import { loadPreferences, preferenceStorageKey } from './core/preferences.js';
@@ -193,7 +194,7 @@ const rosterDirectory=new Map();for(let teamIndex=0;teamIndex<teams.length;teamI
 function syncLineup(teamSelect,lineupSelect,previousId=null){
   const roster=teamById(teamSelect.value).roster.slice(1),selected=lineupSelect.value||previousId;
   lineupSelect.replaceChildren();
-  for(const athlete of roster){const option=document.createElement('option');option.value=athlete.id;option.textContent=`${athlete.name} · OVR ${athlete.ovr}`;lineupSelect.append(option)}
+  for(const athlete of roster){const option=document.createElement('option');option.value=athlete.id;option.textContent=`${athlete.name} · ${athlete.archetype.toUpperCase()} · OVR ${athlete.ovr}`;lineupSelect.append(option)}
   lineupSelect.value=roster.some(p=>p.id===selected)?selected:roster[0]?.id??'';
 }
 for(const t of teams){const o=document.createElement('option');o.value=t.id;o.textContent=t.name;homeSelect.append(o);const a=o.cloneNode(true);awaySelect.append(a)}
@@ -288,7 +289,7 @@ function drawPortraitSignature(team,card){
 }
 function drawTeamCrest(team,canvas){const c=canvas.getContext('2d'),index=teams.indexOf(team);c.clearRect(0,0,32,32);if(teamCrestAtlas.complete&&teamCrestAtlas.naturalWidth){let col,row;if(index<7){col=index;row=0}else if(index<15){col=index-7;row=1}else if(index<23){col=index-15;row=2}else if(index<31){col=index-23;row=3}else{col=index-31;row=4}const cellWidth=teamCrestAtlas.naturalWidth/8,cellHeight=teamCrestAtlas.naturalHeight/5;c.imageSmoothingEnabled=false;c.drawImage(teamCrestAtlas,col*cellWidth,row*cellHeight,cellWidth,cellHeight,0,0,32,32);canvas.dataset.artSource='generated-atlas';return}c.fillStyle=team.colors[2];c.fillRect(1,1,30,30);c.strokeStyle=team.colors[1];c.lineWidth=2;c.strokeRect(1,1,30,30);c.fillStyle=team.colors[1];c.font='bold 18px monospace';c.textAlign='center';c.fillText(team.mascot[0],16,23);c.textAlign='left';canvas.dataset.artSource='procedural-fallback'}
 function updateTeamCards(){const home=teamById(homeSelect.value),away=teamById(awaySelect.value);drawCaptainCard(home,$('choose-home'));drawPortraitSignature(home,$('choose-home'));drawCaptainCard(away,$('choose-away'));drawPortraitSignature(away,$('choose-away'));}
-  for(const t of teams){const button=document.createElement('button');button.type='button';button.className='team-choice';button.dataset.teamId=t.id;const portrait=document.createElement('canvas');portrait.width=84;portrait.height=64;portrait.className='captain-portrait';const crest=document.createElement('canvas');crest.width=32;crest.height=32;crest.className='team-crest';const art=document.createElement('span');art.className='team-choice-art';art.append(portrait,crest);const name=document.createElement('b'),franchise=document.createElement('i'),roster=document.createElement('small');roster.className='roster-summary';roster.textContent=t.roster.map((athlete,index)=>`${index===0?'CAP':'P'+index} #${athlete.number} ${athlete.name} · ${athlete.ovr}`).join('\n');button.title=t.roster.map(athlete=>`#${athlete.number} ${athlete.name} · OVR ${athlete.ovr} · ${Object.entries(athlete.stats).map(([rating,value])=>`${rating==='three'?'3PT':rating.toUpperCase()} ${value}`).join(' / ')}`).join('\n');button.append(art,name,franchise,roster);drawCaptainCard(t,button);drawPortraitSignature(t,button);drawTeamCrest(t,crest);button.addEventListener('click',()=>{const select=pickingSide==='home'?homeSelect:awaySelect;select.value=t.id;syncLineup(select,pickingSide==='home'?homeLineup:awayLineup);save();updateTeamCards();teamDialog.close();});teamGrid.append(button)}
+  for(const t of teams){const button=document.createElement('button');button.type='button';button.className='team-choice';button.dataset.teamId=t.id;const portrait=document.createElement('canvas');portrait.width=84;portrait.height=64;portrait.className='captain-portrait';const crest=document.createElement('canvas');crest.width=32;crest.height=32;crest.className='team-crest';const art=document.createElement('span');art.className='team-choice-art';art.append(portrait,crest);const name=document.createElement('b'),franchise=document.createElement('i'),roster=document.createElement('small');roster.className='roster-summary';roster.textContent=t.roster.map((athlete,index)=>`${index===0?'CAP':'P'+index} #${athlete.number} ${athlete.name} · ${athlete.ovr} ${athlete.archetype.toUpperCase()}`).join('\n');button.title=t.roster.map(athlete=>`#${athlete.number} ${athlete.name} · OVR ${athlete.ovr} · ${Object.entries(athlete.stats).map(([rating,value])=>`${rating==='three'?'3PT':rating.toUpperCase()} ${value}`).join(' / ')}`).join('\n');button.append(art,name,franchise,roster);drawCaptainCard(t,button);drawPortraitSignature(t,button);drawTeamCrest(t,crest);button.addEventListener('click',()=>{const select=pickingSide==='home'?homeSelect:awaySelect;select.value=t.id;syncLineup(select,pickingSide==='home'?homeLineup:awayLineup);save();updateTeamCards();teamDialog.close();});teamGrid.append(button)}
 function redrawTeamCrests(){for(const team of teams){const card=teamGrid.querySelector(`[data-team-id=\"${team.id}\"]`);drawTeamCrest(team,card.querySelector('.team-crest'))}}
 teamCrestAtlas.addEventListener('load',redrawTeamCrests);if(teamCrestAtlas.complete&&teamCrestAtlas.naturalWidth)redrawTeamCrests();
 for(const [side,button] of [['home',$('choose-home')],['away',$('choose-away')]])button.addEventListener('click',()=>{pickingSide=side;teamDialogTitle.textContent=`CHOOSE ${side.toUpperCase()} FRANCHISE`;teamDialog.showModal()});
@@ -549,7 +550,8 @@ const keyDefaults=[{up:'w',down:'s',left:'a',right:'d',shoot:'j',pass:'k',turbo:
 const savedControls=Array.isArray(saved.controls)?saved.controls:[],savedKeys=savedControls.flatMap(m=>keyActions.map(([action])=>m?.[action])),validSavedControls=savedControls.length===2&&savedControls.every(m=>keyActions.every(([action])=>typeof m?.[action]==='string'&&m[action].length>0))&&new Set(savedKeys).size===14;
 let keysByPlayer=validSavedControls?savedControls.map(m=>({...m})):keyDefaults.map(m=>({...m}));const keys=new Set(),pressed=new Set();let bindingCapture=null;
 function keyLabel(key){return key===' '?'SPACE':key.startsWith('arrow')?key.slice(5).toUpperCase():key.toUpperCase()}
-function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive; release turbo + pull back to protect; slide then steal on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause']);$('game-controls-hint').textContent=`${move} MOVE · HOLD/RELEASE ${keyLabel(m.shoot)} SHOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO · BACK OFF TURBO = PROTECT · SLIDE+STEAL · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK/OOP · ENTER PAUSE`;}
+const signatureGuide='SIGNATURES — SPEED: turbo back-diagonal cut after drive · POWER/DUNKER: turbo forward shot from driving range · PASSING: turbo forward pass to moving teammate';
+function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive; release turbo + pull back to protect; slide then steal on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause · '+signatureGuide]);$('game-controls-hint').title=signatureGuide;$('game-controls-hint').textContent=`${move} MOVE · HOLD/RELEASE ${keyLabel(m.shoot)} SHOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO · BACK OFF TURBO = PROTECT · SLIDE+STEAL · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK/OOP · ENTER PAUSE`;}
 const bindingGrid=$('key-bindings');function refreshBindingButtons(){for(const button of bindingGrid.querySelectorAll('button')){const m=keysByPlayer[Number(button.dataset.player)];button.textContent=`P${Number(button.dataset.player)+1} · ${button.dataset.label}  [${keyLabel(m[button.dataset.action])}]`}}
 for(let player=0;player<2;player++)for(const [action,label] of keyActions){const button=document.createElement('button');button.type='button';button.dataset.player=String(player);button.dataset.action=action;button.dataset.label=label;button.addEventListener('click',()=>{bindingCapture={player,action,button};button.textContent=`P${player+1} · ${label}  [PRESS A KEY]`;eventText(`Rebinding P${player+1} ${label}. Press an unused key, or Escape to cancel.`)});bindingGrid.append(button)}
 refreshBindingButtons();refreshControlHints();
@@ -1163,23 +1165,10 @@ const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet(),arcadeSou
  // A segmented, continuous upper-body warp reads as a weight shift, not
  // another ring or a new fake catch/steal sprite. It is driven exclusively
  // by the actual commitment and lane geometry, never the future outcome.
-function drawActionBodySprite(atlas,sx,sy,sw,sh,x,y,w,h,read,flip){
- const facing=flip?-1:1,kind=read.kind;
- let lean=0,body=1;
- if(kind==='guard-ready'){lean=(-read.dir*facing)*.28;body=.79;}
- else if(kind==='outlet-ready'){lean=(-read.dir*facing)*.24;body=1.07;}
- else if(kind==='outlet-covered'){lean=(read.dir*facing)*.06;body=.91;}
- else if(kind==='rim-recover'){lean=(read.dir*facing)*.23;body=.92;}
- else if(kind==='shield'){lean=(-read.dir*facing)*.31;body=.82;}
- const slices=18;
- for(let i=0;i<slices;i++){
-   const sourceTop=Math.floor(sh*i/slices),sourceBottom=Math.floor(sh*(i+1)/slices),height=sourceBottom-sourceTop;
-   if(!height)continue;
-   const t0=sourceTop/sh,t1=sourceBottom/sh,mid=(t0+t1)*.5;
-   // Smooth hinge at the actual pelvis; legs remain rooted.
-   const pull=t=>Math.max(0,(.76-t)/.76),d=t=>y+h*t+h*(1-body)*pull(t)**2;
-   const shift=lean*h*pull(mid)**2;
-   ctx.drawImage(atlas,sx,sy+sourceTop,sw,height,x+shift,d(t0),w,Math.max(.1,d(t1)-d(t0)+.25));
+function drawActionBodySprite(atlas,sx,sy,sw,sh,x,y,w,h,read,flip,rig){
+ for(const band of rigPoseBands(sh,read,flip,rig)){
+   const top=y+h*band.top/sh,bottom=y+h*band.bottom/sh;
+   ctx.drawImage(atlas,sx,sy+band.sourceTop,sw,band.sourceBottom-band.sourceTop,x+w*band.shift/sh,top,w,bottom-top+.20);
  }
 }
 function arcadePose(p){
@@ -1269,15 +1258,22 @@ function paintPossessionDuel(){
  }
 }
 function paintTransitionLane(){
- const br=match.fastBreak;if(!br||match.practice||match.scorePause||!['carried','pass'].includes(match.ball.mode))return;
- const owner=match.players.find(p=>p.team===br.team&&p.hasBall);
- const mate=owner&&match.players.find(p=>p.team===br.team&&p.id!==owner.id);
- if(!owner||!mate)return;
- const dir=br.team===0?1:-1,dx=mate.x-owner.x,dy=mate.y-owner.y,d2=dx*dx+dy*dy;
- if(dx*dir<7||d2<64)return;
- const danger=match.players.some(q=>{if(q.team===br.team)return false;const t=((q.x-owner.x)*dx+(q.y-owner.y)*dy)/d2;return t>.06&&t<.98&&Math.hypot(owner.x+dx*t-q.x,owner.y+dy*t-q.y)<5;});
- const [x0,y0]=project(owner.x,owner.y),[x1,y1]=project(mate.x,mate.y),len=Math.hypot(x1-x0,y1-y0)||1,nx=(x1-x0)/len,ny=(y1-y0)/len;
- ctx.save();ctx.globalAlpha=reducedFlash?.42:.75;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#241a2b';ctx.lineWidth=4;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x0+nx*9,y0+ny*9+6);ctx.lineTo(x1-nx*9,y1-ny*9+6);ctx.stroke();ctx.strokeStyle=danger?'#ffc278':'#b7ffe1';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.ellipse(x1,y1+6,11,4,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ if(match.practice||match.scorePause||match.pause||match.ball.mode!=='carried')return;
+ const owner=match.players.find(p=>p.hasBall);
+ if(!owner||!(match.fastBreak?.team===owner.team||owner.archetype==='passing'&&controlled.includes(owner.id)))return;
+ const mate=match.players.find(p=>p.team===owner.team&&p.id!==owner.id);
+ const read=outletLaneRead(match,owner,mate);if(!read)return;
+ const [x0,y0]=project(read.startX,read.startY),[x1,y1]=project(read.leadX,read.leadY),len=Math.hypot(x1-x0,y1-y0)||1,nx=(x1-x0)/len,ny=(y1-y0)/len;
+ const danger=read.clearance<5.4,color=danger?'#ffad80':'#b7ffe1';
+ const [tx,ty]=danger?project(read.interceptX,read.interceptY):[x1,y1];
+ ctx.save();ctx.globalAlpha=reducedFlash?.50:.88;ctx.lineCap='round';ctx.lineJoin='round';
+ // Floor-scale lane reads: an available lead has a continuous chevron; a
+ // recovering defender breaks the lane at predicted meeting location.
+ ctx.strokeStyle='#241a2b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0+nx*7,y0+ny*7+6);ctx.lineTo(tx,ty+6);ctx.stroke();
+ ctx.strokeStyle=color;ctx.lineWidth=2.8;ctx.stroke();
+ if(danger){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx-ny*8,ty+6+nx*8);ctx.lineTo(tx+ny*8,ty+6-nx*8);ctx.moveTo(tx+nx*5-ny*8,ty+6+ny*5+nx*8);ctx.lineTo(tx+nx*5+ny*8,ty+6+ny*5-nx*8);ctx.stroke();ctx.globalAlpha*=.38;ctx.setLineDash([3,6]);ctx.beginPath();ctx.moveTo(tx+nx*10,ty+ny*10+6);ctx.lineTo(x1,y1+6);ctx.stroke();ctx.setLineDash([]);}
+ else{ctx.beginPath();ctx.moveTo(x1-nx*10-ny*7,y1+6-ny*10+nx*7);ctx.lineTo(x1,y1+6);ctx.lineTo(x1-nx*10+ny*7,y1+6-ny*10-nx*7);ctx.stroke();}
+ ctx.globalAlpha=reducedFlash?.50:.85;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x1,y1+6,11,4,0,0,Math.PI*2);ctx.stroke();ctx.restore();
 }
 function paintDuelTelegraph(){
  const m=ctx.getTransform(),toScreen=(p)=>{const [x,y]=project(p.x,p.y);return [m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];};
@@ -1578,7 +1574,7 @@ function drawRosterGameSprite(p,player,x,y,scale,bob,sprite,stageScale){
     neonPickupThisFrame=[m.a*hx+m.e,m.d*hy+m.f,1];
   }
   const bodyRead=actionBodyRead(match,p),spriteX=-spriteWidth/2,spriteY=-spriteHeight+7*cameraZoom/100+baselineOffsetY;
-  if(bodyRead)drawActionBodySprite(atlas,sx,sy,sourceWidth,sourceHeight,spriteX,spriteY,spriteWidth,spriteHeight,bodyRead,sprite.flip);
+  if(bodyRead)drawActionBodySprite(atlas,sx,sy,sourceWidth,sourceHeight,spriteX,spriteY,spriteWidth,spriteHeight,bodyRead,sprite.flip,player.rig);
   else ctx.drawImage(atlas,sx,sy,sourceWidth,sourceHeight,spriteX,spriteY,spriteWidth,spriteHeight);
   if(p.anim==='run'){ctx.strokeStyle='#c6f4f2a0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-spriteWidth*.34,-spriteHeight*.2);ctx.lineTo(-spriteWidth*.45,-spriteHeight*.2);ctx.moveTo(-spriteWidth*.3,-spriteHeight*.36);ctx.lineTo(-spriteWidth*.4,-spriteHeight*.36);ctx.stroke()}
   if(player.number){ctx.font='bold 6px monospace';ctx.textAlign='center';ctx.lineWidth=1.5;ctx.strokeStyle='#172033';ctx.strokeText(String(player.number),0,-spriteHeight*.48);ctx.fillStyle='#fff1aa';ctx.fillText(String(player.number),0,-spriteHeight*.48);ctx.textAlign='left'}
