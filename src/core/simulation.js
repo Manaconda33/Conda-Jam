@@ -491,6 +491,49 @@ function arcadeMove(match,p,inp){
   return true;
 }
 
+// An explicit defensive side-step: commit feet to the chosen side and
+// occupy real space. No stun, teleport or extra steal/shot resolution.
+function arcadeDefensiveSlide(match,p,inp){
+  if(p.slideCooldown>0&&--p.slideCooldown===0)delete p.slideCooldown;
+  const carrier=match.ball.mode==='carried'&&playerById(match,match.ball.ownerId);
+  const human=match.humanPlayerIds?.includes(p.id),mag=Math.hypot(inp.x,inp.y),iy=mag?inp.y/mag:0;
+  const dir=carrier?.team===0?1:-1;
+  const gap=carrier&&Math.hypot(carrier.x-p.x,carrier.y-p.y);
+  const enabled=human&&!match.practice&&carrier&&carrier.team!==p.team&&carrier.z<.4&&p.z<.05&&!p.hasBall&&!p.stun&&!p.animation?.action&&!p.animation?.jump&&!inp.blockPressed&&!inp.stealPressed&&!inp.shovePressed;
+  if(!enabled){delete p.arcadeSlide;return false;}
+  let a=p.arcadeSlide;
+  if(!a&&!p.slideCooldown&&inp.turbo&&p.stamina>=20&&Math.abs(iy)>.72&&gap>2.2&&gap<18&&(p.x-carrier.x)*dir>1&&
+     (Math.hypot(carrier.vx,carrier.vy)>.12||carrier.arcadeAttack?.earned)){
+    a=p.arcadeSlide={side:Math.sign(iy),age:0,phase:'plant',originX:p.x,originY:p.y};
+    p.stamina-=10;p.slideCooldown=48;
+    startAnimation(p,'run','run');
+  }
+  if(!a)return false;
+  a.age++;
+  if(a.age>13||p.stamina<=0){delete p.arcadeSlide;return false;}
+  // A released command or contrary side brakes the committed momentum.
+  // It never forces the defender farther after the player lets go.
+  if(a.phase==='recover'||!inp.turbo||iy*a.side<.4||gap>24){
+    a.phase='recover';a.recover=(a.recover??0)+1;p.vx*=.32;p.vy*=.26;
+    if(a.recover>2){delete p.arcadeSlide;return false;}
+  }else if(a.age<=2){
+    p.vx*=.25;p.vy*=.22;
+  }else{
+    a.phase='slide';const t=(a.age-2)/11;
+    p.vx=0;p.vy=a.side*(.72+.54*Math.sin(Math.PI*Math.min(1,t)))*(p.speed/.165);p.stamina=Math.max(0,p.stamina-.28);
+    // Swept lateral body boundary: meet the lane, not cross through the
+    // ballcarrier. Existing overlaps may separate but never deepen.
+    const dx=Math.abs(p.x-carrier.x),dy=carrier.y-p.y,body=4.2+(carrier.strength-p.strength)/250;
+    if(dx<body&&dy*p.vy>0){
+      const edge=Math.sqrt(Math.max(0,body*body-dx*dx));
+      p.vy=Math.sign(p.vy)*Math.min(Math.abs(p.vy),Math.max(0,Math.abs(dy)-edge));
+    }
+  }
+  p.x=clamp(p.x+p.vx,COURT.minX,COURT.maxX);p.y=clamp(p.y+p.vy,COURT.minY,COURT.maxY);
+  p.facing=-dir;p.anim='run';
+  return true;
+}
+
 function integratePlayers(match, inputs) {
   const map=new Map(inputs.map(i=>[i.playerId,i]));
   for (const p of match.players) {
@@ -498,6 +541,7 @@ function integratePlayers(match, inputs) {
     p.poseFrames=animationClips[p.animation.clip].loop?0:Math.max(0,animationDuration(p.animation.clip)-p.animation.tick);
     if(p.animation.action?.kind==='dunk')continue;
     if(arcadeMove(match,p,inp))continue;
+    if(arcadeDefensiveSlide(match,p,inp))continue;
     if (p.stun>0) { p.stun--; p.vx*=.86;p.vy*=.86; }
     else {
       if(p.anim==='knockdown')p.anim='idle';
