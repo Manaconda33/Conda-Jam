@@ -1115,9 +1115,39 @@ function checkSecondRead(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #190 installs exact eligible real side-defense scope.
+const release187='50a7bfbc0e50d0e1dd2dfad92fd099b84e1a5e49';
+const sideDefenseHead='5b521da2ad62024f82f693370665ddfb20d6d65e';
+const sideDefenseFiles={
+ 'src/core/simulation.js':{before:'72e00d0a91a70c7a15f65efeac63412a146128d3',after:'0036bad2624493f96e46f3ad8f53b9b7fbcc227c'},
+ 'src/main.js':{before:'2c8091b2b248230f1e257d90beb7df853771ddd2',after:'602472305971a9d384e626b4c324fde60a964dee'}
+};
+function checkSideDefense(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkSecondRead(repo,'d537e888ebcba816c4753f2c1771ac1f75f3efd5',
+   '231d1200b89941c5fde22ee8c6f4ddeb6a11bd9d',release187);
+ fail(repo.tree(release187)==='fb100b29356bc0cfdc58379cc8ded202bb5ee25f','wrong #187 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release187,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(sideDefenseHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===sideDefenseHead&&source?.length===1&&source[0]===release187&&repo.tree(sideDefenseHead)==='8939215e62b60d3e883ae780bafbca8d4a05e655','wrong #189 ancestry or tree');
+ exactChanges(repo.changes(release187,sideDefenseHead),sideDefenseFiles);
+ exactChanges(repo.changes(base,tip),sideDefenseFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release187){
+    fail(String(number)==='190','only side-defense scope PR #190 is eligible');
+    checkSideDefense(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:false};
+  }
+  if(head===sideDefenseHead){
+    fail(String(number)==='189','only side-defense PR #189 is eligible');
+    checkSideDefense(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true};
+  }
   if(base===release185){
     fail(String(number)==='188','only second-read policy PR #188 is eligible');
     checkSecondRead(repo,'HEAD',head);
@@ -1577,6 +1607,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release187||head===sideDefenseHead){
+    checkSideDefense(repo,base===release187?'HEAD':base);
+    return true;
+  }
   if(base===release185||head===secondReadHead){
     checkSecondRead(repo,base===release185?'HEAD':base);
     return true;
@@ -1774,7 +1808,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const secondRead=head===secondReadHead,arcadeAttack=head===arcadeAttackHead||base===release185||secondRead;
+  const sideDefense=head===sideDefenseHead,secondRead=head===secondReadHead||base===release187||sideDefense;
+  const arcadeAttack=head===arcadeAttackHead||base===release185||secondRead;
   const setPullup=head===setPullupHead||base===release183||arcadeAttack;
   const deflectionTrail=head===deflectionTrailHead||base===release181||setPullup;
   const carrierTurn=head===carrierTurnHead||base===release179||deflectionTrail;
@@ -1817,10 +1852,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.sideDefense&&Object.hasOwn(sideDefenseFiles,path)){
+    fail(head===sideDefenseFiles[path].after,'unreviewed side-defense object '+path);
+    head=sideDefenseFiles[path].before;
+  }
   if(era.secondRead&&Object.hasOwn(secondReadFiles,path)){
     fail(head===secondReadFiles[path].after,'unreviewed second read object '+path);
     head=secondReadFiles[path].before;
