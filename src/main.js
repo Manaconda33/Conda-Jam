@@ -549,7 +549,7 @@ const keyDefaults=[{up:'w',down:'s',left:'a',right:'d',shoot:'j',pass:'k',turbo:
 const savedControls=Array.isArray(saved.controls)?saved.controls:[],savedKeys=savedControls.flatMap(m=>keyActions.map(([action])=>m?.[action])),validSavedControls=savedControls.length===2&&savedControls.every(m=>keyActions.every(([action])=>typeof m?.[action]==='string'&&m[action].length>0))&&new Set(savedKeys).size===14;
 let keysByPlayer=validSavedControls?savedControls.map(m=>({...m})):keyDefaults.map(m=>({...m}));const keys=new Set(),pressed=new Set();let bindingCapture=null;
 function keyLabel(key){return key===' '?'SPACE':key.startsWith('arrow')?key.slice(5).toUpperCase():key.toUpperCase()}
-function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive on offense, slide then steal on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause']);$('game-controls-hint').textContent=`${move} MOVE · HOLD ${keyLabel(m.shoot)}, RELEASE TO SHOOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO CUT/DRIVE · DEFENSE SLIDE THEN STEAL · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK / OOP · ENTER PAUSE`;}
+function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive; release turbo + pull back to protect; slide then steal on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause']);$('game-controls-hint').textContent=`${move} MOVE · HOLD ${keyLabel(m.shoot)}, RELEASE TO SHOOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO CUT/DRIVE · PULL BACK OFF TURBO TO PROTECT · SLIDE THEN STEAL · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK / OOP · ENTER PAUSE`;}
 const bindingGrid=$('key-bindings');function refreshBindingButtons(){for(const button of bindingGrid.querySelectorAll('button')){const m=keysByPlayer[Number(button.dataset.player)];button.textContent=`P${Number(button.dataset.player)+1} · ${button.dataset.label}  [${keyLabel(m[button.dataset.action])}]`}}
 for(let player=0;player<2;player++)for(const [action,label] of keyActions){const button=document.createElement('button');button.type='button';button.dataset.player=String(player);button.dataset.action=action;button.dataset.label=label;button.addEventListener('click',()=>{bindingCapture={player,action,button};button.textContent=`P${player+1} · ${label}  [PRESS A KEY]`;eventText(`Rebinding P${player+1} ${label}. Press an unused key, or Escape to cancel.`)});bindingGrid.append(button)}
 refreshBindingButtons();refreshControlHints();
@@ -641,7 +641,7 @@ function frame(now){
   }
   render(dt);raf=requestAnimationFrame(frame);
 }
-function playGameCue(){const e=match.events.at(-1);if(!e||e===ui.lastSfxEvent)return;ui.lastSfxEvent=e;if(audioCaptions)eventText(e.text);const message=e.text.toLowerCase();if(screenShake&&!reducedFlash&&(message.includes('scores')||message.includes('jam!')))ui.shakeFrames=5;if(message.includes('jam!')){tone(190,.25,'sawtooth',.12);setTimeout(()=>tone(660,.22,'square',.1),100)}else if(message.includes('fire'))tone(990,.28,'triangle',.1);else if(message.includes('pass')||message.includes('catches'))tone(430,.07,'square',.05);else if(message.includes('pokes')||message.includes('rebound'))tone(210,.09,'triangle',.05);}
+function playGameCue(){const e=match.events.at(-1);if(!e||e===ui.lastSfxEvent)return;ui.lastSfxEvent=e;if(audioCaptions)eventText(e.text);const message=e.text.toLowerCase();if(screenShake&&!reducedFlash&&(message.includes('scores')||message.includes('jam!')))ui.shakeFrames=5;if(message.includes('jam!')){tone(190,.25,'sawtooth',.12);setTimeout(()=>tone(660,.22,'square',.1),100)}else if(message.includes('fire'))tone(990,.28,'triangle',.1);else if(message.includes('pass')||message.includes('catches'))tone(430,.07,'square',.05);else if(message.includes('glances'))tone(285,.065,'triangle',.043);else if(message.includes('pokes')||message.includes('rebound'))tone(210,.09,'triangle',.05);}
 const palette=t=>t.colors;
 function hexRgb(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
 function rgbHex(c){return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
@@ -952,7 +952,7 @@ if(dunkScene)dunkSceneMemory.set(match,dunkScene);else dunkSceneMemory.delete(ma
     entities.push({type:'ball',sort:Math.max(ballDrawDepth(match.ball,match.players),indigoFront?indigoFront.y-indigoFront.z*.05+.01:-Infinity,dragonQueenFront?dragonQueenFront.y-dragonQueenFront.z*.05+.01:-Infinity,gummieFront?gummieFront.y-gummieFront.z*.05+.01:-Infinity,jrFront?jrFront.y-jrFront.z*.05+.01:-Infinity,lFront?lFront.y-lFront.z*.05+.01:-Infinity,qFront?qFront.y-qFront.z*.05+.01:-Infinity,pmFront?pmFront.y-pmFront.z*.05+.01:-Infinity,gbFront?gbFront.y-gbFront.z*.05+.01:-Infinity,sixFootFront?sixFootFront.y-sixFootFront.z*.05+.01:-Infinity,sugaFront?sugaFront.y-sugaFront.z*.05+.01:-Infinity,eowFront?eowFront.y-eowFront.z*.05+.01:-Infinity,jenniferFront?jenniferFront.y-jenniferFront.z*.05+.01:-Infinity,steebFront?steebFront.y-steebFront.z*.05+.01:-Infinity,wickedFront?wickedFront.y-wickedFront.z*.05+.01:-Infinity,livFront?livFront.y-livFront.z*.05+.01:-Infinity,hephFront?hephFront.y-hephFront.z*.05+.01:-Infinity,tophFront?tophFront.y-tophFront.z*.05+.01:-Infinity,mcfFront?mcfFront.y-mcfFront.z*.05+.01:-Infinity,riaFront?riaFront.y-riaFront.z*.05+.01:-Infinity,laviFront?laviFront.y-laviFront.z*.05+.01:-Infinity,avekStealFront?avekStealFront.y-avekStealFront.z*.05+.01:-Infinity,deaFront?deaFront.y-deaFront.z*.05+.01:-Infinity,colossusFront?colossusFront.y-colossusFront.z*.05+.01:-Infinity,ciliaStealFront?ciliaStealFront.y-ciliaStealFront.z*.05+.01:-Infinity,neonStealFront?neonStealFront.y-neonStealFront.z*.05+.01:-Infinity,avekPassFront?avekPassFront.y-avekPassFront.z*.05+.01:-Infinity,ciliaPassFront?ciliaPassFront.y-ciliaPassFront.z*.05+.01:-Infinity,neonReleaseFront?neonReleaseFront.y-neonReleaseFront.z*.05+.01:-Infinity,avekReboundFront?avekReboundFront.y-avekReboundFront.z*.05+.01:-Infinity,neonReboundFront?neonReboundFront.y-neonReboundFront.z*.05+.01:-Infinity,annaPassLayer?annaPassLayer.y-annaPassLayer.z*.05+.01:-Infinity,alexPassLayer?alexPassLayer.y-alexPassLayer.z*.05+.01:-Infinity,alexPokeLayer?alexPokeLayer.y+.01:-Infinity)});
   }
   if(stagePreview)for(const end of courtMarkings(court).ends){const geometry=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,width:w,height:h,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});entities.push({type:'hoop-support-back',end,sort:geometry.rimDepth-.2},{type:'hoop-board',end,sort:geometry.rimDepth-.1},{type:'hoop-rim',end,sort:geometry.rimDepth+.1},{type:'hoop-support-front',end,sort:geometry.supportDepth});}
-  paintArcadeTrail();paintDefensiveFootwork();
+  paintArcadeTrail();paintDefensiveFootwork();paintPossessionDuel();
   entities.sort((a,b)=>a.sort-b.sort);for(const e of entities){if(e.type==='player')drawAthlete(e.p);else if(e.type==='hoop-support-back')drawStageHoop(e.end,'support-back');else if(e.type==='hoop-board')drawStageHoop(e.end,'board');else if(e.type==='hoop-rim')drawStageHoop(e.end,'rim');else if(e.type==='hoop-support-front')drawStageHoop(e.end,'support-front');else drawBall(match.ball)}
   paintArcadeFinish();finishPossession(frameBall);
   ctx.restore();drawHUD();if(match.phase==='break')drawOverlay(`${match.period===3?'HALFTIME':'QUARTER BREAK'}`,`${match.teamNames[0]}  ${match.score[0]}  —  ${match.score[1]}`,'P/O SUB  ·  PASS ON GAMEPAD');if(match.phase==='overtime'&&match.periodBreak>0)drawOverlay('OVERTIME','NEXT PERIOD','SAME TEAMS. BIGGER MOMENT');if(match.pause)drawOverlay('PAUSED','GAME FROZEN','ENTER TO RESUME');if(match.phase==='final'){setFinalControls(Boolean(match.recordsRecorded));drawFinal();}drawDiagnostics();}
@@ -1158,8 +1158,10 @@ function drawOnCourtSignature(player){
 }
 // Gameplay-driven arcade trick presentation. Every trail point is a real
 // previous simulation position, never a predicted path or fictitious ghost.
-const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet(),arcadeSoundCounters=new WeakSet(),arcadeSlideSounds=new WeakSet();
+const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet(),arcadeSoundCounters=new WeakSet(),arcadeSlideSounds=new WeakSet(),arcadeShieldSounds=new WeakSet(),arcadeBreakSounds=new WeakSet();
 function arcadePose(p){
+  if(p.arcadeShield&&p.hasBall&&!p.stun&&!p.animation?.action&&p.z<.05){const a=p.arcadeShield,t=Math.min(1,a.age/3,Math.max(0,(11-a.age)/3));return [1+.22*t,1-.25*t,.34*a.dir*p.facing*t];}
+  if(p.arcadeBreak?.active&&p.hasBall&&!p.stun&&!p.animation?.action&&p.z<.05){const t=Math.min(1,p.arcadeBreak.runAge/3);return [1+.14*t,1-.1*t,-.34*p.facing*t];}
   const rip=p.arcadeRip;
   if(rip&&p.animation?.clip==='steal'&&p.z<.05&&!p.stun){
     const t=rip.age<3?(.7+.1*rip.age):Math.max(0,1-(rip.age-3)/8);
@@ -1224,6 +1226,27 @@ function paintDefensiveFootwork(){
     }
     ctx.restore();
   }
+}
+function paintPossessionDuel(){
+ const drawTrace=(trace,color,dark,width,z=false)=>{if(!trace||trace.length<2)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(let i=1;i<trace.length;i++){
+  const a=trace[i-1],b=trace[i],[x0,y0]=project(a.x,a.y,z?a.z:0),[x1,y1]=project(b.x,b.y,z?b.z:0),f=i/(trace.length-1);ctx.globalAlpha=f*(reducedFlash?.45:.82);ctx.strokeStyle=dark;ctx.lineWidth=width+2;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}ctx.restore();};
+ if(match.ball.mode==='loose'&&match.arcadeLoose?.graze)drawTrace(match.arcadeLoose.trace,'#ffe1a8','#35213b',2.25,true);
+ for(const p of match.players){
+  const a=p.arcadeShield,b=p.arcadeBreak;
+  if(a&&p.hasBall&&p.z<.05){
+    if(effectsVolume>0&&!arcadeShieldSounds.has(a)){arcadeShieldSounds.add(a);tone(145,.07,'triangle',.06);}
+    const [x,y]=project(p.x,p.y),[bx,by]=project(match.ball.x,match.ball.y);const [gx,gy]=project(a.originX,a.originY);const dx=x-gx,dy=y-gy,len=Math.hypot(dx,dy)||1;
+    ctx.save();ctx.globalAlpha=reducedFlash?.46:.85;ctx.lineCap='round';ctx.strokeStyle='#241b2c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y+6);ctx.lineTo(x-dx/len*Math.min(20,len),y+6-dy/len*Math.min(20,len));ctx.stroke();ctx.strokeStyle='#b4ffe4';ctx.lineWidth=2;ctx.stroke();
+    // The far hip is represented by the actual ball floor projection, never a free possession marker.
+    ctx.globalAlpha=reducedFlash?.35:.6;ctx.strokeStyle='#b4ffe4';ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(bx,by+2,6,3,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  }
+  if(b?.active&&p.hasBall){if(effectsVolume>0&&!arcadeBreakSounds.has(b)){arcadeBreakSounds.add(b);tone(245,.07,'triangle',.065);tone(460,.10,'triangle',.04);}drawTrace(b.trace,'#94f6e6','#32213e',2.3);}
+  // Steady court-level cue from actual committed guard and open retreat side.
+  if(!p.hasBall||!controlled.includes(p.id)||p.arcadeShield||p.shieldCooldown||p.charge||p.stamina<16||p.animation?.action||match.practice||match.difficulty==='Rookie')continue;
+  const dir=p.team===0?1:-1,g=match.players.find(q=>q.team!==p.team&&!q.stun&&q.arcadeSlide?.phase==='slide'&&q.arcadeSlide.age>=3&&q.arcadeSlide.age<=12&&(q.x-p.x)*dir>1&&Math.hypot(q.x-p.x,q.y-p.y)<12);if(!g)continue;
+  const [x,y]=project(p.x,p.y),[rx,ry]=project(p.x-dir*8,p.y),dx=rx-x,dy=ry-y,len=Math.hypot(dx,dy)||1,nx=dx/len,ny=dy/len,px=x+nx*9,py=y+ny*9+6;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=reducedFlash?.48:.9;ctx.strokeStyle='#2d223b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+nx*13,py+ny*13);ctx.lineTo(px+nx*7-ny*5,py+ny*7+nx*5);ctx.moveTo(px+nx*13,py+ny*13);ctx.lineTo(px+nx*7+ny*5,py+ny*7-nx*5);ctx.stroke();ctx.strokeStyle='#b4ffe4';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ }
 }
 function paintArcadeTrail(){
  for(const p of match.players){
