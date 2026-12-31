@@ -195,6 +195,19 @@ function defenseInput(ctx, match, state, p, tuning) {
 
   if (ball.mode === 'pass' && dist(p, ball) < 9) return { ...out, ...move(p, ball, true) };
 
+  const transition=match.fastBreak;
+  if(transition&&transition.team!==p.team&&actualHandler&&!p.arcadeSlide&&!p.animation?.action&&p.stamina>=15){
+    const direction=actualHandler.team===0?1:-1;
+    // Recover toward the goal side of the assigned live athlete, not to a
+    // fixed spot or through their body. Keep an actual lane to contest.
+    const mark=actualMan??actualHandler;
+    if((mark.x-p.x)*direction>3&&dist(p,hoop)>9){
+      const target=inCourt(court,{x:mark.x+direction*8,y:mark.y+mark.vy*5});
+      return {...move(p,target,true),transitionRunner:true};
+    }
+  }
+
+
   let target, chase = false;
   if (man?.hasBall) {
     // Anticipate the drive: guard where the handler is heading, goal-side.
@@ -303,6 +316,21 @@ function handlerInput(ctx, match, state, p, tuning) {
     return { ...out, shootPressed: true };
   }
 
+  // A possession gained by a physical defensive win has a short team
+  // transition window. The CPU handles only its own input, choosing the
+  // actual open outlet or a real lane; no outcome or pass is guaranteed.
+  const transition=match.fastBreak;
+  if(transition?.team===p.team&&!p.animation?.action&&!match.practice&&match.clock>4&&match.shotClock>4){
+    const forward=mate&&dir*(mate.x-p.x)>13,distance=mate&&dist(p,mate),mateOpen=mate&&nearestDistance(mate,defenders);
+    const projected=mate&&inCourt(court,{x:mate.x+mate.vx*7,y:mate.y+mate.vy*7});
+    const passOpen=forward&&distance<65&&mate.stun===0&&mateOpen>7&&!laneBlocked(p,projected,defenders,5);
+    if(passOpen&&(!laneClear||dir*(mate.x-p.x)>25||dist(mate,hoop)<26))return {...out,passPressed:true,turbo:true,alleyOop:mate.dunk>70&&dist(mate,hoop)<20&&mateOpen>7};
+    if(toHoop<24&&p.vx*dir>.35&&laneClear&&open>6)return {...move(p,hoop,true),shootPressed:true};
+    const spots=[hoop,{x:hoop.x-dir*8,y:50-16},{x:hoop.x-dir*8,y:50+16}];
+    const openSpots=spots.filter(q=>!laneBlocked(p,q,defenders,4.5));
+    if(openSpots.length){const target=openSpots.sort((a,b)=>dist(a,hoop)-dist(b,hoop))[0];return move(p,target,true);}
+  }
+
   // Finish at the rim: dunk when moving downhill, otherwise lay it in.
   const towardRim = (hoop.x - p.x) * p.vx > 0.12;
   if (p.dunk > 70 && toHoop < 18 && towardRim) return { ...move(p, hoop, true), shootPressed: true };
@@ -391,12 +419,21 @@ function offBallInput(ctx, match, state, p, tuning) {
   const hoop = attackHoop(court, p.team), dir = Math.sign(hoop.x - 100);
   const handler = match.players.find(a => a.hasBall && a.team === p.team);
   const defenders = match.players.filter(d => d.team !== p.team);
-  if (ball.mode === 'pass' && ball.targetId === p.id) return move(p, ball, true);
+  if (ball.mode === 'pass' && ball.targetId === p.id){
+    const lead=match.fastBreak?.lead;
+    if(lead?.targetId===p.id&&dist(p,ball)>8&&dist(p,lead)>3)return {...move(p,lead,true),transitionRunner:true};
+    return move(p,ball,true);
+  }
   if (!handler) return move(p, inCourt(court, { x: hoop.x - dir * 30, y: p.y < 50 ? 30 : 70 }), false);
 
   // During an actual attack action, the second offensive player becomes a
   // stable wide safety valve, rather than cutting through the new lane.
   // The primary defender can rotate onto the outlet; no guaranteed pass.
+  const transition=match.fastBreak;
+  if(transition?.team===p.team&&!match.practice&&match.shotClock>4){
+    const target=inCourt(court,{x:dir===1?Math.min(hoop.x-6,handler.x+36):Math.max(hoop.x+6,handler.x-36),y:50+transition.side*28});
+    return {...move(p,target,true),transitionRunner:true};
+  }
   const assault=handler.arcadeAttack;
   // When a second lane opens, a same-side CPU partner clears to the wide
   // corner instead of running back through the carrier's new side-step.
