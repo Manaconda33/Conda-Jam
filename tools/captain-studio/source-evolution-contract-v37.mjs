@@ -1228,11 +1228,20 @@ const signatureIdentityFiles={
  'src/core/simulation.js':{before:'59114508c87a252e98e8fe1d110d0f1b091de04c',after:'adb77785cbc352ae5fe1fb7252911e016889a316'},
  'src/main.js':{before:'6119633be0c948c4ae35fc100166ff495db2a999',after:'ef6f09704c51ea3cd9ebdb6b778c4e42071deb89'}
 };
+// #201 corrects the trusted gate's explicit index entry list to reconstruct
+// all five already-reviewed game blobs; it does not change game eligibility.
+const installed200='a2364bdee1b6cc34af6cc3b378adf2f074734766';
+const reviewed200='95a4fd3ce4f8e18f9f463968977e76056fdcc960';
 function checkSignatureIdentity(repo,base,expectedHead,tip='HEAD'){
  const installed=checkRimRecovery(repo,'9f7f0db4d272f3082c69ad19050fd200d2a4e8f2',
    '706365ee0911ae25e5d8571f9d27e67ce20550fa',release197);
  fail(repo.tree(release197)==='651754a9cfe257f5ad93bec4e71ec99caaa7aacf','wrong #197 release tree');
- const update=checkVerifier(repo,base,expectedHead,release197,installed);
+ const prior=checkVerifier(repo,installed200,reviewed200,release197,installed);
+ fail(repo.tree(installed200)==='0a31a850dab11becf14c479b4871069469c73178','wrong #200 installed tree');
+ if(base==='HEAD'&&repo.parents('HEAD')?.[0]===release197){
+   checkVerifier(repo,'HEAD',expectedHead,release197,installed);return;
+ }
+ const update=checkVerifier(repo,base,expectedHead,installed200,prior);
  if(base==='HEAD')return;
  const merge=repo.parents(tip),source=repo.parents(signatureIdentityHead);
  fail(merge?.length===2&&merge[0]===base&&merge[1]===signatureIdentityHead&&source?.length===1&&source[0]===release197&&repo.tree(signatureIdentityHead)==='1b7d70e2a9702b0f6e26813e1954ecf380080593','wrong #199 ancestry or tree');
@@ -1244,6 +1253,11 @@ function checkSignatureIdentity(repo,base,expectedHead,tip='HEAD'){
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===installed200){
+    fail(String(number)==='201','only signature-identity verifier correction PR #201 is eligible');
+    checkSignatureIdentity(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true,ballProtection:true,fastBreak:true,rimRecovery:true,signatureIdentity:false};
+  }
   if(base===release197){
     fail(String(number)==='200','only signature-identity scope PR #200 is eligible');
     checkSignatureIdentity(repo,'HEAD',head);
@@ -1763,8 +1777,8 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
-  if(base===release197||head===signatureIdentityHead){
-    checkSignatureIdentity(repo,base===release197?'HEAD':base);
+  if(base===release197||base===installed200||head===signatureIdentityHead){
+    checkSignatureIdentity(repo,base===release197||base===installed200?'HEAD':base);
     return true;
   }
   if(base===release195||head===rimRecoveryHead){
