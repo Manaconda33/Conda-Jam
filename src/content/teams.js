@@ -51,15 +51,16 @@ export const teams = rows.map((r, index) => {
   const group = names[index];
   const themedRig = rig;
   const roster = [captain, partner, alternate].map((name, slot) => {
-    const base = [...archetypeStats[role]];
+    const archetype = slot === 0 ? role : (slot === 1 ? ['passing','speed','shooter','defender','dunker'][index % 5] : ['rebounder','all-round','steal','power','shooter'][index % 5]);
+    const base = [...archetypeStats[archetype]];
     const offset = slot === 0 ? 0 : slot === 1 ? -1 : -4;
-    const ratings = base.map((v, n) => Math.max(58, Math.min(99, v + offset + ((index * 3 + n * 5 + slot) % 5) - 2)));
+    const ratings = base.map((v, n) => Math.max(n===3?71:58, Math.min(99, v + offset + ((index * 3 + n * 5 + slot) % 5) - 2)));
     const ovr = slot === 0 ? captainOvr : slot === 1 ? [84,83,82,84,84,82,83,83,82,84,83,83,84,83,82,83,82,84,82,82,85,83,82,81,83,82,84,82,82,83,83,82,82,82,83][index] : [79,78,80,78,78,78,78,77,79,79,77,80,79,78,80,77,80,78,78,79,78,78,79,78,78,77,78,78,79,78,79,78,79,78,78][index];
     return {
       id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, number: [3, 12, 27][slot],
       captain: slot === 0, ovr, height: slot === 0 && ['Krios','Colossus','Dragon Queen','6foot10'].includes(name) ? 'towering' : slot === 2 ? 'compact' : 'tall',
       rig: slot === 0 ? themedRig : (slot === 1 ? 'human' : index % 4 === 0 ? 'human' : 'athletic-variant'),
-      archetype: slot === 0 ? role : (slot === 1 ? ['passing','speed','shooter','defender','dunker'][index % 5] : ['rebounder','all-round','steal','power','shooter'][index % 5]),
+      archetype,
       palette: [primary, secondary], visualSeed: index * 97 + slot * 31 + 11,
       style: slot === 0 ? role : slot === 1 ? 'playmaker' : 'utility', features: slot === 0 ? features : `${name}: original game-only ${slot === 1 ? 'playmaker' : 'utility'} athlete with an individual face, silhouette and team palette`,
       stats: Object.fromEntries(['speed','two','three','dunk','pass','steal','block','rebound','turbo','strength'].map((k, n) => [k, ratings[n]]))

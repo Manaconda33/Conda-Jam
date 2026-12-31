@@ -453,7 +453,7 @@ function offBallInput(ctx, match, state, p, tuning) {
     if(assault.counterUsed){const support=inCourt(court,{x:assault.counterOriginX-dir*17,y:50+side*39});return move(p,support,dist(p,support)>6);}
   }
   if(assault?.earned&&(assault.phase==='exit'||assault.phase==='drive'||assault.phase==='contained')&&match.shotClock>4&&!match.practice){
-    if(!assault.outlet){const side=Math.abs(p.y-50)>5?(p.y<50?-1:1):-assault.side;assault.outlet=inCourt(court,{x:hoop.x-dir*(p.shoot>=80?42:33),y:50+side*40});}
+    if(!assault.outlet){const side=Math.abs(p.y-50)>5?(p.y<50?-1:1):-assault.side;assault.outlet=inCourt(court,{x:hoop.x-dir*(side===assault.side&&p.archetype==='shooter'?21:p.shoot>=80?42:33),y:50+side*40});}
     return move(p,assault.outlet,dist(p,assault.outlet)>6);
   }
   const guard = defenders.find(d => state.marks[d.id] === p.id) ?? defenders.reduce((b, d) => dist(d, p) < dist(b, p) ? d : b, defenders[0]);

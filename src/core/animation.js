@@ -157,3 +157,29 @@ export function flightHeightFromHand(handHeight,jumpHeight=0){
   const h=Math.max(0,handHeight),pixels=(h<=3?h*28:84+(h-3)*3)+jumpHeight*7;
   return pixels<=84?pixels/28:3+(pixels-84)/3;
 }
+
+// A small articulated raster rig. Upper silhouette is translated rigidly;
+// only the connecting torso bends, while the planted lower silhouette stays
+// at the authored baseline. No identity-distorting whole-sprite squash.
+export function rigPoseBands(height,read,flip=false,rig='human'){
+  const face=flip?-1:1,dir=read.dir||1,side=read.side||1;
+  const creature=['wombat','quadruped-fox','dragon','cobra','jaguar','orangutan-zebra'].includes(rig);
+  let lean=0,drop=0;
+  switch(read.kind){
+    case 'guard-ready':lean=-dir*face*.14;drop=.095;break;
+    case 'shield':lean=-dir*face*.15;drop=.09;break;
+    case 'outlet-ready':lean=-dir*face*.15;drop=-.055;break;
+    case 'outlet-covered':lean=dir*face*.06;drop=.065;break;
+    case 'rim-recover':lean=dir*face*.13;drop=.035;break;
+    case 'signature-plant':lean=-dir*face*.105;drop=.12;break;
+    case 'signature-cut':{const t=Math.max(0,Math.min(1,(read.phaseAge||0)/10));lean=-side*.145*Math.sin(Math.PI*t);drop=.09*(1-t);break;}
+    case 'signature-drive':lean=-dir*face*.14;drop=.02;break;
+  }
+  const head=Math.round(height*(creature?.49:.40)),anchor=Math.round(height*.89);
+  const dx=Math.round(height*lean),dy=Math.round(height*drop);
+  const weight=y=>{const t=Math.max(0,Math.min(1,(y-head)/Math.max(1,anchor-head)));return 1-t*t*(3-2*t);};
+  const fn=y=>y+dy*weight(y);
+  const bands=[{sourceTop:0,sourceBottom:head,top:dy,bottom:head+dy,shift:dx}];
+  for(let top=head;top<height;){const bottom=Math.min(height,top+Math.max(1,Math.round(height/24)));bands.push({sourceTop:top,sourceBottom:bottom,top:fn(top),bottom:fn(bottom),shift:dx*weight((top+bottom)*.5)});top=bottom;}
+  return bands;
+}
