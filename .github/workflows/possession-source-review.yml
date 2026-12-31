@@ -1,4 +1,4 @@
-name: Verify reviewed ball-protection source
+name: Verify reviewed fast-break source
 
 # GitHub loads this workflow from main. No checkout, imports from the
 # repository, caches or artifacts. Only inspect Git objects and PR metadata.
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       reviewed_head:
-        description: Independently reviewed ball-protection policy commit
+        description: Independently reviewed fast-break policy commit
         required: true
         type: string
       test_merge:
-        description: Current GitHub test merge for PR 193
+        description: Current GitHub test merge for PR 195
         required: true
         type: string
       release_tree:
@@ -228,10 +228,14 @@ jobs:
           installed192 = 'fbc9682bf9224e0d532cebdf6a621f5b4973e99a'
           slide_rip = '0a26895e67ef546cb3f41c144dc821877e52f804'
           release191 = '7cc605e34aa13c6131a6f52e2862dff537294682'
-          game = '81cd5547801f4d3fc5a63d03f6001bedc565467b'
+          reviewed194 = '51f4dba8e95a7ce443959abfac0a9b45f1d2eefe'
+          installed194 = 'e2687647c3c4e7e86963315afe2eb2855cbd376f'
+          ball_protection = '81cd5547801f4d3fc5a63d03f6001bedc565467b'
+          release193 = '67ccd76fc8e0951cafc004f9cb8dd2223fa52a69'
+          game = '0d3bcd83e7dc0ce9f0ec5ce0e2f43404fc80c7af'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #194 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = '7513b4c1246c648962d42054f7adf6f8e0b99286'
+          # The #196 tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'e5b22fa4f723741c862b3201fb6a23d55c55adc0'
 
           def require(ok, message):
               if not ok:
@@ -307,7 +311,8 @@ jobs:
           second_scope, second_pr = pull(188), pull(187)
           side_scope, side_pr = pull(190), pull(189)
           rip_scope, rip_pr = pull(192), pull(191)
-          scope, current = pull(194), pull(193)
+          protect_scope, protect_pr = pull(194), pull(193)
+          scope, current = pull(196), pull(195)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -693,13 +698,21 @@ jobs:
           require(rip_pr['merged'] and rip_pr['merge_commit_sha'] == release191 and
                   rip_pr['base']['sha'] == installed192 and rip_pr['head']['sha'] == slide_rip,
                   'Unexpected #191 release')
-          identity(scope, 194, None, 'ball-protection-scope', 'dot/conda-jam-')
+          identity(protect_scope, 194, 6156065731, 'ball-protection-scope', 'dot/conda-jam-')
+          require(protect_scope['merged'] and protect_scope['merge_commit_sha'] == installed194 and
+                  protect_scope['base']['sha'] == release191 and protect_scope['head']['sha'] == reviewed194,
+                  'Unexpected #194 installation')
+          identity(protect_pr, 193, 6156041693, 'ball-protection', 'dot/conda-jam-')
+          require(protect_pr['merged'] and protect_pr['merge_commit_sha'] == release193 and
+                  protect_pr['base']['sha'] == installed194 and protect_pr['head']['sha'] == ball_protection,
+                  'Unexpected #193 release')
+          identity(scope, 196, None, 'fast-break-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release191 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #194 merge')
-          identity(current, 193, 6156041693, 'ball-protection', 'dot/conda-jam-')
+                  scope['base']['sha'] == release193 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #196 merge')
+          identity(current, 195, 6156416922, 'fast-break', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
-                  current['base']['sha'] == main, 'Stale #193 base or head')
+                  current['base']['sha'] == main, 'Stale #195 base or head')
 
           os.chdir(tempfile.mkdtemp())
           def git(*args, data=None):
@@ -713,9 +726,9 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=101', '--filter=blob:none', 'origin',
-              'refs/heads/main:refs/check/base', 'refs/pull/193/head:refs/check/head',
-              'refs/pull/193/merge:refs/check/merge')
+          git('fetch', '--quiet', '--no-tags', '--depth=103', '--filter=blob:none', 'origin',
+              'refs/heads/main:refs/check/base', 'refs/pull/195/head:refs/check/head',
+              'refs/pull/195/merge:refs/check/merge')
           merge = rev('refs/check/merge')
           require(rev('refs/check/base') == main and rev('refs/check/head') == game and
                   merge == current['merge_commit_sha'] == expected_merge, 'Refs changed during verification')
@@ -1017,10 +1030,16 @@ jobs:
           require(parents(release191) == [installed192, slide_rip] and parents(slide_rip) == [release189] and
                   rev(slide_rip+'^{tree}') == 'a628bd00ed4d398876d0b786eeee3624d8f11e77' and
                   rev(release191+'^{tree}') == 'efd58e66d9e56e520ea3e905cf593bef5444fd60', 'Wrong #191 ancestry or tree')
-          require(parents(main) == [release191, reviewed] and parents(reviewed) == [release191] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #194 ancestry or tree')
-          require(parents(merge) == [main, game] and parents(game) == [release191] and
-                  rev(game+'^{tree}') == 'ef5754bab7cf7821fd46498a4e26c46932ff10d9', 'Wrong #193 ancestry or tree')
+          require(parents(installed194) == [release191, reviewed194] and parents(reviewed194) == [release191] and
+                  rev(installed194+'^{tree}') == rev(reviewed194+'^{tree}') ==
+                  '946cd8adab90436c6509fcf31865e5a28efbfb10', 'Wrong #194 ancestry or tree')
+          require(parents(release193) == [installed194, ball_protection] and parents(ball_protection) == [release191] and
+                  rev(ball_protection+'^{tree}') == 'ef5754bab7cf7821fd46498a4e26c46932ff10d9' and
+                  rev(release193+'^{tree}') == 'bed96fcf60c5686342c2e7ae34e3a0fa7b11fa0d', 'Wrong #193 ancestry or tree')
+          require(parents(main) == [release193, reviewed] and parents(reviewed) == [release193] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #196 ancestry or tree')
+          require(parents(merge) == [main, game] and parents(game) == [release193] and
+                  rev(game+'^{tree}') == '303156663c0a386a3ef5b6d1112f7dd88ee5a757', 'Wrong #195 ancestry or tree')
 
           # Reconstruct both trees in a bare index. Never materialize a PR file.
           git('read-tree', main)
@@ -1031,7 +1050,7 @@ jobs:
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
-          require(git(*diff, release191, game, '--') == git(*diff, main, merge, '--'),
+          require(git(*diff, release193, game, '--') == git(*diff, main, merge, '--'),
                   'Game paths, modes or object IDs changed')
           git('read-tree', main)
           git('update-index', '-z', '--index-info', data=entries)
