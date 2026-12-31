@@ -200,6 +200,14 @@ function defenseInput(ctx, match, state, p, tuning) {
     const direction=actualHandler.team===0?1:-1;
     // Recover toward the goal side of the assigned live athlete, not to a
     // fixed spot or through their body. Keep an actual lane to contest.
+    // The closest goal-side defender owns the rim seam. If the
+    // carrier has a head start it remains a race, never a warp.
+    const backline=match.players.filter(q=>q.team===p.team&&!q.stun&&!q.animation?.action&&q.stamina>=14).sort((a,b)=>dist(a,hoop)-dist(b,hoop))[0];
+    const goalSide=(p.x-actualHandler.x)*direction>=-2;
+    if(backline?.id===p.id&&goalSide&&actualHandler.arcadeBreak?.active&&!actualHandler.animation?.action&&dist(actualHandler,hoop)<34&&dist(p,hoop)>10&&dist(p,hoop)<dist(actualHandler,hoop)+12){
+      const target=inCourt(court,{x:hoop.x-direction*6,y:50+clamp((actualHandler.y-50)+actualHandler.vy*5,-10,10)});
+      return {...move(p,target,true),transitionRecover:true};
+    }
     const mark=actualMan??actualHandler;
     if((mark.x-p.x)*direction>3&&dist(p,hoop)>9){
       const target=inCourt(court,{x:mark.x+direction*8,y:mark.y+mark.vy*5});
