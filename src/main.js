@@ -869,13 +869,14 @@ function paintPossessionRegain(){
   ctx.restore();
 }
 function finishPossession(ball){
-  if(!stagePreview)return;
+  if(!stagePreview){paintSecondRead();return;}
   const beat=scoreBeat(match);
   paintContactImpact();
   paintControls(ctx,controlMarks);
   paintOffscreenTeammate();
   paintPossessionRegain();
   paintContactRecoveryTag();
+  paintSecondRead();
   if(beat){
     const end=courtMarkings(court).ends[1-beat.scorer.team];
     const rim=stageHoopGeometry(end,{cameraX:camX,zoom:cameraZoom,viewDirection:stageViewDirection,scopedDunkAmount:dunkScene?.amount});
@@ -1157,15 +1158,19 @@ function drawOnCourtSignature(player){
 }
 // Gameplay-driven arcade trick presentation. Every trail point is a real
 // previous simulation position, never a predicted path or fictitious ghost.
-const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet();
+const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet(),arcadeSoundCounters=new WeakSet();
 function arcadePose(p){
   const a=p.arcadeAttack;
   if(a?.earned&&a.phase!=='contained'){
+    if(a.phase==='counterPlant')return [1.21,.68,.12*a.side];
+    if(a.phase==='counterSlide'){const t=Math.min(1,a.phaseAge/10);return [1.08+.19*Math.sin(t*Math.PI),.72+.23*t,-a.side*.22];}
     if(a.phase==='plant')return [1.13,.73,0];
     if(a.phase==='cross'){const t=Math.min(1,a.phaseAge/10);return [1+.16*Math.sin(t*Math.PI),.82+.12*t,-a.side*.11];}
     if(a.phase==='exit')return [1.015,.94,0];
     if(a.phase==='drive')return [1.04,.94,-.17*p.facing];
   }
+  const recovered=match?.players?.find(q=>q.arcadeAttack?.counterUsed&&q.arcadeAttack?.counterHelperId===p.id&&q.arcadeAttack?.counterAge<14&&q.hasBall);
+  if(recovered&&!p.animation?.action&&p.z<.05){const a=recovered.arcadeAttack,t=1-a.counterAge/14;return [1+.09*t,1-.16*t,Math.sign(p.vy)*.18*t*p.facing];}
   if(p.arcadeGuard>0&&!p.animation?.action&&p.z<.05)return [1.15,.78,Math.sign(p.vx||p.facing)*.18*p.facing];
   if(p.arcadeContact&&p.hasBall&&!p.animation?.action)return [1.07,.90,0];
   return [1,1,0];
@@ -1174,6 +1179,7 @@ function paintArcadeTrail(){
  for(const p of match.players){
   const a=p.arcadeAttack;if(!a?.earned||a.phase==='contained'||!p.hasBall||!a.trace?.length)continue;
   if(effectsVolume>0&&!arcadeSoundMoves.has(a)){arcadeSoundMoves.add(a);tone(165,.075,'triangle',.075);}
+  if(effectsVolume>0&&a.counterUsed&&!arcadeSoundCounters.has(a)){arcadeSoundCounters.add(a);tone(215,.055,'triangle',.065);tone(385,.045,'triangle',.035);}
   const points=a.trace.map(q=>project(q.x,q.y));if(points.length<2)continue;
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   const alpha=reducedFlash?.28:.62;
@@ -1183,9 +1189,34 @@ function paintArcadeTrail(){
     for(const side of [-1,1]){ctx.globalAlpha=alpha*f;ctx.strokeStyle=side<0?'#23192c':'#9af4e7';ctx.lineWidth=(side<0?4:2.1)*f;ctx.beginPath();ctx.moveTo(x0,y0+5+side*4);ctx.lineTo(x1,y1+5+side*4);ctx.stroke();}
   }
   // The plant stays at the actual launch footprint for the first beat.
-  if(a.age<13){const [x,y]=project(a.originX,a.originY);ctx.globalAlpha=(1-a.age/14)*(reducedFlash?.4:.8);ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(x+side*4,y+7);ctx.lineTo(x+side*13,y+11);ctx.stroke();}}
+  const plantAge=a.counterUsed?a.counterAge:a.age;
+  if(plantAge<13){const [x,y]=project(a.counterUsed?a.counterOriginX:a.originX,a.counterUsed?a.counterOriginY:a.originY);ctx.globalAlpha=(1-plantAge/14)*(reducedFlash?.4:.8);ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(x+side*4,y+7);ctx.lineTo(x+side*13,y+11);ctx.stroke();}}
   ctx.restore();
  }
+}
+// Help read: steady, compact cues anchored to actual game objects. The pass
+// cue is a geometric look, not a guarantee; no change to simulation or RNG.
+function paintSecondRead(){
+ const owner=match.players.find(p=>p.hasBall&&p.arcadeAttack?.read&&controlled.includes(p.id));
+ if(!owner||match.ball.mode!=='carried'||owner.animation?.action||owner.charge||owner.stun||match.scorePause||match.pause)return;
+ const a=owner.arcadeAttack,read=a.read,helper=match.players.find(p=>p.id===read.helperId),target=match.players.find(p=>p.id===read.targetId);
+ if(!helper)return;
+ const m=ctx.getTransform(),screen=(x,y)=>{const [u,v]=project(x,y);return [m.a*u+m.c*v+m.e,m.b*u+m.d*v+m.f];};
+ const visible=([x,y])=>x>24&&x<456&&y>65&&y<326;
+ const origin=screen(owner.x,owner.y),h=screen(helper.x,helper.y);
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.font='900 11px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ const tag=(word,x,y,color)=>{const w=Math.ceil(ctx.measureText(word).width)+10;x=Math.max(w/2+3,Math.min(477-w/2,x));y=Math.max(58,Math.min(338,y));ctx.fillStyle='#1d1627ec';ctx.fillRect(x-w/2,y-8,w,16);ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(x-w/2+.5,y-7.5,w-1,15);ctx.fillStyle=color;ctx.fillText(word,x,y);};
+ if(visible(h)){
+  const [x,y]=h;ctx.strokeStyle='#241728';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(x,y+7,19,6,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#ffbf70';ctx.lineWidth=1.75;ctx.stroke();
+  tag('HELP',x,y+19,'#ffbf70');
+ }
+ if(read.counterSide&&visible(origin)){
+  const tip=screen(owner.x,owner.y+read.counterSide*9),dx=tip[0]-origin[0],dy=tip[1]-origin[1],len=Math.hypot(dx,dy)||1,nx=dx/len,ny=dy/len,x=origin[0]+nx*13,y=origin[1]+ny*13+5,ex=x+nx*24,ey=y+ny*24;
+  ctx.strokeStyle='#201525';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.lineTo(ex-nx*7-ny*5,ey-ny*7+nx*5);ctx.moveTo(ex,ey);ctx.lineTo(ex-nx*7+ny*5,ey-ny*7-nx*5);ctx.stroke();ctx.strokeStyle='#91f9df';ctx.lineWidth=3;ctx.stroke();
+  tag('CUT',ex+nx*11,ey+ny*11,'#91f9df');
+ }
+ if(target){const v=screen(target.x,target.y);if(visible(v)){const [x,y]=v;const color=read.passClear?'#99efc9':'#ffc278';ctx.strokeStyle='#211525';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-16,y+9);ctx.lineTo(x-9,y+13);ctx.moveTo(x+16,y+9);ctx.lineTo(x+9,y+13);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();tag(read.passClear?'PASS LOOK':'PASS RISK',x,y+25,color);}}
+ ctx.restore();
 }
 function paintArcadeFinish(){
  const a=match.arcadeFinish;if(!a||!match.scorePause||match.ball.mode!=='dead')return;
@@ -1537,7 +1568,7 @@ function drawBall(b){
   [sx,y]=alexPaint.xy;
   if(alexPaint.state)alexPassMemo.set(match,alexPaint.state);else alexPassMemo.delete(match);
   const transfer=owner?.arcadeAttack;
-  if(transfer?.earned&&transfer.age<=13&&transfer.phase!=='contained'&&b.mode==='carried'){
+  if(transfer?.earned&&(transfer.counterUsed?transfer.counterAge:transfer.age)<=13&&transfer.phase!=='contained'&&b.mode==='carried'){
     // Track the actual cross-hand bounce, even for rigs with repaired generic
     // carry anchors. The path remains physically attached to this owner.
     sx=x;y=groundY-projectedHeight*sizeScale;

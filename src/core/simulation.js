@@ -49,10 +49,11 @@ function heldBallPoint(player){
   const clip=player.animation?.clip??'idle-ball',tick=player.animation?.tick??0;
   const authored={x:player.x+player.facing*sampleBallForward(clip,tick,player.id),y:player.y,z:player.z+sampleBallHeight(clip,tick,player.id)};
   const attack=player.arcadeAttack;
-  if(attack?.earned&&attack.age<=13&&attack.phase!=='contained'){
+  const transferAge=attack?.counterUsed?attack.counterAge:attack?.age;
+  if(attack?.earned&&transferAge<=13&&attack.phase!=='contained'){
     // The ball travels between actual hips: load, low bounce, receive on
     // the new side, then blend back into the authored dribble track.
-    const t=attack.age/13,side=attack.side;
+    const t=transferAge/13,side=attack.side;
     const lateral=t<.24?-side*2.5*Math.sin(t/.24*Math.PI/2):t<.78?side*2.5*Math.sin((t-.51)/.54*Math.PI):side*2.5*(1-t)/.22;
     const influence=Math.min(1,t/.16,(1-t)/.15),low=.08+1.1*Math.abs(Math.cos(t*Math.PI));
     return {x:authored.x*(1-influence)+(player.x+attack.dir*(1.8+1.4*Math.sin(t*Math.PI)))*influence,y:player.y+lateral,z:authored.z*(1-influence)+(player.z+low)*influence};
@@ -396,6 +397,24 @@ function arcadeBodyContact(match,p,inp){
     p.vx-=nx*(inward-allowance);p.vy-=ny*(inward-allowance);
   }
 }
+// A local read describes actual defender/receiver geometry, not a promised
+// interception or make. Only the human's explicit action commits a counter.
+function arcadeHelpRead(match,p,a,dir){
+  if(!a?.earned||!['drive','contained'].includes(a.phase)||a.age<15)return null;
+  const defenders=match.players.filter(d=>d.team!==p.team&&!d.stun&&d.z<.4);
+  const helper=defenders.find(d=>d.id!==a.guardId&&(d.x-p.x)*dir>1&&Math.hypot(d.x-p.x,d.y-p.y)<21&&Math.abs(d.y-p.y)<10);
+  if(!helper)return null;
+  const gap=Math.hypot(helper.x-p.x,helper.y-p.y),side=Math.abs(helper.vy)>.12?-Math.sign(helper.vy):0;
+  const counterSide=!a.counterUsed&&p.stamina>=18&&side&&gap<15&&Math.abs(helper.y-p.y)<8&&p.y+side*14>5&&p.y+side*14<95&&arcadeLaneOpen(match,p,-dir*.8,side*12,4.2)?side:0;
+  const target=match.players.find(q=>q.team===p.team&&q.id!==p.id&&!q.stun);
+  let passClear=false;
+  if(target){
+    const clip='pass-overhead',start={x:p.x+p.facing*sampleBallForward(clip,anchorTick(clip,'release'),p.id),y:p.y},tx=target.x-start.x,ty=target.y-start.y,len2=tx*tx+ty*ty;
+    const risk=defenders.some(d=>[0,5,10].some(n=>{const dx=d.x+d.vx*n-start.x,dy=d.y+d.vy*n-start.y,t=(dx*tx+dy*ty)/(len2||1);return t>=-.04&&t<=1.04&&Math.hypot(dx-t*tx,dy-t*ty)<5.4;}));
+    passClear=!risk&&Math.hypot(tx,ty)>5;
+  }
+  return {helperId:helper.id,counterSide,targetId:target?.id??null,passClear};
+}
 function arcadeMove(match,p,inp){
   if(p.arcadeContact&&--p.arcadeContact.ticks<=0)delete p.arcadeContact;
   if(p.arcadeCooldown>0&&--p.arcadeCooldown===0)delete p.arcadeCooldown;
@@ -420,9 +439,29 @@ function arcadeMove(match,p,inp){
     }
   }
   if(!a)return false;
-  a.age++;a.phaseAge++;
-  if(a.age>65||p.stamina<1||!inp.turbo||mag<.2){delete p.arcadeAttack;return false;}
+  a.age++;a.phaseAge++;if(a.counterUsed)a.counterAge++;
+  if(a.age>(a.counterUsed?90:65)||p.stamina<1||!inp.turbo||mag<.2){delete p.arcadeAttack;return false;}
+  // Second read: the player, not the animation, chooses the new side.
+  // Only an actual goal-side helper who has committed across the first lane
+  // offers a counter; the primary and helper remain collidable throughout.
+  const read=arcadeHelpRead(match,p,a,dir);if(read)a.read=read;else if(a.read)delete a.read;
+  if(read?.counterSide&&!a.counterUsed&&Math.abs(iy)>.72&&!p.charge&&!inp.shootHeld&&!inp.shootPressed){
+    const side=Math.sign(iy),helper=match.players.find(d=>d.id===read.helperId);
+    if(helper&&side===read.counterSide){
+      a.counterUsed=true;a.counterAge=1;a.counterHelperId=helper.id;a.counterOriginY=p.y;a.counterOriginX=p.x;a.phase='counterPlant';a.phaseAge=1;a.side=side;a.trace=[];a.ballTrace=[];a.separated=false;
+      p.stamina-=12;startAnimation(p,'dribble-run','run');p.animation.tick=Math.max(0,anchorTick('dribble-run','bounce')-4);
+    }
+  }
   if(!a.earned||a.phase==='contained'){a.phase='contained';if(a.phaseAge>12)delete p.arcadeAttack;return false;}
+  if(a.phase==='counterPlant'){
+    p.vx*=.20;p.vy*=.15;if(a.phaseAge>=3){a.phase='counterSlide';a.phaseAge=0;}
+  }else if(a.phase==='counterSlide'){
+    if(iy*a.side<-.4){delete p.arcadeAttack;return false;}
+    const t=a.phaseAge/10,pace=(1.02+.55*Math.sin(Math.PI*Math.min(1,t)))*(p.speed/.165);
+    p.vx=-dir*.15;p.vy=a.side*pace;
+    if(!arcadeLaneOpen(match,p,p.vx,p.vy,4.2)){a.phase='contained';a.phaseAge=0;return false;}
+    if(a.phaseAge>=10){a.phase='exit';a.phaseAge=0;}
+  }else
   if(a.phase==='plant'){
     p.vx=p.vx*.32;p.vy=p.vy*.14;
     if(a.phaseAge>=3){a.phase='cross';a.phaseAge=0;}
@@ -544,7 +583,7 @@ function resolveShotBlock(match){
 
 function integrateBall(match) {
   const b=match.ball;
-  if(b.mode==='carried') { const p=playerById(match,b.ownerId);if(!p){b.mode='loose';b.ownerId=null;return;} Object.assign(b,heldBallPoint(p));if(p.arcadeAttack?.earned&&p.arcadeAttack.age<=14){const trace=p.arcadeAttack.ballTrace??=[];p.arcadeAttack.ballTrace=trace;trace.push({x:b.x,y:b.y,z:b.z});if(trace.length>6)trace.shift();}return; }
+  if(b.mode==='carried') { const p=playerById(match,b.ownerId);if(!p){b.mode='loose';b.ownerId=null;return;} Object.assign(b,heldBallPoint(p));if(p.arcadeAttack?.earned&&(p.arcadeAttack.counterUsed?p.arcadeAttack.counterAge:p.arcadeAttack.age)<=14){const trace=p.arcadeAttack.ballTrace??=[];p.arcadeAttack.ballTrace=trace;trace.push({x:b.x,y:b.y,z:b.z});if(trace.length>6)trace.shift();}return; }
   if(b.mode==='dead')return;
   const aerial=b.mode==='pass'?playerById(match,b.aerialTargetId):null;
   if(aerial?.animation.action?.awaitingCatch&&aerial.animation.tick===0)return;
