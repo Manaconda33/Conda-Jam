@@ -1176,9 +1176,40 @@ function checkBallProtection(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #196 installs exact eligible transition and protection-cost scope.
+const release193='67ccd76fc8e0951cafc004f9cb8dd2223fa52a69';
+const fastBreakHead='0d3bcd83e7dc0ce9f0ec5ce0e2f43404fc80c7af';
+const fastBreakFiles={
+ 'src/core/ai.js':{before:'47b739c9ded0727226c381b1662479f7c3c0933d',after:'77d28cf680212a657731a644ef3d59b27310e829'},
+ 'src/core/simulation.js':{before:'7ae7be96e9da81352e398723f7c2f9071a0a574d',after:'9759ded3ffa47203cbd0dba661c9510856210132'},
+ 'src/main.js':{before:'aa92441227842d80bd1d4386a852e435d6b6fda9',after:'f14b2ff4110e83060b566c1eead374efc80473ae'}
+};
+function checkFastBreak(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkBallProtection(repo,'e2687647c3c4e7e86963315afe2eb2855cbd376f',
+   '51f4dba8e95a7ce443959abfac0a9b45f1d2eefe',release193);
+ fail(repo.tree(release193)==='bed96fcf60c5686342c2e7ae34e3a0fa7b11fa0d','wrong #193 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release193,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(fastBreakHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===fastBreakHead&&source?.length===1&&source[0]===release193&&repo.tree(fastBreakHead)==='303156663c0a386a3ef5b6d1112f7dd88ee5a757','wrong #195 ancestry or tree');
+ exactChanges(repo.changes(release193,fastBreakHead),fastBreakFiles);
+ exactChanges(repo.changes(base,tip),fastBreakFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release193){
+    fail(String(number)==='196','only fast-break scope PR #196 is eligible');
+    checkFastBreak(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true,ballProtection:true,fastBreak:false};
+  }
+  if(head===fastBreakHead){
+    fail(String(number)==='195','only fast-break PR #195 is eligible');
+    checkFastBreak(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true,ballProtection:true,fastBreak:true};
+  }
   if(base===release191){
     fail(String(number)==='194','only ball-protection scope PR #194 is eligible');
     checkBallProtection(repo,'HEAD',head);
@@ -1668,6 +1699,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release193||head===fastBreakHead){
+    checkFastBreak(repo,base===release193?'HEAD':base);
+    return true;
+  }
   if(base===release191||head===ballProtectionHead){
     checkBallProtection(repo,base===release191?'HEAD':base);
     return true;
@@ -1877,7 +1912,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const ballProtection=head===ballProtectionHead,slideRip=head===slideRipHead||base===release191||ballProtection;
+  const fastBreak=head===fastBreakHead,ballProtection=head===ballProtectionHead||base===release193||fastBreak;
+  const slideRip=head===slideRipHead||base===release191||ballProtection;
   const sideDefense=head===sideDefenseHead||base===release189||slideRip;
   const secondRead=head===secondReadHead||base===release187||sideDefense;
   const arcadeAttack=head===arcadeAttackHead||base===release185||secondRead;
@@ -1923,10 +1959,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense,slideRip,ballProtection};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense,slideRip,ballProtection,fastBreak};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.fastBreak&&Object.hasOwn(fastBreakFiles,path)){
+    fail(head===fastBreakFiles[path].after,'unreviewed fast-break object '+path);
+    head=fastBreakFiles[path].before;
+  }
   if(era.ballProtection&&Object.hasOwn(ballProtectionFiles,path)){
     fail(head===ballProtectionFiles[path].after,'unreviewed ball-protection object '+path);
     head=ballProtectionFiles[path].before;
