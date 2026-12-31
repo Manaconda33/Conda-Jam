@@ -1135,9 +1135,39 @@ function checkSideDefense(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #192 installs exact eligible manual slide-steal rip scope.
+const release189='ab3dd2360efbf06cd95ce5649ca63ad53c65f9b0';
+const slideRipHead='0a26895e67ef546cb3f41c144dc821877e52f804';
+const slideRipFiles={
+ 'src/core/simulation.js':{before:'0036bad2624493f96e46f3ad8f53b9b7fbcc227c',after:'1cd02ed0a3cf6425e4c840562f6ca0b2f7604a60'},
+ 'src/main.js':{before:'602472305971a9d384e626b4c324fde60a964dee',after:'12b9dbd18246586eff6883a30d09d29d323a10c8'}
+};
+function checkSlideRip(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkSideDefense(repo,'7c0c81fa30495b1d4d589277cb1617b2c462e73c',
+   '08962ac235000e838e68e1aefe112bd9003c7e30',release189);
+ fail(repo.tree(release189)==='088a3b82b2b8b68b0f2d5c39053ffb61201a112e','wrong #189 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release189,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(slideRipHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===slideRipHead&&source?.length===1&&source[0]===release189&&repo.tree(slideRipHead)==='a628bd00ed4d398876d0b786eeee3624d8f11e77','wrong #191 ancestry or tree');
+ exactChanges(repo.changes(release189,slideRipHead),slideRipFiles);
+ exactChanges(repo.changes(base,tip),slideRipFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release189){
+    fail(String(number)==='192','only slide-rip scope PR #192 is eligible');
+    checkSlideRip(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:false};
+  }
+  if(head===slideRipHead){
+    fail(String(number)==='191','only slide-rip PR #191 is eligible');
+    checkSlideRip(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true};
+  }
   if(base===release187){
     fail(String(number)==='190','only side-defense scope PR #190 is eligible');
     checkSideDefense(repo,'HEAD',head);
@@ -1607,6 +1637,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release189||head===slideRipHead){
+    checkSlideRip(repo,base===release189?'HEAD':base);
+    return true;
+  }
   if(base===release187||head===sideDefenseHead){
     checkSideDefense(repo,base===release187?'HEAD':base);
     return true;
@@ -1808,7 +1842,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const sideDefense=head===sideDefenseHead,secondRead=head===secondReadHead||base===release187||sideDefense;
+  const slideRip=head===slideRipHead,sideDefense=head===sideDefenseHead||base===release189||slideRip;
+  const secondRead=head===secondReadHead||base===release187||sideDefense;
   const arcadeAttack=head===arcadeAttackHead||base===release185||secondRead;
   const setPullup=head===setPullupHead||base===release183||arcadeAttack;
   const deflectionTrail=head===deflectionTrailHead||base===release181||setPullup;
@@ -1852,10 +1887,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense,slideRip};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.slideRip&&Object.hasOwn(slideRipFiles,path)){
+    fail(head===slideRipFiles[path].after,'unreviewed slide-rip object '+path);
+    head=slideRipFiles[path].before;
+  }
   if(era.sideDefense&&Object.hasOwn(sideDefenseFiles,path)){
     fail(head===sideDefenseFiles[path].after,'unreviewed side-defense object '+path);
     head=sideDefenseFiles[path].before;
