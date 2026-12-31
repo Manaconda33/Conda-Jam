@@ -1218,9 +1218,42 @@ function checkRimRecovery(repo,base,expectedHead,tip='HEAD'){
  return update;
 }
 
+// #200 installs exact eligible transition and protection-cost scope.
+const release197='73ee75bd2a8ab442a4c8e2dbd03fc732ba452e90';
+const signatureIdentityHead='7445ccff9800ab7865b77cb6fbd0fe65161f6b92';
+const signatureIdentityFiles={
+ 'src/core/animation.js':{before:'c8960deae168be703a421a8cac40d9e6efb2c6d3',after:'0f10aa1bd96c77445210aa454d948f807d35e12f'},
+ 'src/content/teams.js':{before:'f113043ac852e25f454e1c7acdfa8a9ceee7365e',after:'0fb31e6dddd849be514589e787287eb96c5c9318'},
+ 'src/core/ai.js':{before:'003933088f5e7f87c6732ec1a19095a60d7e7344',after:'37e4a5038294d6c20eae3662da8c005e035fd632'},
+ 'src/core/simulation.js':{before:'59114508c87a252e98e8fe1d110d0f1b091de04c',after:'adb77785cbc352ae5fe1fb7252911e016889a316'},
+ 'src/main.js':{before:'6119633be0c948c4ae35fc100166ff495db2a999',after:'ef6f09704c51ea3cd9ebdb6b778c4e42071deb89'}
+};
+function checkSignatureIdentity(repo,base,expectedHead,tip='HEAD'){
+ const installed=checkRimRecovery(repo,'9f7f0db4d272f3082c69ad19050fd200d2a4e8f2',
+   '706365ee0911ae25e5d8571f9d27e67ce20550fa',release197);
+ fail(repo.tree(release197)==='651754a9cfe257f5ad93bec4e71ec99caaa7aacf','wrong #197 release tree');
+ const update=checkVerifier(repo,base,expectedHead,release197,installed);
+ if(base==='HEAD')return;
+ const merge=repo.parents(tip),source=repo.parents(signatureIdentityHead);
+ fail(merge?.length===2&&merge[0]===base&&merge[1]===signatureIdentityHead&&source?.length===1&&source[0]===release197&&repo.tree(signatureIdentityHead)==='1b7d70e2a9702b0f6e26813e1954ecf380080593','wrong #199 ancestry or tree');
+ exactChanges(repo.changes(release197,signatureIdentityHead),signatureIdentityFiles);
+ exactChanges(repo.changes(base,tip),signatureIdentityFiles);
+ return update;
+}
+
 export function assertPullRequestEvolutionScope(base,head,number,repo=repository){
   fail(sha(base)&&sha(head),'missing trusted PR identity');
   checkOrigin(repo);
+  if(base===release197){
+    fail(String(number)==='200','only signature-identity scope PR #200 is eligible');
+    checkSignatureIdentity(repo,'HEAD',head);
+    return {policyVersion:37,verifierMigration:true,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true,ballProtection:true,fastBreak:true,rimRecovery:true,signatureIdentity:false};
+  }
+  if(head===signatureIdentityHead){
+    fail(String(number)==='199','only signature-identity PR #199 is eligible');
+    checkSignatureIdentity(repo,base);
+    return {policyVersion:37,verifierMigration:false,possession:true,camera:true,inbound:true,contact:true,chase:true,edge:true,windmill:true,nox:true,net:true,markers:true,audio:true,touch:true,contest:true,final:true,contactAudio:true,landscape:true,runback:true,contactVisual:true,contactIdentity:true,series:true,looseContrast:true,championship:true,shotTiming:true,teammateSpacing:true,offscreenTeammate:true,possessionRegain:true,airborneLooseFloor:true,shotWindowAudio:true,clutchCpu:true,decimalClock:true,deadlineAudio:true,passClock:true,latePossessionShot:true,deepShotFrame:true,clutchScoreSelection:true,clutchContestedGather:true,pressureOutletPass:true,jumperGatherBrake:true,defensiveSwitches:true,rimCloseout:true,carrierTurn:true,deflectionTrail:true,setPullup:true,arcadeAttack:true,secondRead:true,sideDefense:true,slideRip:true,ballProtection:true,fastBreak:true,rimRecovery:true,signatureIdentity:true};
+  }
   if(base===release195){
     fail(String(number)==='198','only rim-recovery scope PR #198 is eligible');
     checkRimRecovery(repo,'HEAD',head);
@@ -1730,6 +1763,10 @@ export function assertPullRequestEvolutionScope(base,head,number,repo=repository
 export function validateRelease(repo=repository){
   checkOrigin(repo);
   const [base,head]=repo.parents('HEAD');
+  if(base===release197||head===signatureIdentityHead){
+    checkSignatureIdentity(repo,base===release197?'HEAD':base);
+    return true;
+  }
   if(base===release195||head===rimRecoveryHead){
     checkRimRecovery(repo,base===release195?'HEAD':base);
     return true;
@@ -1947,7 +1984,8 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const era=previousEvolution(paths,objects);
   fail(era.policyVersion===36&&era.lulaFull&&era.visualQa&&era.kriosVisualQa,'incomplete historical artwork review');
   const [base,head]=repo.parents('HEAD');
-  const rimRecovery=head===rimRecoveryHead,fastBreak=head===fastBreakHead||base===release195||rimRecovery;
+  const signatureIdentity=head===signatureIdentityHead,rimRecovery=head===rimRecoveryHead||base===release197||signatureIdentity;
+  const fastBreak=head===fastBreakHead||base===release195||rimRecovery;
   const ballProtection=head===ballProtectionHead||base===release193||fastBreak;
   const slideRip=head===slideRipHead||base===release191||ballProtection;
   const sideDefense=head===sideDefenseHead||base===release189||slideRip;
@@ -1995,10 +2033,14 @@ export function assertVersionedSourceEvolution(snapshot,repo=repository){
   const contact=head===contactHead||base===release104||chase;
   const inbound=head===inboundHead||base===release102||contact;
   return {...era,policyVersion:37,possession,camera:head===cameraHead||base===release100||inbound,
-    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense,slideRip,ballProtection,fastBreak,rimRecovery};
+    inbound,contact,chase,edge,windmill,nox,net,markers,audio,touch,contest,final,contactAudio,landscape,runback,contactVisual,contactIdentity,series,looseContrast,championship,shotTiming,teammateSpacing,offscreenTeammate,possessionRegain,airborneLooseFloor,shotWindowAudio,clutchCpu,decimalClock,deadlineAudio,passClock,latePossessionShot,deepShotFrame,clutchScoreSelection,clutchContestedGather,pressureOutletPass,jumperGatherBrake,defensiveSwitches,rimCloseout,carrierTurn,deflectionTrail,setPullup,arcadeAttack,secondRead,sideDefense,slideRip,ballProtection,fastBreak,rimRecovery,signatureIdentity};
 }
 
 export function assertCurrentPinnedSource(path,original,head,era){
+  if(era.signatureIdentity&&Object.hasOwn(signatureIdentityFiles,path)){
+    fail(head===signatureIdentityFiles[path].after,'unreviewed signature-identity object '+path);
+    head=signatureIdentityFiles[path].before;
+  }
   if(era.rimRecovery&&Object.hasOwn(rimRecoveryFiles,path)){
     fail(head===rimRecoveryFiles[path].after,'unreviewed rim-recovery object '+path);
     head=rimRecoveryFiles[path].before;
