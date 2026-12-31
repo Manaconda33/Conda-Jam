@@ -240,10 +240,12 @@ jobs:
           installed198 = '9f7f0db4d272f3082c69ad19050fd200d2a4e8f2'
           rim_recovery = 'f7d67baaf4f609e48ab29d79542ce80ab4d29cc0'
           release197 = '73ee75bd2a8ab442a4c8e2dbd03fc732ba452e90'
+          installed200 = 'a2364bdee1b6cc34af6cc3b378adf2f074734766'
+          reviewed200 = '95a4fd3ce4f8e18f9f463968977e76056fdcc960'
           game = '7445ccff9800ab7865b77cb6fbd0fe65161f6b92'
           gate = '.github/workflows/possession-source-review.yml'
-          # The #200 tree excluding this workflow. The reviewed head pins the whole tree.
-          payload = '590b0b3cf89f747aa70e455b6fb32d06cac56e25'
+          # The #201 corrective scope tree excluding this workflow. The reviewed head pins the whole tree.
+          payload = 'c99fc62cbf527255d2ee17bcb741c36f7b92caff'
 
           def require(ok, message):
               if not ok:
@@ -322,7 +324,8 @@ jobs:
           protect_scope, protect_pr = pull(194), pull(193)
           break_scope, break_pr = pull(196), pull(195)
           recovery_scope, recovery_pr = pull(198), pull(197)
-          scope, current = pull(200), pull(199)
+          signature_scope = pull(200)
+          scope, current = pull(201), pull(199)
           del os.environ['GH_TOKEN']
           identity(policy, 98, 5834309925, 'possession-policy-v37')
           require(policy['merged'] and policy['merge_commit_sha'] == installed and
@@ -732,10 +735,14 @@ jobs:
           require(recovery_pr['merged'] and recovery_pr['merge_commit_sha'] == release197 and
                   recovery_pr['base']['sha'] == installed198 and recovery_pr['head']['sha'] == rim_recovery,
                   'Unexpected #197 release')
-          identity(scope, 200, None, 'signature-identity-scope', 'dot/conda-jam-')
+          identity(signature_scope, 200, 6157141238, 'signature-identity-scope', 'dot/conda-jam-')
+          require(signature_scope['merged'] and signature_scope['merge_commit_sha'] == installed200 and
+                  signature_scope['base']['sha'] == release197 and signature_scope['head']['sha'] == reviewed200,
+                  'Unexpected #200 installation')
+          identity(scope, 201, None, 'signature-identity-reconstruction-scope', 'dot/conda-jam-')
           require(scope['merged'] and scope['merge_commit_sha'] == main and
-                  scope['base']['sha'] == release197 and scope['head']['sha'] == reviewed,
-                  'Main must be the reviewed #200 merge')
+                  scope['base']['sha'] == installed200 and scope['head']['sha'] == reviewed,
+                  'Main must be the reviewed #201 corrective merge')
           identity(current, 199, 6157116778, 'signature-identity', 'dot/conda-jam-')
           require(current['state'] == 'open' and current['head']['sha'] == game and
                   current['base']['sha'] == main, 'Stale #199 base or head')
@@ -752,7 +759,7 @@ jobs:
 
           git('init', '--quiet', '--bare')
           git('remote', 'add', 'origin', f'https://github.com/{repo}.git')
-          git('fetch', '--quiet', '--no-tags', '--depth=107', '--filter=blob:none', 'origin',
+          git('fetch', '--quiet', '--no-tags', '--depth=109', '--filter=blob:none', 'origin',
               'refs/heads/main:refs/check/base', 'refs/pull/199/head:refs/check/head',
               'refs/pull/199/merge:refs/check/merge')
           merge = rev('refs/check/merge')
@@ -1074,8 +1081,11 @@ jobs:
           require(parents(release197) == [installed198, rim_recovery] and parents(rim_recovery) == [release195] and
                   rev(rim_recovery+'^{tree}') == '05a9788f7ed271d0f805b35ed4f7012449bc22d0' and
                   rev(release197+'^{tree}') == '651754a9cfe257f5ad93bec4e71ec99caaa7aacf', 'Wrong #197 ancestry or tree')
-          require(parents(main) == [release197, reviewed] and parents(reviewed) == [release197] and
-                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #200 ancestry or tree')
+          require(parents(installed200) == [release197, reviewed200] and parents(reviewed200) == [release197] and
+                  rev(installed200+'^{tree}') == rev(reviewed200+'^{tree}') ==
+                  '0a31a850dab11becf14c479b4871069469c73178', 'Wrong #200 ancestry or tree')
+          require(parents(main) == [installed200, reviewed] and parents(reviewed) == [installed200] and
+                  rev(main+'^{tree}') == rev(reviewed+'^{tree}'), 'Wrong #201 correction ancestry or tree')
           require(parents(merge) == [main, game] and parents(game) == [release197] and
                   rev(game+'^{tree}') == '1b7d70e2a9702b0f6e26813e1954ecf380080593', 'Wrong #199 ancestry or tree')
 
@@ -1084,7 +1094,10 @@ jobs:
           require(git('ls-tree', main, '--', gate).startswith(b'100644 blob '), 'Wrong gate mode')
           git('update-index', '-z', '--index-info', data=b'0 '+b'0'*40+b'\t'+gate.encode()+b'\0')
           require(git('write-tree', '--missing-ok').decode().strip() == payload, 'Policy drift')
-          paths = ['src/core/ai.js', 'src/core/simulation.js', 'src/main.js']
+          paths = ['src/content/teams.js', 'src/core/ai.js', 'src/core/animation.js',
+                   'src/core/simulation.js', 'src/main.js']
+          require(git('diff', '--name-only', '-z', release197, game, '--').split(b'\0')[:-1] ==
+                  [path.encode() for path in paths], 'Canonical game path reconstruction mismatch')
           entries = git('ls-tree', '-z', game, '--', *paths)
           diff = ['diff', '--raw', '-z', '--no-abbrev', '--no-renames', '--no-ext-diff',
                   '--no-textconv', '--ignore-submodules=none']
