@@ -627,6 +627,28 @@ export function protectionRead(match,p){
   return {guardId:g.id,ticks,ready:p.z<=.05&&!p.stun&&!p.animation?.action&&!p.charge&&!p.arcadeShield&&!p.shieldCooldown&&p.stamina>=16};
 }
 
+// A body read is derived from actual geometry and commitment; it never
+// asserts a future catch/steal, mutates rules, or samples the RNG.
+export function actionBodyRead(match,p){
+  if(!p||match.practice||match.difficulty==='Rookie'||match.phase!=='playing'||match.pause||match.scorePause||p.stun||p.z>.05||p.animation?.action||p.animation?.jump)return null;
+  const carrier=match.players.find(q=>q.hasBall);
+  const guard=carrier&&protectionRead(match,carrier);
+  if(guard?.guardId===p.id)return {kind:'guard-ready',targetId:carrier.id,eligible:guard.ready,ticks:guard.ticks,side:p.arcadeSlide?.side??(Math.sign(carrier.y-p.y)||1),dir:carrier.team===0?1:-1};
+  if(p.arcadeShield&&p.hasBall)return {kind:'shield',dir:p.arcadeShield.dir,side:p.arcadeShield.side,ticks:11-p.arcadeShield.age};
+  const b=match.fastBreak;
+  if(!b||!carrier||carrier.team!==b.team||match.ball.mode!=='carried')return null;
+  const dir=b.team===0?1:-1;
+  if(p.team===b.team&&p!==carrier){
+    const advance=(p.x-carrier.x)*dir;if(advance<7||advance>64||p.vx*dir<.15)return null;
+    const start=heldBallPoint(carrier),travel=clamp(Math.hypot(p.x-start.x,p.y-start.y)/2.15,6,22),lead=clamp(travel*.66,4,14);
+    const x=clamp(p.x+p.vx*lead,2,198),y=clamp(p.y+p.vy*lead,2,98),dx=x-start.x,dy=y-start.y,l2=dx*dx+dy*dy||1;
+    const covered=match.players.some(q=>q.team!==b.team&&!q.stun&&[0,4,8].some(n=>{const qx=q.x+q.vx*n-start.x,qy=q.y+q.vy*n-start.y,t=(qx*dx+qy*dy)/l2;return t>0&&t<1.07&&Math.hypot(qx-t*dx,qy-t*dy)<5.4;}));
+    return {kind:covered?'outlet-covered':'outlet-ready',dir,side:Math.sign(p.y-carrier.y)||1,targetId:carrier.id};
+  }
+  if(p.transitionRecovery&&p.team!==b.team)return {kind:'rim-recover',dir,side:Math.sign(p.y-50)||1};
+  return null;
+}
+
 function startDuelReads(match,frames){
   if(match.practice||match.difficulty==='Rookie')return;
   if(match.arcadeLoose&&(match.ball.mode!=='loose'||++match.arcadeLoose.age>90))delete match.arcadeLoose;
@@ -661,6 +683,18 @@ function transitionMove(match,p,inp){
   p.vx=vx;p.vy=vy;p.x=clamp(p.x+vx,COURT.minX,COURT.maxX);p.y=clamp(p.y+vy,COURT.minY,COURT.maxY);p.facing=dir;p.anim='run';p.stamina=Math.max(0,p.stamina-(live?.52:.35));a.trace??=[];a.trace.push({x:p.x,y:p.y});if(a.trace.length>7)a.trace.shift();return true;
 }
 
+function transitionRecoveryMove(match,p,inp){
+  // CPU chooses a real rim-recovery route. Explicit human input never
+  // participates; neither a neutral nor a late human receives a free sprint.
+  delete p.transitionRecovery;
+  const b=match.fastBreak;
+  if(!b||p.team===b.team||match.humanPlayerIds?.includes(p.id)||!inp.transitionRecover||!inp.turbo||p.stamina<14||p.z>.05||p.stun||p.animation?.action||p.animation?.jump)return false;
+  const dir=b.team===0?1:-1,mag=Math.hypot(inp.x,inp.y),ix=mag?inp.x/mag:0,iy=mag?inp.y/mag:0;
+  if(ix*dir<.35)return false;
+  const pace=1.02*(p.speed/.165),vx=ix*pace,vy=iy*pace;
+  if(!arcadeLaneOpen(match,p,vx,vy,4.2))return false;
+  p.vx=vx;p.vy=vy;p.x=clamp(p.x+vx,COURT.minX,COURT.maxX);p.y=clamp(p.y+vy,COURT.minY,COURT.maxY);p.facing=dir;p.anim='run';p.stamina=Math.max(0,p.stamina-.62);p.transitionRecovery=true;return true;
+}
 function transitionRunnerMove(match,p,inp){
   const b=match.fastBreak;
   if(!b||p.hasBall||p.stun||p.animation?.action||p.z>.05||p.stamina<12||!inp.turbo||!inp.transitionRunner)return false;
@@ -694,7 +728,7 @@ function integratePlayers(match, inputs) {
       if(holder){const dx=Math.abs(p.x-holder.x),dy=holder.y-p.y,edge=4.2+(holder.strength-p.strength)/250;if(dx<edge&&dy*p.vy>0)p.vy=Math.sign(p.vy)*Math.min(Math.abs(p.vy),Math.max(0,Math.abs(dy)-Math.sqrt(Math.max(0,edge*edge-dx*dx))));}
       p.y=clamp(p.y+p.vy,COURT.minY,COURT.maxY);p.facing=-a.dir;continue;
     }
-    if(shieldMove(match,p,inp)||transitionMove(match,p,inp)||transitionRunnerMove(match,p,inp))continue;
+    if(transitionRecoveryMove(match,p,inp)||shieldMove(match,p,inp)||transitionMove(match,p,inp)||transitionRunnerMove(match,p,inp))continue;
     if(arcadeMove(match,p,inp))continue;
     if(arcadeDefensiveSlide(match,p,inp))continue;
     if (p.stun>0) { p.stun--; p.vx*=.86;p.vy*=.86; }
