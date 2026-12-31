@@ -224,6 +224,31 @@ function defenseInput(ctx, match, state, p, tuning) {
   const t = inCourt(court, target);
   Object.assign(out, move(p, t, chase || dist(p, t) > 3));
 
+  // Commit the CPU on-ball guard to the same readable physical side-step
+  // against a human handler. Observe only the existing movement and body
+  // geometry; never look ahead to the player's current control input.
+  if (actualMan?.hasBall && match.humanPlayerIds?.includes(actualMan.id) &&
+      !match.practice && match.difficulty !== 'Rookie' && !p.stun &&
+      !p.animation?.action && p.z < .05 && actualMan.z < .4 &&
+      !actualMan.animation?.action && !actualMan.charge) {
+    const direction=actualMan.team===0?1:-1,gap=dist(p,actualMan);
+    const slide=p.arcadeSlide,dy=actualMan.y-p.y;
+    if(slide && slide.age<=13){
+      const side=slide.side;
+      if(slide.phase==='slide'&&slide.age>=5&&p.stamina>=9&&
+         (p.x-actualMan.x)*direction>.5&&side*(actualMan.y-slide.originY)>1.2&&
+         side*dy>-1.8&&side*actualMan.vy>.10&&gap<7.2){
+        return {...out,x:0,y:side,turbo:true,duelDefense:true,stealPressed:true};
+      }
+      return {...out,x:0,y:side,turbo:side*dy>-.6&&side*actualMan.vy>.10,duelDefense:true};
+    }
+    if(!p.slideCooldown&&p.stamina>=29&&gap>5&&gap<13&&
+       (p.x-actualMan.x)*direction>3&&Math.abs(dy)>2.5&&Math.abs(dy)<10&&
+       Math.abs(actualMan.vy)>.34&&Math.sign(dy)*actualMan.vy>.34){
+      return {...out,x:0,y:Math.sign(dy),turbo:true,duelDefense:true};
+    }
+  }
+
   if (actualMan?.hasBall && dist(p, actualMan) < 6 && state.tick >= (state.nextSteal[p.id] ?? 0) && match.possessionAge > tuning.reaction) {
     if (rand() < profile.stealChance) { out.stealPressed = true; state.nextSteal[p.id] = state.tick + tuning.stealCooldown; }
     else if (rand() < 0.0015) { out.shovePressed = true; state.nextSteal[p.id] = state.tick + tuning.stealCooldown; }
