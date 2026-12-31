@@ -254,6 +254,20 @@ function actions(match, inputMap) {
       }
     } else if (!offense && inp.stealPressed) {
       const holder = match.players.find(a=>a.hasBall && a.team !== p.team);
+      // A planted side-step is only an opportunity. STEAL explicitly commits
+      // the reaching hand; a retreat, pass, or late tap can still beat it.
+      const slide=p.arcadeSlide,dir=holder?.team===0?1:-1;
+      if(slide?.phase==='slide'&&slide.age>=5&&p.stamina>=9&&holder&&!holder.animation?.action&&
+         match.humanPlayerIds?.includes(p.id)&&!match.practice&&p.z<.05&&holder.z<.4&&
+         (p.x-holder.x)*dir>.5&&slide.side*(holder.y-slide.originY)>1.2&&slide.side*(holder.y-p.y)>-1.8&&slide.side*holder.vy>.10&&
+         Math.hypot(holder.x-p.x,holder.y-p.y)<7.2){
+        const point=heldBallPoint(holder);
+        if(point.z<3.2&&Math.hypot(point.x-p.x,point.y-p.y)<8.2){
+          p.stamina-=8;delete p.arcadeSlide;p.facing=-dir;p.arcadeRip={side:slide.side,dir,age:0,originX:p.x,originY:p.y};
+          queueAction(p,'steal',{kind:'rip',targetId:holder.id,side:slide.side,dir},'steal');
+          p.vx=0;p.vy=slide.side*.60;continue;
+        }
+      }
       queueAction(p,'steal',{kind:'steal',targetId:holder?.id});
     }
     if(!offense&&inp.shovePressed){
@@ -309,6 +323,7 @@ function advanceAnimations(match){
   for(const [p,a] of existing){
     if(p.animation!==a)continue; // A newly queued receiver starts at tick 0 even if listed after its passer.
     a.tick++;
+    if(p.arcadeRip&&++p.arcadeRip.age>12)delete p.arcadeRip;
     const action=a.action;
     if(action && ['shot','pass','dunk'].includes(action.kind) && (p.stun>0 || (action.awaitingCatch ? match.ball.mode!=='pass'||match.ball.lastTouch!==action.passerId||match.ball.aerialTargetId!==p.id : action.released ? match.ball.mode!=='dunk'||match.ball.attemptId!==action.attemptId : !p.hasBall||match.ball.ownerId!==p.id))) {delete a.action;delete a.jump;continue;}
     if(a.jump){
@@ -317,7 +332,33 @@ function advanceAnimations(match){
         p.z=a.tick<=takeoff||a.tick>=finish?0:a.tick<=peak?2*Math.sin((a.tick-takeoff)/(peak-takeoff)*Math.PI/2):2*Math.sin((finish-a.tick)/(finish-peak)*Math.PI/2);p.vz=0;
       }
     }
-    if(action?.kind==='steal'){
+    if(action?.kind==='rip'){
+      if(p.stun>0){delete a.action;continue;}
+      const anchor=anchorTick('steal','grab'),holder=playerById(match,action.targetId);
+      if(a.tick<=anchor&&holder&&holder.team!==p.team&&!holder.stun&&!holder.animation?.action&&holder.hasBall&&match.ball.mode==='carried'&&match.ball.ownerId===holder.id){
+        const point=heldBallPoint(holder),hand=heldBallPoint(p);
+        // The arm sweeps into the ball's path from the planted body. A low
+        // exposed dribble can meet that sweep on ANY contact tick, not just
+        // a single pose sample. One touch, never a homing swipe.
+        const span=clamp(a.tick/anchor,0,1),reach=2.8+1.6*span;
+        const reachX=p.x-action.dir*reach,reachY=p.y+action.side*(.6+span*.8);
+        const vx=reachX-p.x,vy=reachY-p.y,t=clamp(((point.x-p.x)*vx+(point.y-p.y)*vy)/(vx*vx+vy*vy),0,1);
+        const handGap=Math.hypot(point.x-(p.x+t*vx),point.y-(p.y+t*vy));
+        const physical=holder.z<.4&&point.z<3.2&&handGap<3.15&&Math.abs(hand.z-point.z)<2.8&&
+          (p.x-holder.x)*action.dir>.1&&Math.hypot(holder.x-p.x,holder.y-p.y)<7.2;
+        // On a missed sweep, preserve the ordinary steal's existing final
+        // anchor/reach/chance rather than arbitrarily nerfing the input.
+        const ordinary=!physical&&a.tick===anchor&&Math.hypot(holder.x-p.x,holder.y-p.y)<8&&rand(match)<.1+p.steal/400;
+        if(physical||ordinary){
+          const dx=p.x-point.x,dy=p.y-point.y,len=Math.hypot(dx,dy)||1;
+          if(physical&&p.arcadeRip)p.arcadeRip.contact={...point,age:p.arcadeRip.age};
+          holder.stun=physical?18:30;holder.vx*=.25;holder.vy*=.25;delete holder.arcadeAttack;p.steals++;
+          releaseOwner(match);Object.assign(match.ball,{...point,mode:'loose',ownerId:null,targetId:null,aerialTargetId:null,attemptId:null,scored:false,vx:dx/len*.62,vy:dy/len*.62,vz:.19,lastTouch:p.id});
+          event(match,`${p.name} pokes it loose!`);delete a.action;
+        }
+      }
+      if(a.tick>=anchor)delete a.action;
+    }else if(action?.kind==='steal'){
       if(p.stun>0){delete a.action;continue;}
       if(a.tick===anchorTick('steal','grab')){
         delete a.action;const holder=playerById(match,action.targetId);
@@ -540,6 +581,14 @@ function integratePlayers(match, inputs) {
     const inp=map.get(p.id)??createInput(p.id);
     p.poseFrames=animationClips[p.animation.clip].loop?0:Math.max(0,animationDuration(p.animation.clip)-p.animation.tick);
     if(p.animation.action?.kind==='dunk')continue;
+    if(p.animation.action?.kind==='rip'){
+      const a=p.animation.action,holder=playerById(match,a.targetId);
+      // Set feet and reach on the chosen side without moving through the
+      // other player's body. A pass/retreat isn't magnetically followed.
+      p.vx=0;p.vy=a.side*.60;
+      if(holder){const dx=Math.abs(p.x-holder.x),dy=holder.y-p.y,edge=4.2+(holder.strength-p.strength)/250;if(dx<edge&&dy*p.vy>0)p.vy=Math.sign(p.vy)*Math.min(Math.abs(p.vy),Math.max(0,Math.abs(dy)-Math.sqrt(Math.max(0,edge*edge-dx*dx))));}
+      p.y=clamp(p.y+p.vy,COURT.minY,COURT.maxY);p.facing=-a.dir;continue;
+    }
     if(arcadeMove(match,p,inp))continue;
     if(arcadeDefensiveSlide(match,p,inp))continue;
     if (p.stun>0) { p.stun--; p.vx*=.86;p.vy*=.86; }

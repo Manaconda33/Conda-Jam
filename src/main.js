@@ -549,7 +549,7 @@ const keyDefaults=[{up:'w',down:'s',left:'a',right:'d',shoot:'j',pass:'k',turbo:
 const savedControls=Array.isArray(saved.controls)?saved.controls:[],savedKeys=savedControls.flatMap(m=>keyActions.map(([action])=>m?.[action])),validSavedControls=savedControls.length===2&&savedControls.every(m=>keyActions.every(([action])=>typeof m?.[action]==='string'&&m[action].length>0))&&new Set(savedKeys).size===14;
 let keysByPlayer=validSavedControls?savedControls.map(m=>({...m})):keyDefaults.map(m=>({...m}));const keys=new Set(),pressed=new Set();let bindingCapture=null;
 function keyLabel(key){return key===' '?'SPACE':key.startsWith('arrow')?key.slice(5).toUpperCase():key.toUpperCase()}
-function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive on offense, slide laterally on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause']);$('game-controls-hint').textContent=`${move} MOVE · HOLD ${keyLabel(m.shoot)}, RELEASE TO SHOOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO CUT/DRIVE · DEFENSE SIDE SLIDE · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK / OOP · ENTER PAUSE`;}
+function refreshControlHints(){const make=(node,parts)=>{node.replaceChildren();for(const part of parts){if(Array.isArray(part)){const k=document.createElement('kbd');k.textContent=part.join(' ');node.append(k)}else node.append(document.createTextNode(part))}};const m=keysByPlayer[0],move=[m.up,m.left,m.down,m.right].map(keyLabel).join(' ');make($('controls-hint'),[[move],' move ',[keyLabel(m.shoot)],' shoot/block · hold to charge ',[keyLabel(m.pass)],' pass/steal ',[keyLabel(m.turbo)],' turbo · cut/drive on offense, slide then steal on defense ',[`${keyLabel(m.turbo)}+${keyLabel(m.pass)}`],' check / alley-oop ',['ENTER'],' pause']);$('game-controls-hint').textContent=`${move} MOVE · HOLD ${keyLabel(m.shoot)}, RELEASE TO SHOOT · ${keyLabel(m.pass)} PASS/STEAL · ${keyLabel(m.turbo)} TURBO CUT/DRIVE · DEFENSE SLIDE THEN STEAL · ${keyLabel(m.turbo)}+${keyLabel(m.pass)} CHECK / OOP · ENTER PAUSE`;}
 const bindingGrid=$('key-bindings');function refreshBindingButtons(){for(const button of bindingGrid.querySelectorAll('button')){const m=keysByPlayer[Number(button.dataset.player)];button.textContent=`P${Number(button.dataset.player)+1} · ${button.dataset.label}  [${keyLabel(m[button.dataset.action])}]`}}
 for(let player=0;player<2;player++)for(const [action,label] of keyActions){const button=document.createElement('button');button.type='button';button.dataset.player=String(player);button.dataset.action=action;button.dataset.label=label;button.addEventListener('click',()=>{bindingCapture={player,action,button};button.textContent=`P${player+1} · ${label}  [PRESS A KEY]`;eventText(`Rebinding P${player+1} ${label}. Press an unused key, or Escape to cancel.`)});bindingGrid.append(button)}
 refreshBindingButtons();refreshControlHints();
@@ -1160,6 +1160,11 @@ function drawOnCourtSignature(player){
 // previous simulation position, never a predicted path or fictitious ghost.
 const arcadeSoundMoves=new WeakSet(),arcadeSoundFinishes=new WeakSet(),arcadeSoundCounters=new WeakSet(),arcadeSlideSounds=new WeakSet();
 function arcadePose(p){
+  const rip=p.arcadeRip;
+  if(rip&&p.animation?.clip==='steal'&&p.z<.05&&!p.stun){
+    const t=rip.age<3?(.7+.1*rip.age):Math.max(0,1-(rip.age-3)/8);
+    return [1+.32*t,1-.27*t,-rip.dir*.34*t*p.facing];
+  }
   const a=p.arcadeAttack;
   if(a?.earned&&a.phase!=='contained'){
     if(a.phase==='counterPlant')return [1.21,.68,.12*a.side];
@@ -1191,6 +1196,17 @@ function arcadePose(p){
 }
 function paintDefensiveFootwork(){
   for(const p of match.players){
+    const rip=p.arcadeRip,hit=rip?.contact;
+    if(hit&&rip.age-hit.age<=7){
+      const [x,y]=project(hit.x,hit.y,hit.z),[ox,oy]=project(rip.originX,rip.originY,hit.z),dx=x-ox,dy=y-oy,len=Math.hypot(dx,dy)||1,nx=dx/len,ny=dy/len,fade=1-(rip.age-hit.age)/8;
+      // A short earned swat follows the actual contact point, not a forecast
+      // or score label. Reduced flash stays a steady subdued stroke.
+      ctx.save();ctx.lineCap='round';ctx.globalAlpha=fade*(reducedFlash?.5:.9);
+      ctx.strokeStyle='#29213a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-nx*Math.min(18,len),y-ny*Math.min(18,len));ctx.quadraticCurveTo(x-nx*7-ny*6,y-ny*7+nx*6,x,y);ctx.stroke();
+      ctx.strokeStyle='#ffe8a6';ctx.lineWidth=2;ctx.stroke();
+      if(!reducedFlash){ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-ny*6,y+nx*6);ctx.lineTo(x-ny*12,y+nx*12);ctx.moveTo(x+ny*6,y-nx*6);ctx.lineTo(x+ny*12,y-nx*12);ctx.stroke();}
+      ctx.restore();
+    }
     const a=p.arcadeSlide;
     if(!a||p.z>.05||p.stun||p.animation?.action)continue;
     if(effectsVolume>0&&!arcadeSlideSounds.has(a)){arcadeSlideSounds.add(a);tone(105,.065,'triangle',.055);}
